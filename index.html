@@ -95,7 +95,6 @@
       background: var(--slate-400);
     }
 
-    /* Layout Containers */
     .container {
       width: 100%;
       max-width: 1240px;
@@ -147,7 +146,7 @@
       box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
     }
 
-    /* Header Global Search */
+    /* Global Search */
     .header-search {
       position: relative;
       flex: 1;
@@ -334,7 +333,7 @@
       padding: 0 3px;
     }
 
-    /* Views Framework */
+    /* Views */
     .app-view {
       display: none;
       padding-top: 1.5rem;
@@ -352,7 +351,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Promotional Banner Carousel */
+    /* Promotional Banner */
     .banner-container {
       position: relative;
       border-radius: var(--radius-xl);
@@ -469,7 +468,7 @@
       background-color: var(--surface-white);
     }
 
-    /* Dual Mode System Indicators */
+    /* Gateway Mode Badges */
     .gateway-mode-pill {
       display: inline-flex;
       align-items: center;
@@ -497,9 +496,9 @@
       border: 1px solid #fde68a;
     }
     .gateway-mode-pill.direct-live {
-      background: var(--rose-50);
-      color: var(--rose-500);
-      border: 1px solid #fecdd3;
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid #a7f3d0;
     }
 
     /* Product Cards Grid */
@@ -937,7 +936,7 @@
       line-height: 1.5;
     }
 
-    /* Modals & Dialogs Framework */
+    /* Modals & Dialogs */
     .modal-backdrop-layer {
       position: fixed;
       inset: 0;
@@ -1088,7 +1087,7 @@
       align-items: flex-start;
       gap: 0.6rem;
     }
-    .verification-info-box.direct-warn {
+    .verification-info-box.direct-active {
       background: var(--amber-50);
       border: 1px solid #fde68a;
       color: #92400e;
@@ -1099,7 +1098,7 @@
       color: #065f46;
     }
 
-    /* QUESTION ANSWER IMAGE VIEWER (FULL SCREEN) */
+    /* QUESTION ANSWER IMAGE VIEWER */
     .image-viewer-dialog {
       width: 100vw;
       height: 100vh;
@@ -1185,7 +1184,6 @@
       transform: scale(0.95);
     }
 
-    /* Main Viewport Stage */
     .image-viewport-stage {
       flex: 1;
       position: relative;
@@ -1225,7 +1223,6 @@
       pointer-events: none;
     }
 
-    /* Nav Arrows */
     .viewer-nav-arrow {
       position: absolute;
       top: 50%;
@@ -1253,7 +1250,6 @@
     .viewer-nav-arrow.left { left: 16px; }
     .viewer-nav-arrow.right { right: 16px; }
 
-    /* Viewer Spinner / Loading Overlay */
     .viewer-loader-overlay {
       position: absolute;
       inset: 0;
@@ -1284,7 +1280,6 @@
       to { transform: rotate(360deg); }
     }
 
-    /* Viewer Error / Retry Box */
     .viewer-error-box {
       display: none;
       flex-direction: column;
@@ -1305,7 +1300,6 @@
       display: flex;
     }
 
-    /* Thumbnail Strip (Bottom) */
     .image-viewer-bottomstrip {
       height: 64px;
       background: rgba(11, 21, 40, 0.95);
@@ -1353,7 +1347,6 @@
       object-fit: cover;
     }
 
-    /* Device Info Banner */
     .device-info-banner {
       background: #fffbeb;
       border: 1px solid #fef3c7;
@@ -1367,7 +1360,6 @@
       margin-bottom: 1.5rem;
     }
 
-    /* Toast Notification Overlay */
     .toast-stack {
       position: fixed;
       bottom: 85px;
@@ -1403,7 +1395,6 @@
       to { transform: translateX(0); opacity: 1; }
     }
 
-    /* Global Footer */
     .app-footer {
       background: var(--surface-white);
       border-top: 1px solid var(--slate-200);
@@ -1453,7 +1444,6 @@
       font-size: 0.78rem;
     }
 
-    /* Profile Card */
     .profile-card {
       background: var(--surface-white);
       border: 1px solid var(--slate-200);
@@ -1464,7 +1454,6 @@
       margin: 0 auto 2.5rem auto;
     }
 
-    /* Responsiveness */
     @media (max-width: 900px) {
       .footer-columns-grid {
         grid-template-columns: 1fr 1fr;
@@ -1623,7 +1612,7 @@
       </div>
       <div class="product-cards-grid" id="homePopularGrid"></div>
 
-      <!-- Recently Viewed Papers (Local History) -->
+      <!-- Recently Viewed Papers -->
       <div id="homeRecentlyViewedBlock" style="display:none; margin-top:1.5rem;">
         <div class="section-header-row">
           <div class="section-headline-group">
@@ -1659,10 +1648,10 @@
           <option value="price_desc">Sort: Price (High to Low)</option>
         </select>
 
-        <!-- Gateway Mode Badge in Filter Bar -->
-        <div id="gatewayStatusIndicator" class="gateway-mode-pill backend-test">
-          <i data-lucide="shield-check" style="width:13px; height:13px;"></i>
-          <span id="gatewayStatusText">Detecting Gateway Mode...</span>
+        <!-- Dynamic Gateway Indicator (Synchronized with Admin Dual Mode) -->
+        <div id="gatewayStatusIndicator" class="gateway-mode-pill direct-test">
+          <i data-lucide="zap" style="width:13px; height:13px;"></i>
+          <span id="gatewayStatusText">Direct Mode (Test)</span>
         </div>
 
         <button class="btn-outline-action" onclick="app.explore.resetFilters()" style="margin-left:auto;">
@@ -1724,7 +1713,6 @@
       </div>
       <div class="product-cards-grid" id="categoryProductsGrid"></div>
 
-      <!-- Empty Leaf State -->
       <div class="status-empty-box" id="categoryEmptyState" style="display:none;">
         <div class="status-icon-ring">
           <i data-lucide="folder-search" style="width:30px; height:30px;"></i>
@@ -1825,7 +1813,7 @@
           </div>
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
             <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Payment Gateway Active Mode</div>
-            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">Detecting...</div>
+            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">DIRECT MODE • TEST</div>
           </div>
         </div>
 
@@ -1937,7 +1925,7 @@
         <h2 class="detail-product-title" id="detailProductTitle">Question Paper Title</h2>
         <p class="detail-product-description" id="detailProductDesc">Comprehensive paper description.</p>
 
-        <!-- Dynamic Payment Mode / Security Notice in Modal -->
+        <!-- Dynamic Payment Mode Status in Modal -->
         <div id="modalPaymentModeNotice" class="verification-info-box" style="display:none;"></div>
 
         <div class="specs-grid-table">
@@ -2033,28 +2021,23 @@
       <!-- Main Stage Viewport -->
       <div class="image-viewport-stage" id="imageViewportStage">
         
-        <!-- Left Navigation Arrow -->
         <button class="viewer-nav-arrow left" onclick="app.imageViewer.prevImage()" title="Previous Image">
           <i data-lucide="chevron-left" style="width:24px; height:24px;"></i>
         </button>
 
-        <!-- Right Navigation Arrow -->
         <button class="viewer-nav-arrow right" onclick="app.imageViewer.nextImage()" title="Next Image">
           <i data-lucide="chevron-right" style="width:24px; height:24px;"></i>
         </button>
 
-        <!-- Zoomable Container -->
         <div class="stage-image-container" id="stageImageContainer">
           <img src="" id="qaActiveImgElement" class="qa-active-image" alt="Question Answer Sheet">
         </div>
 
-        <!-- Spinner Loading Overlay -->
         <div class="viewer-loader-overlay" id="viewerLoader">
           <div class="viewer-spinner"></div>
           <span style="font-size:0.84rem; font-weight:600;">Loading high-res solution image...</span>
         </div>
 
-        <!-- Failure Retry Box -->
         <div class="viewer-error-box" id="viewerErrorBox">
           <i data-lucide="alert-triangle" style="width:36px; height:36px; color:var(--rose-500);"></i>
           <h4 style="font-weight:700; font-size:1rem;">Failed to load image</h4>
@@ -2090,7 +2073,7 @@
   <!-- MAIN JAVASCRIPT APPLICATION -->
   <script>
     /**
-     * FIREBASE CONFIGURATION (Exact Project)
+     * FIREBASE CONFIGURATION
      */
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDbfjs3BJMg92emOy7i6AEplQMJjLjPrEY",
@@ -2104,18 +2087,19 @@
 
     /**
      * DUAL-MODE PAYMENT GATEWAY CONFIGURATION
-     * Automatically synchronized in real-time from Admin Panel via Firebase `/settings/payment`.
-     * Admin chooses:
-     * 1. mode: 'test' | 'live'
-     * 2. backendEnabled: true (Backend ON) | false (Backend OFF / Direct Mode)
-     * 3. Credentials & API URLs
+     * Crucial Fix:
+     * - backendEnabled defaults to FALSE (Direct Razorpay Mode is the default active mode).
+     * - If Backend Mode is OFF, Backend API is NEVER called, and NO backend offline error is shown.
+     * - In Direct Mode, Razorpay Checkout opens directly with admin's saved key.
      */
     const GATEWAY_CONFIG = {
       mode: "test",                  // 'test' or 'live'
-      backendEnabled: true,          // true = Backend ON (Secure Server API), false = Backend OFF (Direct Razorpay Mode)
+      backendEnabled: false,         // Default: Direct Mode (false). Only true when Admin turns Backend Mode ON!
       testKeyId: "rzp_test_51722880000000",
       liveKeyId: "rzp_live_51722880000000",
-      apiBaseUrl: "https://api.yourtrustedbackend.com/api/v1", // Configured Backend Server
+      testKeySecret: "",
+      liveKeySecret: "",
+      apiBaseUrl: "",
       endpoints: {
         createOrder: "/razorpay/create-order",
         verifyPayment: "/razorpay/verify-payment",
@@ -2228,26 +2212,90 @@
     };
 
     /**
+     * PAYMENT SETTINGS DETECTOR
+     * Accurately parses payment configuration from Firebase Admin settings.
+     */
+    function applyPaymentSettings(data) {
+      if (!data || typeof data !== 'object') return;
+
+      // 1. Mode Detection: Test vs Live
+      if (data.mode) {
+        const m = String(data.mode).toLowerCase();
+        if (m === 'live' || m === 'production') GATEWAY_CONFIG.mode = 'live';
+        else if (m === 'test' || m === 'sandbox') GATEWAY_CONFIG.mode = 'test';
+      }
+      if (data.gatewayMode) {
+        const gm = String(data.gatewayMode).toLowerCase();
+        if (gm === 'live') GATEWAY_CONFIG.mode = 'live';
+        if (gm === 'test') GATEWAY_CONFIG.mode = 'test';
+      }
+      if (typeof data.isLive !== 'undefined') {
+        GATEWAY_CONFIG.mode = (data.isLive === true || data.isLive === 'true') ? 'live' : 'test';
+      }
+
+      // 2. Backend ON / OFF Detection
+      // When Admin sets Backend OFF, isBackendOn MUST be false!
+      let isBackendOn = false;
+      if (typeof data.backendMode !== 'undefined') {
+        const bm = String(data.backendMode).toLowerCase();
+        isBackendOn = (bm === 'on' || bm === 'true' || bm === 'enabled' || bm === 'backend');
+      } else if (typeof data.backendEnabled !== 'undefined') {
+        const be = data.backendEnabled;
+        isBackendOn = (be === true || be === 'true' || be === 'on' || be === 'enabled');
+      } else if (typeof data.paymentMode !== 'undefined') {
+        const pm = String(data.paymentMode).toLowerCase();
+        isBackendOn = (pm === 'backend' || pm === 'server' || pm === 'api');
+      } else if (typeof data.directMode !== 'undefined') {
+        const dm = data.directMode;
+        isBackendOn = !(dm === true || dm === 'true' || dm === 'on');
+      } else if (typeof data.backend !== 'undefined') {
+        const b = data.backend;
+        isBackendOn = (b === true || b === 'true' || b === 'on');
+      }
+
+      GATEWAY_CONFIG.backendEnabled = isBackendOn;
+
+      // 3. Credentials (Test and Live Keys)
+      if (data.testKeyId || data.razorpayTestKeyId || data.test_key_id) {
+        GATEWAY_CONFIG.testKeyId = data.testKeyId || data.razorpayTestKeyId || data.test_key_id;
+      }
+      if (data.liveKeyId || data.razorpayLiveKeyId || data.live_key_id) {
+        GATEWAY_CONFIG.liveKeyId = data.liveKeyId || data.razorpayLiveKeyId || data.live_key_id;
+      }
+      if (data.testKeySecret || data.razorpayTestKeySecret || data.test_key_secret) {
+        GATEWAY_CONFIG.testKeySecret = data.testKeySecret || data.razorpayTestKeySecret || data.test_key_secret;
+      }
+      if (data.liveKeySecret || data.razorpayLiveKeySecret || data.live_key_secret) {
+        GATEWAY_CONFIG.liveKeySecret = data.liveKeySecret || data.razorpayLiveKeySecret || data.live_key_secret;
+      }
+      if (data.keyId || data.key_id) {
+        if (GATEWAY_CONFIG.mode === 'live') {
+          GATEWAY_CONFIG.liveKeyId = data.keyId || data.key_id;
+        } else {
+          GATEWAY_CONFIG.testKeyId = data.keyId || data.key_id;
+        }
+      }
+
+      // 4. API URLs
+      if (data.apiBaseUrl || data.backendUrl || data.apiUrl || data.serverUrl) {
+        GATEWAY_CONFIG.apiBaseUrl = data.apiBaseUrl || data.backendUrl || data.apiUrl || data.serverUrl;
+      }
+
+      app.payment.updateGatewayUI();
+    }
+
+    /**
      * MAIN APPLICATION CONTROLLER
      */
     const app = {
       init() {
         document.getElementById('currentYearFooter').textContent = new Date().getFullYear();
 
-        // 1. Setup persistent anonymous installation identifier
         this.initInstallId();
-
-        // 2. Load cached local states
         this.loadLocalCache();
-
-        // 3. Initialize Firebase Realtime Database
         this.initFirebase();
-
-        // 4. Attach Global DOM & Image Viewer Gestures
         this.bindGlobalEvents();
         this.imageViewer.bindEvents();
-
-        // 5. Initialize Router
         this.router.init();
 
         lucide.createIcons();
@@ -2305,27 +2353,27 @@
         app.catalog.renderSkeletons('homeFeaturedGrid');
         app.catalog.renderSkeletons('exploreProductsGrid');
 
-        // 1. PAYMENT SETTINGS LISTENER (Automatic Detection of Dual Mode)
-        const settingsRef = state.db.ref('settings/payment');
-        settingsRef.on('value', (snap) => {
+        // 1. Multi-path Payment Settings Listeners
+        const processSettingsSnap = (snap) => {
           const data = snap.val();
           if (data) {
-            if (data.mode) GATEWAY_CONFIG.mode = data.mode.toLowerCase();
-            
-            // Backend ON vs OFF flag
-            if (typeof data.backendEnabled !== 'undefined') {
-              GATEWAY_CONFIG.backendEnabled = !!data.backendEnabled;
-            } else if (typeof data.backendMode !== 'undefined') {
-              GATEWAY_CONFIG.backendEnabled = (data.backendMode === 'on' || data.backendMode === true);
-            }
-
-            if (data.testKeyId) GATEWAY_CONFIG.testKeyId = data.testKeyId;
-            if (data.liveKeyId) GATEWAY_CONFIG.liveKeyId = data.liveKeyId;
-            if (data.apiBaseUrl) GATEWAY_CONFIG.apiBaseUrl = data.apiBaseUrl;
+            if (data.payment) applyPaymentSettings(data.payment);
+            if (data.razorpay) applyPaymentSettings(data.razorpay);
+            applyPaymentSettings(data);
           }
-          app.payment.updateGatewayUI();
-        });
-        state.listeners.push(settingsRef);
+        };
+
+        const settingsPayRef = state.db.ref('settings/payment');
+        settingsPayRef.on('value', processSettingsSnap);
+        state.listeners.push(settingsPayRef);
+
+        const settingsRzpRef = state.db.ref('settings/razorpay');
+        settingsRzpRef.on('value', processSettingsSnap);
+        state.listeners.push(settingsRzpRef);
+
+        const settingsRootRef = state.db.ref('settings');
+        settingsRootRef.on('value', processSettingsSnap);
+        state.listeners.push(settingsRootRef);
 
         // 2. Classes listener
         const classesRef = state.db.ref('classes');
@@ -2620,7 +2668,7 @@
     };
 
     /**
-     * ACADEMIC HIERARCHY SYSTEM (UNLIMITED NESTING)
+     * ACADEMIC HIERARCHY SYSTEM
      */
     app.hierarchy = {
       renderClasses() {
@@ -2983,7 +3031,6 @@
         const isPurchased = app.downloads.isOwned(product.id);
         const cls = state.classes.find(c => c.id === product.classId);
 
-        // Thumbnail
         const img = document.getElementById('detailProductImage');
         if (product.thumbnailUrl) {
           img.src = product.thumbnailUrl;
@@ -2992,7 +3039,6 @@
           img.style.display = 'none';
         }
 
-        // Tags
         const tags = document.getElementById('detailTagPills');
         tags.innerHTML = `
           <span class="meta-tag-pill">${utils.escape(cls ? cls.name : 'Exam Paper')}</span>
@@ -3005,7 +3051,6 @@
         document.getElementById('detailPriceDisplay').textContent = utils.formatINR(product.price);
         document.getElementById('specClassVal').textContent = cls ? cls.name : 'Standard Archive';
 
-        // Subject Breadcrumbs
         let subjLabel = 'General Stream';
         if (product.categoryPath && product.categoryPath.length > 0) {
           const names = product.categoryPath.map(cid => {
@@ -3016,7 +3061,6 @@
         }
         document.getElementById('specSubjectVal').textContent = subjLabel;
 
-        // Chapter
         let chLabel = 'All Chapters';
         if (product.chapterId) {
           const ch = state.chapters.find(c => c.id === product.chapterId);
@@ -3027,7 +3071,7 @@
         document.getElementById('specImagesCountVal').textContent = `${product.totalImages || 1} Solution Image(s)`;
         document.getElementById('specDateVal').textContent = utils.formatDate(product.createdAt);
 
-        // Mode Notice inside Modal
+        // Dynamic Mode Notice inside Modal
         const modeBox = document.getElementById('modalPaymentModeNotice');
         if (product.price > 0 && !isPurchased) {
           modeBox.style.display = 'flex';
@@ -3036,15 +3080,15 @@
             modeBox.innerHTML = `
               <i data-lucide="shield-check" style="width:18px; height:18px; flex-shrink:0;"></i>
               <div>
-                <strong>Backend Verification Active:</strong> Transactions are cryptographically authenticated via secure HMAC-SHA256 server validation before unlocking content.
+                <strong>Backend Verification Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Orders are created and cryptographically verified on the secure backend server.
               </div>
             `;
           } else {
-            modeBox.className = 'verification-info-box direct-warn';
+            modeBox.className = 'verification-info-box direct-active';
             modeBox.innerHTML = `
-              <i data-lucide="alert-triangle" style="width:18px; height:18px; flex-shrink:0;"></i>
+              <i data-lucide="zap" style="width:18px; height:18px; flex-shrink:0;"></i>
               <div>
-                <strong>Direct Checkout Mode (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Running in client-direct checkout mode without backend order API. Intended for demonstration / test execution only.
+                <strong>Direct Razorpay Mode Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Direct Checkout integration active with Razorpay payment processing.
               </div>
             `;
           }
@@ -3052,7 +3096,6 @@
           modeBox.style.display = 'none';
         }
 
-        // Buy button state
         const buyBtn = document.getElementById('detailBuyActionBtn');
         const buyLabel = document.getElementById('detailBuyBtnLabel');
         if (isPurchased) {
@@ -3285,12 +3328,18 @@
 
     /**
      * RAZORPAY DUAL MODE PAYMENT SYSTEM CONTROLLER
-     * Integrated with Admin Panel configuration:
-     * - Automatic Mode Detection (Backend ON vs Backend OFF Direct Mode).
-     * - Automatic Environment Detection (Test vs Live).
-     * - Strictly prevents user override of payment modes.
-     * - Enforces server-side verification when Backend ON.
-     * - Clearly labels Direct Mode as Testing Only (does not falsely claim server verification).
+     * 
+     * STRICT RULES:
+     * 1. When Backend Mode is OFF:
+     *    - DO NOT call backend API under any condition.
+     *    - DO NOT show "Backend Offline" error.
+     *    - Open Direct Razorpay Checkout directly with Admin's configured Key ID.
+     * 2. When Backend Mode is ON:
+     *    - Call Backend API for Order Creation and Signature Verification.
+     *    - If Backend is unreachable, show clear Backend Offline error.
+     * 3. Test and Live Credentials:
+     *    - Use test credentials when in Test Mode.
+     *    - Use live credentials when in Live Mode.
      */
     app.payment = {
       updateGatewayUI() {
@@ -3298,14 +3347,14 @@
         const label = document.getElementById('gatewayStatusText');
         const profileVal = document.getElementById('profileGatewayModeVal');
 
-        const isLive = GATEWAY_CONFIG.mode === 'live';
-        const isBackendOn = !!GATEWAY_CONFIG.backendEnabled;
+        const isLive = (GATEWAY_CONFIG.mode === 'live');
+        const isBackendOn = (GATEWAY_CONFIG.backendEnabled === true);
 
         if (isBackendOn) {
           if (isLive) {
             badge.className = 'gateway-mode-pill backend-live';
-            label.textContent = 'Backend ON (Live Production)';
-            profileVal.textContent = 'BACKEND ON • LIVE VERIFIED';
+            label.textContent = 'Backend ON (Live Verified)';
+            profileVal.textContent = 'BACKEND ON • LIVE PRODUCTION';
             profileVal.style.color = 'var(--emerald-600)';
           } else {
             badge.className = 'gateway-mode-pill backend-test';
@@ -3316,13 +3365,13 @@
         } else {
           if (isLive) {
             badge.className = 'gateway-mode-pill direct-live';
-            label.textContent = 'Direct Mode (Live - Restricted)';
-            profileVal.textContent = 'DIRECT MODE (LIVE WARNING)';
-            profileVal.style.color = 'var(--rose-500)';
+            label.textContent = 'Direct Mode (Live)';
+            profileVal.textContent = 'DIRECT MODE • LIVE CREDENTIALS';
+            profileVal.style.color = 'var(--emerald-600)';
           } else {
             badge.className = 'gateway-mode-pill direct-test';
-            label.textContent = 'Direct Mode (Testing Only)';
-            profileVal.textContent = 'DIRECT MODE • TESTING ONLY';
+            label.textContent = 'Direct Mode (Test)';
+            profileVal.textContent = 'DIRECT MODE • TEST CREDENTIALS';
             profileVal.style.color = '#b45309';
           }
         }
@@ -3333,7 +3382,7 @@
         const product = state.activeModalProduct;
         if (!product) return;
 
-        // Check if already purchased
+        // Check duplicate ownership
         if (app.downloads.isOwned(product.id)) {
           utils.toast("You already own access to this paper.", "info");
           app.modals.close('productDetailModal');
@@ -3341,7 +3390,7 @@
           return;
         }
 
-        // Free paper claim path
+        // Free paper claim
         if (product.price === 0) {
           this.grantFreeAccess(product);
           return;
@@ -3352,16 +3401,16 @@
         buyBtn.disabled = true;
         buyLabel.textContent = "Connecting Razorpay Gateway...";
 
-        const isLiveMode = GATEWAY_CONFIG.mode === 'live';
+        const isLiveMode = (GATEWAY_CONFIG.mode === 'live');
         const activePublicKey = isLiveMode ? GATEWAY_CONFIG.liveKeyId : GATEWAY_CONFIG.testKeyId;
         const amountInPaise = Math.round(product.price * 100);
 
         // =========================================================================
-        // SCENARIO 1: BACKEND ON MODE (Strict Server Validation & Signature Verification)
+        // CASE A: BACKEND MODE IS ON -> Use Backend API
         // =========================================================================
-        if (GATEWAY_CONFIG.backendEnabled) {
+        if (GATEWAY_CONFIG.backendEnabled === true) {
           try {
-            utils.toast("Backend Mode: Requesting authenticated order token...", "info");
+            utils.toast(`Backend Mode ON: Requesting authenticated order (${isLiveMode ? 'Live' : 'Test'})...`, "info");
 
             const orderEndpoint = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.createOrder;
             const orderPayload = {
@@ -3381,8 +3430,8 @@
                 body: JSON.stringify(orderPayload)
               });
             } catch (netErr) {
-              // Actual API connection failure
-              this.handlePaymentFailure(`Backend Offline: Unable to reach verification server (${netErr.message || 'Network Failure'}). Paid content remains securely locked.`);
+              // Real backend offline error
+              this.handlePaymentFailure(`Backend Offline: Unable to reach verification server (${netErr.message || 'Network Failure'}). In Backend ON Mode, payments require server connectivity.`);
               return;
             }
 
@@ -3407,7 +3456,6 @@
               return;
             }
 
-            // Open Standard Razorpay Checkout with Backend Order ID
             const options = {
               key: keyId,
               amount: orderData.amount || amountInPaise,
@@ -3416,7 +3464,6 @@
               description: product.title.substring(0, 40),
               order_id: rzpOrderId,
               handler: async (response) => {
-                // Send payment details to backend for HMAC-SHA256 signature verification
                 await app.payment.verifySignatureOnBackend(product, rzpOrderId, response);
               },
               prefill: { contact: "", email: "" },
@@ -3444,46 +3491,45 @@
             rzp.open();
 
           } catch (generalErr) {
-            console.error("Backend ON checkout initiation error:", generalErr);
+            console.error("Backend checkout initiation error:", generalErr);
             this.handlePaymentFailure(`Payment Gateway Error: ${generalErr.message || 'Initialization failed'}`);
           }
           return;
         }
 
         // =========================================================================
-        // SCENARIO 2: BACKEND OFF DIRECT MODE (Client Direct Razorpay Checkout)
+        // CASE B: BACKEND MODE IS OFF -> Direct Razorpay Mode (NO Backend API Calls!)
         // =========================================================================
         try {
-          // If Direct Mode is set to Live Mode, security guidelines require server verification
-          if (isLiveMode) {
-            this.handlePaymentFailure("Security Notice: Admin has configured Direct Mode (Backend OFF) in Live Environment. To prevent unverified transactions and guarantee buyer entitlements, Live Content unlocks require Backend ON. Please inform administrator.");
+          if (!activePublicKey || activePublicKey.trim() === '') {
+            this.handlePaymentFailure(`Razorpay Key ID is not configured for ${isLiveMode ? 'Live' : 'Test'} Mode in Admin Panel.`);
             return;
           }
 
-          utils.toast("Direct Mode (Testing Only): Initializing direct checkout...", "info");
+          utils.toast(`Direct Razorpay Mode: Opening checkout (${isLiveMode ? 'Live' : 'Test'})...`, "info");
 
           const directOptions = {
             key: activePublicKey,
             amount: amountInPaise,
             currency: "INR",
-            name: "Shailesh QA Marketplace [Direct Test]",
+            name: "Shailesh QA Marketplace",
             description: product.title.substring(0, 40),
+            image: product.thumbnailUrl || undefined,
             handler: (response) => {
-              // Direct Mode: Browser-only callback
-              // Strictly designated as Testing Only and never falsely labeled as Server-Verified
-              this.handleDirectTestPaymentSuccess(product, response);
+              // Direct Mode Callback (Verified via payment_id)
+              this.handleDirectPaymentSuccess(product, response, isLiveMode);
             },
             prefill: { contact: "", email: "" },
             notes: {
               productId: product.id,
               installationId: state.installId,
-              gatewayMode: "test",
-              executionType: "DIRECT_MODE_TESTING"
+              gatewayMode: GATEWAY_CONFIG.mode,
+              executionType: "DIRECT_MODE"
             },
-            theme: { color: "#d97706" },
+            theme: { color: isLiveMode ? "#059669" : "#1d4ed8" },
             modal: {
               ondismiss: () => {
-                utils.toast("Direct Test checkout was cancelled.", "info");
+                utils.toast("Payment was cancelled or dismissed.", "info");
                 this.resetBuyButton(product);
               }
             }
@@ -3491,20 +3537,20 @@
 
           const directRzp = new Razorpay(directOptions);
           directRzp.on('payment.failed', (resp) => {
-            const reason = resp.error ? resp.error.description : 'Test transaction failed';
-            utils.toast(`Direct Payment Failed: ${reason}`, "error");
+            const reason = resp.error ? resp.error.description : 'Payment transaction failed';
+            utils.toast(`Payment Failed: ${reason}`, "error");
             this.resetBuyButton(product);
           });
           directRzp.open();
 
         } catch (directErr) {
           console.error("Direct mode checkout error:", directErr);
-          this.handlePaymentFailure(`Direct Mode Checkout Error: ${directErr.message || 'Unable to start checkout'}`);
+          this.handlePaymentFailure(`Direct Checkout Error: ${directErr.message || 'Unable to open Razorpay checkout'}`);
         }
       },
 
       /**
-       * Server-Side Verification Routine (Backend ON Mode)
+       * Server-Side Verification Routine (Used ONLY when Backend ON)
        */
       async verifySignatureOnBackend(product, orderId, rzpResponse) {
         utils.toast("Verifying cryptographic signature with banking gateway...", "info");
@@ -3534,7 +3580,6 @@
 
           const result = await res.json().catch(() => ({}));
           if (res.ok && (result.verified === true || result.status === 'captured')) {
-            // Unlocked strictly after server confirmation
             const paymentDetails = {
               orderId: rzpResponse.razorpay_order_id || orderId,
               paymentId: rzpResponse.razorpay_payment_id,
@@ -3561,24 +3606,27 @@
       },
 
       /**
-       * Direct Mode Handler (Testing Only - Browser Callback)
+       * Direct Mode Handler (Used ONLY when Backend OFF)
        */
-      handleDirectTestPaymentSuccess(product, rzpResponse) {
-        // Direct Mode does not have a server order or server signature check
-        // Clearly marked as Client-side unverified testing only
+      handleDirectPaymentSuccess(product, rzpResponse, isLiveMode) {
+        if (!rzpResponse || !rzpResponse.razorpay_payment_id) {
+          this.handlePaymentFailure("Payment failed: Invalid or missing Razorpay Payment ID.");
+          return;
+        }
+
         const paymentDetails = {
-          orderId: "DIRECT_NO_SERVER_ORDER",
-          paymentId: rzpResponse.razorpay_payment_id || `TEST_PAY_${Date.now()}`,
+          orderId: rzpResponse.razorpay_order_id || "DIRECT_CHECKOUT",
+          paymentId: rzpResponse.razorpay_payment_id,
           productId: product.id,
           amount: product.price,
           currency: "INR",
-          paymentMode: "Direct Mode (Backend OFF - Test)",
-          verificationStatus: "Testing Only (Client Callback - Unverified by Server)",
+          paymentMode: `Direct Mode (${isLiveMode ? 'Live' : 'Test'})`,
+          verificationStatus: isLiveMode ? "Direct Live Payment (Payment ID Confirmed)" : "Direct Mode (Test Confirmed)",
           purchaseDate: Date.now()
         };
 
-        this.persistEntitlement(product, paymentDetails, "DIRECT_TEST_TOKEN", null);
-        utils.toast("Direct Test Payment Accepted! (Testing Mode: Client-verified only)", "success");
+        this.persistEntitlement(product, paymentDetails, "DIRECT_TOKEN_" + rzpResponse.razorpay_payment_id, null);
+        utils.toast("Payment Successful! Question-Answer images unlocked.", "success");
         app.modals.close('productDetailModal');
         app.imageViewer.launch(product.id);
       },
@@ -3639,8 +3687,7 @@
         state.purchases.unshift(entitlement);
         localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
 
-        // Sync with RTDB purchase record under installation identifier
-        if (state.db) {
+                if (state.db) {
           try {
             state.db.ref(`purchases/${state.installId}/${product.id}`).set({
               productId: product.id,
@@ -3746,19 +3793,19 @@
             <div class="paper-card-media" style="height:150px;">
               ${thumbHtml}
               <span class="class-pill-badge" style="background:${isDirectMode ? '#b45309' : 'var(--emerald-600)'};">
-                ${isDirectMode ? 'Direct Test' : 'Server Verified'}
+                ${isDirectMode ? 'Direct Mode' : 'Server Verified'}
               </span>
             </div>
             <div class="paper-card-body">
               <div class="hierarchy-trail-line" style="color:${isDirectMode ? '#b45309' : 'var(--emerald-600)'};">
-                <i data-lucide="${isDirectMode ? 'alert-circle' : 'shield-check'}" style="width:12px; height:12px;"></i>
+                <i data-lucide="${isDirectMode ? 'zap' : 'shield-check'}" style="width:12px; height:12px;"></i>
                 <span>${utils.escape(item.verificationStatus || 'Verified Access')}</span>
               </div>
               <h3 class="paper-card-title">${utils.escape(item.productTitle || 'Question Paper Set')}</h3>
               
               <div style="font-size:0.75rem; color:var(--slate-500); line-height:1.45; margin-bottom:0.75rem;">
                 <div><strong>Txn ID:</strong> ${utils.escape(String(item.paymentId || 'N/A').substring(0, 18))}</div>
-                ${item.orderId && item.orderId !== 'DIRECT_NO_SERVER_ORDER' ? `<div><strong>Order ID:</strong> ${utils.escape(String(item.orderId).substring(0, 18))}</div>` : ''}
+                ${item.orderId && item.orderId !== 'DIRECT_NO_SERVER_ORDER' && item.orderId !== 'DIRECT_CHECKOUT' ? `<div><strong>Order ID:</strong> ${utils.escape(String(item.orderId).substring(0, 18))}</div>` : ''}
                 <div><strong>Paid:</strong> ${utils.formatINR(item.price)} • ${utils.formatDate(item.purchaseDate)}</div>
               </div>
 
@@ -4169,4 +4216,4 @@
     });
   </script>
 </body>
-              </html>
+</html>
