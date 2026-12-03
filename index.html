@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Shailesh Question Answer Marketplace | Premium Exam Archive</title>
-  <meta name="description" content="Access verified question papers, model answers, step-by-step solutions and chapter-wise study archives.">
+  <meta name="description" content="Access verified question papers, model answers, step-by-step solutions and high-resolution question-answer image archives.">
 
   <!-- Fonts & UI Icons -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,16 +16,8 @@
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
-  <!-- Razorpay Checkout Integration -->
+  <!-- Official Razorpay Checkout Integration -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
-  <!-- PDF.js Engine -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script>
-    if (window.pdfjsLib) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-    }
-  </script>
 
   <style>
     :root {
@@ -43,7 +35,9 @@
       --emerald-500: #10b981;
       --emerald-50: #ecfdf5;
       --rose-500: #ef4444;
+      --rose-50: #fff1f2;
       --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
       --slate-50: #f8fafc;
       --slate-100: #f1f5f9;
       --slate-200: #e2e8f0;
@@ -99,7 +93,7 @@
       background: var(--slate-400);
     }
 
-    /* Container System */
+    /* Layout Containers */
     .container {
       width: 100%;
       max-width: 1240px;
@@ -240,7 +234,7 @@
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.4rem;
       flex-shrink: 0;
     }
 
@@ -248,8 +242,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.55rem 0.95rem;
-      font-size: 0.86rem;
+      padding: 0.55rem 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       border-radius: 99px;
       border: 1px solid transparent;
@@ -277,7 +271,7 @@
       justify-content: center;
       min-width: 18px;
       height: 18px;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       border-radius: 99px;
       background: var(--blue-500);
@@ -439,7 +433,7 @@
       color: var(--navy-900);
     }
 
-    /* Filter / Controls Bar */
+    /* Filter & Controls Bar */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -471,6 +465,29 @@
     .filter-select:focus {
       border-color: var(--blue-500);
       background-color: var(--surface-white);
+    }
+
+    /* Gateway Environment Mode Indicator */
+    .gateway-mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .gateway-mode-pill.test {
+      background: var(--amber-50);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .gateway-mode-pill.live {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid #a7f3d0;
     }
 
     /* Product Cards Grid */
@@ -847,7 +864,7 @@
       border-radius: 99px;
     }
 
-    /* Skeleton Loading Cards */
+    /* Skeleton Loaders */
     .skeleton-card {
       background: var(--surface-white);
       border: 1px solid var(--slate-200);
@@ -871,7 +888,7 @@
       100% { background-position: -200% 0; }
     }
 
-    /* Empty & Error Status Views */
+    /* Status Views */
     .status-empty-box {
       text-align: center;
       padding: 4.5rem 1.5rem;
@@ -965,7 +982,7 @@
       color: var(--navy-900);
     }
 
-    /* Product Detail Elements */
+    /* Product Details Dialog */
     .detail-hero-frame {
       width: 100%;
       height: 250px;
@@ -1049,71 +1066,263 @@
       border-top: 1px solid var(--slate-200);
     }
 
-    /* PDF Viewer Full Modal */
-    .pdf-viewer-dialog {
-      width: 95vw;
-      max-width: 1040px;
-      height: 90vh;
-      background: var(--surface-white);
-      border-radius: var(--radius-lg);
+    /* =========================================================================
+       QUESTION ANSWER IMAGE VIEWER (FULL SCREEN MOBILE-FIRST ENGINE)
+       ========================================================================= */
+    .image-viewer-dialog {
+      width: 100vw;
+      height: 100vh;
+      max-width: 100vw;
+      max-height: 100vh;
+      background: var(--navy-950);
+      border-radius: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: var(--shadow-modal);
+      position: fixed;
+      inset: 0;
+      z-index: 120;
     }
 
-    .pdf-viewer-bar {
+    .image-viewer-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 0.75rem 1.25rem;
-      background: var(--navy-900);
+      background: rgba(11, 21, 40, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       color: #ffffff;
       flex-shrink: 0;
+      z-index: 10;
     }
 
-    .pdf-control-suite {
+    .image-viewer-title-box {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
-      font-size: 0.85rem;
+      gap: 0.65rem;
+      overflow: hidden;
+      max-width: 45%;
     }
 
-    .pdf-tool-action {
-      background: rgba(255, 255, 255, 0.12);
-      border: none;
+    .image-viewer-title {
+      font-weight: 700;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       color: #ffffff;
-      width: 32px;
-      height: 32px;
+    }
+
+    .image-counter-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 99px;
+      color: #bfdbfe;
+      white-space: nowrap;
+    }
+
+    .image-viewer-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .viewer-tool-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
       border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: background 0.15s, transform 0.1s;
     }
 
-    .pdf-tool-action:hover {
-      background: rgba(255, 255, 255, 0.25);
+    .viewer-tool-btn:hover {
+      background: rgba(255, 255, 255, 0.22);
+      transform: scale(1.05);
     }
 
-    .pdf-stage-scroll {
+    .viewer-tool-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Main Viewport Stage */
+    .image-viewport-stage {
       flex: 1;
-      overflow: auto;
-      background: #475569;
+      position: relative;
       display: flex;
+      align-items: center;
       justify-content: center;
-      padding: 1.5rem;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      background: #030712;
     }
 
-    #pdfRenderingCanvas {
-      box-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    .stage-image-container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.15s ease-out;
+      transform-origin: center center;
+      cursor: grab;
+    }
+
+    .stage-image-container.dragging {
+      cursor: grabbing;
+      transition: none;
+    }
+
+    .qa-active-image {
       max-width: 100%;
-      height: auto;
-      background: #ffffff;
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      border-radius: 4px;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
     }
 
-    /* Informative Device Warning Box */
+    /* Nav Arrows */
+    .viewer-nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .viewer-nav-arrow:hover {
+      background: var(--blue-600);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .viewer-nav-arrow.left { left: 16px; }
+    .viewer-nav-arrow.right { right: 16px; }
+
+    /* Viewer Spinner / Loading Overlay */
+    .viewer-loader-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.85);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      z-index: 6;
+      color: #ffffff;
+    }
+
+    .viewer-loader-overlay.active {
+      display: flex;
+    }
+
+    .viewer-spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.15);
+      border-top-color: var(--blue-500);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Viewer Error / Retry Box */
+    .viewer-error-box {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: var(--radius-lg);
+      max-width: 360px;
+      color: #ffffff;
+      z-index: 7;
+    }
+
+    .viewer-error-box.active {
+      display: flex;
+    }
+
+    /* Thumbnail Strip (Bottom) */
+    .image-viewer-bottomstrip {
+      height: 64px;
+      background: rgba(11, 21, 40, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 1rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+    .image-viewer-bottomstrip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .strip-thumbnail-item {
+      width: 44px;
+      height: 44px;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      transition: all 0.15s ease;
+      background: #1e293b;
+    }
+
+    .strip-thumbnail-item:hover {
+      opacity: 0.9;
+    }
+
+    .strip-thumbnail-item.active {
+      border-color: var(--blue-400);
+      opacity: 1;
+      transform: scale(1.05);
+    }
+
+    .strip-thumbnail-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Informative Banner Box */
     .device-info-banner {
       background: #fffbeb;
       border: 1px solid #fef3c7;
@@ -1151,7 +1360,7 @@
       gap: 0.65rem;
       box-shadow: var(--shadow-modal);
       animation: slideInToast 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      max-width: 350px;
+      max-width: 360px;
     }
 
     .toast-item.success { border-left: 4px solid var(--emerald-500); }
@@ -1213,7 +1422,7 @@
       font-size: 0.78rem;
     }
 
-    /* Profile / Settings Box */
+    /* Profile Card */
     .profile-card {
       background: var(--surface-white);
       border: 1px solid var(--slate-200);
@@ -1262,6 +1471,13 @@
       .toast-item {
         max-width: 100%;
       }
+      .viewer-nav-arrow {
+        width: 38px;
+        height: 38px;
+      }
+      .viewer-nav-arrow.left { left: 8px; }
+      .viewer-nav-arrow.right { right: 8px; }
+      .image-viewer-title-box { max-width: 35%; }
     }
   </style>
 </head>
@@ -1309,7 +1525,7 @@
           <span class="nav-badge-pill" id="deskWishlistCount">0</span>
         </button>
         <button class="nav-link-btn" onclick="app.router.go('downloads')" id="navDeskDownloads">
-          <i data-lucide="download-cloud" style="width:16px; height:16px;"></i>
+          <i data-lucide="image" style="width:16px; height:16px;"></i>
           <span>Your Downloads</span>
           <span class="nav-badge-pill" id="deskDownloadsCount">0</span>
         </button>
@@ -1333,7 +1549,7 @@
             <span>Curated Academic Repository</span>
           </div>
           <h1 class="banner-title" id="bannerMainHeading">High-Yield Exam Papers & Complete Model Answers</h1>
-          <p class="banner-subtitle" id="bannerSubHeading">Browse past years, chapter-wise question sets, and step-by-step marking schemes with zero forced login.</p>
+          <p class="banner-subtitle" id="bannerSubHeading">Browse past years, chapter-wise question image sets, and step-by-step marking rubrics with zero forced login.</p>
         </div>
       </section>
 
@@ -1411,6 +1627,13 @@
           <option value="price_asc">Sort: Price (Low to High)</option>
           <option value="price_desc">Sort: Price (High to Low)</option>
         </select>
+
+        <!-- Gateway Mode Badge in Filter Bar -->
+        <div id="gatewayStatusIndicator" class="gateway-mode-pill test">
+          <i data-lucide="zap" style="width:13px; height:13px;"></i>
+          <span id="gatewayStatusText">Razorpay Test Mode</span>
+        </div>
+
         <button class="btn-outline-action" onclick="app.explore.resetFilters()" style="margin-left:auto;">
           <i data-lucide="rotate-ccw" style="width:14px; height:14px;"></i>
           <span>Reset</span>
@@ -1512,7 +1735,7 @@
         <i data-lucide="alert-circle" style="width:20px; height:20px; flex-shrink:0; margin-top:2px;"></i>
         <div>
           <div style="font-weight:700; margin-bottom:2px;">Guest Installation Session</div>
-          <div>Your purchases are associated with this browser's unique installation token (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>). Clearing site cookies or browsing in private mode will reset this association. Keep your payment receipts for support recovery.</div>
+          <div>Your verified purchases are associated with this browser's unique installation token (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>). Clearing site cookies will reset this association. Keep your Razorpay payment receipts for support recovery.</div>
         </div>
       </div>
 
@@ -1537,10 +1760,10 @@
 
       <div class="status-empty-box" id="downloadsEmptyState" style="display:none;">
         <div class="status-icon-ring">
-          <i data-lucide="download-cloud" style="width:30px; height:30px;"></i>
+          <i data-lucide="image" style="width:30px; height:30px;"></i>
         </div>
-        <h3 class="status-title">No verified downloads found</h3>
-        <p class="status-description">You haven't completed any question paper purchases on this device yet. Once verified through Razorpay, files will unlock here automatically.</p>
+        <h3 class="status-title">No verified purchases found</h3>
+        <p class="status-description">You haven't completed any question paper purchases on this device yet. Once verified through Razorpay, question-answer image sets unlock here automatically.</p>
         <button class="btn-solid-action" onclick="app.router.go('explore')">Browse Marketplace</button>
       </div>
     </div>
@@ -1569,11 +1792,15 @@
             <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Verified Purchases</div>
             <div style="font-size:1.1rem; font-weight:800; color:var(--emerald-600);" id="profilePurchasesCount">0 Papers</div>
           </div>
+          <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
+            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Payment Gateway Mode</div>
+            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">TEST MODE</div>
+          </div>
         </div>
 
         <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem; color:var(--navy-900);">Support & Help</h3>
         <p style="font-size:0.84rem; color:var(--slate-600); line-height:1.5; margin-bottom:1.25rem;">
-          Have questions regarding an order or payment? Reach out with your Installation ID and Razorpay Payment Reference.
+          Have questions regarding an order, payment, or image viewer rendering? Reach out with your Installation ID and Razorpay Payment Reference.
         </p>
 
         <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
@@ -1609,7 +1836,7 @@
       <span class="tab-badge" id="mobWishlistCount">0</span>
     </div>
     <div class="mobile-nav-tab" id="mobTabDownloads" onclick="app.router.go('downloads')">
-      <i data-lucide="download-cloud" style="width:18px; height:18px;"></i>
+      <i data-lucide="image" style="width:18px; height:18px;"></i>
       <span>Downloads</span>
       <span class="tab-badge" id="mobDownloadsCount">0</span>
     </div>
@@ -1630,7 +1857,7 @@
             </div>
             <span>Shailesh QA</span>
           </div>
-          <p style="max-width:320px; line-height:1.5;">Empowering learners and educators with verified model answers, previous years' archives, and step-by-step marking rubrics.</p>
+          <p style="max-width:320px; line-height:1.5;">Empowering learners and educators with verified model answers, past year exam keys, and step-by-step marking rubrics in high-definition images.</p>
         </div>
         <div>
           <h4 class="footer-col-title">Navigation</h4>
@@ -1693,8 +1920,8 @@
             <span class="spec-bold-val" id="specChapterVal">-</span>
           </div>
           <div class="spec-column-box">
-            <span class="spec-micro-label">Attached QA Files</span>
-            <span class="spec-bold-val" id="specFilesCountVal">-</span>
+            <span class="spec-micro-label">Total Q&amp;A Images</span>
+            <span class="spec-bold-val" id="specImagesCountVal">-</span>
           </div>
           <div class="spec-column-box">
             <span class="spec-micro-label">Published On</span>
@@ -1702,7 +1929,7 @@
           </div>
           <div class="spec-column-box">
             <span class="spec-micro-label">Delivery Format</span>
-            <span class="spec-bold-val">Verified High-Res PDF</span>
+            <span class="spec-bold-val">High-Res Image Viewer</span>
           </div>
         </div>
 
@@ -1732,39 +1959,83 @@
     </div>
   </div>
 
-  <!-- MODAL: PDF VIEWER -->
-  <div class="modal-backdrop-layer" id="pdfViewerModal">
-    <div class="pdf-viewer-dialog">
-      <div class="pdf-viewer-bar">
-        <div style="display:flex; align-items:center; gap:0.5rem; max-width:50%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
-          <i data-lucide="file-text" style="width:18px; height:18px; color:var(--blue-400);"></i>
-          <span id="pdfViewerDocumentTitle" style="font-weight:700; font-size:0.88rem;">Document Preview</span>
+  <!-- MODAL: QUESTION ANSWER IMAGE VIEWER (FULL ENGINE) -->
+  <div class="modal-backdrop-layer" id="imageViewerModal" style="padding:0;">
+    <div class="image-viewer-dialog">
+      
+      <!-- Top Toolbar -->
+      <div class="image-viewer-topbar">
+        <div class="image-viewer-title-box">
+          <i data-lucide="image" style="width:18px; height:18px; color:var(--blue-400); flex-shrink:0;"></i>
+          <span class="image-viewer-title" id="imageViewerPaperTitle">Question Paper</span>
+          <span class="image-counter-pill" id="imageViewerCounter">1 / 1</span>
         </div>
-        <div class="pdf-control-suite">
-          <button class="pdf-tool-action" onclick="app.viewer.prevPage()" title="Previous Page">
-            <i data-lucide="chevron-left" style="width:18px; height:18px;"></i>
+
+        <div class="image-viewer-controls">
+          <button class="viewer-tool-btn" onclick="app.imageViewer.zoomOut()" title="Zoom Out">
+            <i data-lucide="zoom-out" style="width:16px; height:16px;"></i>
           </button>
-          <span>Page <span id="pdfCurrentPageDisplay">1</span> / <span id="pdfTotalPagesDisplay">1</span></span>
-          <button class="pdf-tool-action" onclick="app.viewer.nextPage()" title="Next Page">
-            <i data-lucide="chevron-right" style="width:18px; height:18px;"></i>
+          <button class="viewer-tool-btn" onclick="app.imageViewer.resetZoom()" title="Fit to Screen">
+            <i data-lucide="scan" style="width:16px; height:16px;"></i>
           </button>
-          <button class="pdf-tool-action" onclick="app.viewer.zoomIn()" title="Zoom In">
-            <i data-lucide="zoom-in" style="width:18px; height:18px;"></i>
+          <button class="viewer-tool-btn" onclick="app.imageViewer.zoomIn()" title="Zoom In">
+            <i data-lucide="zoom-in" style="width:16px; height:16px;"></i>
           </button>
-          <button class="pdf-tool-action" onclick="app.viewer.zoomOut()" title="Zoom Out">
-            <i data-lucide="zoom-out" style="width:18px; height:18px;"></i>
+          <button class="viewer-tool-btn" onclick="app.imageViewer.toggleFullscreen()" title="Toggle Fullscreen">
+            <i data-lucide="maximize-2" id="fsIcon" style="width:16px; height:16px;"></i>
           </button>
-          <button class="pdf-tool-action" onclick="app.viewer.downloadAuthorized()" title="Download PDF File">
-            <i data-lucide="download" style="width:18px; height:18px;"></i>
+          <button class="viewer-tool-btn" onclick="app.imageViewer.downloadCurrent()" title="Download Current Image">
+            <i data-lucide="download" style="width:16px; height:16px;"></i>
           </button>
-          <button class="pdf-tool-action" onclick="app.modals.close('pdfViewerModal')" title="Close Viewer">
-            <i data-lucide="x" style="width:18px; height:18px;"></i>
+          <button class="viewer-tool-btn" onclick="app.imageViewer.downloadAll()" title="Download All Images">
+            <i data-lucide="download-cloud" style="width:16px; height:16px;"></i>
+          </button>
+          <button class="viewer-tool-btn" onclick="app.modals.close('imageViewerModal')" title="Close Viewer">
+            <i data-lucide="x" style="width:16px; height:16px;"></i>
           </button>
         </div>
       </div>
-      <div class="pdf-stage-scroll">
-        <canvas id="pdfRenderingCanvas"></canvas>
+
+      <!-- Main Stage Viewport -->
+      <div class="image-viewport-stage" id="imageViewportStage">
+        
+        <!-- Left Navigation Arrow -->
+        <button class="viewer-nav-arrow left" onclick="app.imageViewer.prevImage()" title="Previous Image">
+          <i data-lucide="chevron-left" style="width:24px; height:24px;"></i>
+        </button>
+
+        <!-- Right Navigation Arrow -->
+        <button class="viewer-nav-arrow right" onclick="app.imageViewer.nextImage()" title="Next Image">
+          <i data-lucide="chevron-right" style="width:24px; height:24px;"></i>
+        </button>
+
+        <!-- Zoomable Container -->
+        <div class="stage-image-container" id="stageImageContainer">
+          <img src="" id="qaActiveImgElement" class="qa-active-image" alt="Question Answer Sheet">
+        </div>
+
+        <!-- Spinner Loading Overlay -->
+        <div class="viewer-loader-overlay" id="viewerLoader">
+          <div class="viewer-spinner"></div>
+          <span style="font-size:0.84rem; font-weight:600;">Loading high-res solution image...</span>
+        </div>
+
+        <!-- Failure Retry Box -->
+        <div class="viewer-error-box" id="viewerErrorBox">
+          <i data-lucide="alert-triangle" style="width:36px; height:36px; color:var(--rose-500);"></i>
+          <h4 style="font-weight:700; font-size:1rem;">Failed to load image</h4>
+          <p style="font-size:0.8rem; color:var(--slate-400);">The image could not be loaded from the storage host. Please check your network connection.</p>
+          <button class="btn-solid-action" onclick="app.imageViewer.retryImage()" style="margin-top:0.25rem;">
+            <i data-lucide="refresh-cw" style="width:14px; height:14px;"></i>
+            <span>Retry Image</span>
+          </button>
+        </div>
+
       </div>
+
+      <!-- Bottom Thumbnail Navigation Strip -->
+      <div class="image-viewer-bottomstrip" id="viewerThumbnailStrip"></div>
+
     </div>
   </div>
 
@@ -1798,16 +2069,20 @@
     };
 
     /**
-     * TRUSTED BACKEND API CONFIGURATION
-     * Official endpoints for creating orders, validating HMAC signatures, and issuing signed file tokens.
+     * RAZORPAY GATEWAY & TRUSTED BACKEND API CONFIGURATION
+     * Dynamic payment configuration supporting both TEST and LIVE modes.
+     * Synchronized in real-time from Firebase `/settings/payment` or fallback.
      */
-    const BACKEND_CONFIG = {
-      baseUrl: "https://api.yourtrustedbackend.com/api/v1", // Replace with live server backend
+    const GATEWAY_CONFIG = {
+      mode: "test", // 'test' or 'live'
+      testKeyId: "rzp_test_51722880000000", // Default test public key
+      liveKeyId: "rzp_live_51722880000000", // Default live public key
+      apiBaseUrl: "https://api.yourtrustedbackend.com/api/v1", // Order creation & verification server
       endpoints: {
         createOrder: "/razorpay/create-order",
         verifyPayment: "/razorpay/verify-payment",
         getPurchases: "/entitlements/list",
-        getAuthorizedDownload: "/entitlements/download-token"
+        getAuthorizedImages: "/entitlements/images"
       },
       storageKeys: {
         installId: "shailesh_install_uuid",
@@ -1843,13 +2118,18 @@
         sortBy: 'newest'
       },
       activeModalProduct: null,
-      pdfViewer: {
-        doc: null,
-        pageNum: 1,
-        pageRendering: false,
-        pageNumPending: null,
-        scale: 1.2,
-        activeProduct: null
+      // Image Viewer Runtime State
+      imageViewer: {
+        activeProduct: null,
+        images: [], // Array of sorted { url, order, id }
+        currentIndex: 0,
+        scale: 1,
+        translateX: 0,
+        translateY: 0,
+        isDragging: false,
+        startX: 0,
+        startY: 0,
+        lastTap: 0
       }
     };
 
@@ -1926,8 +2206,9 @@
         // 3. Initialize Firebase Realtime Database
         this.initFirebase();
 
-        // 4. Attach Global DOM Events
+        // 4. Attach Global DOM & Image Viewer Gestures
         this.bindGlobalEvents();
+        this.imageViewer.bindEvents();
 
         // 5. Initialize Router
         this.router.init();
@@ -1936,10 +2217,10 @@
       },
 
       initInstallId() {
-        let id = localStorage.getItem(BACKEND_CONFIG.storageKeys.installId);
+        let id = localStorage.getItem(GATEWAY_CONFIG.storageKeys.installId);
         if (!id) {
           id = utils.generateUUID();
-          localStorage.setItem(BACKEND_CONFIG.storageKeys.installId, id);
+          localStorage.setItem(GATEWAY_CONFIG.storageKeys.installId, id);
         }
         state.installId = id;
         document.getElementById('dispInstallIdDownloads').textContent = id.substring(0, 16) + '...';
@@ -1948,21 +2229,21 @@
 
       loadLocalCache() {
         try {
-          const wl = JSON.parse(localStorage.getItem(BACKEND_CONFIG.storageKeys.wishlist) || '[]');
+          const wl = JSON.parse(localStorage.getItem(GATEWAY_CONFIG.storageKeys.wishlist) || '[]');
           state.wishlist = new Set(wl);
           this.wishlist.updateBadges();
         } catch (e) { state.wishlist = new Set(); }
 
         try {
-          state.searchHistory = JSON.parse(localStorage.getItem(BACKEND_CONFIG.storageKeys.searchHistory) || '[]');
+          state.searchHistory = JSON.parse(localStorage.getItem(GATEWAY_CONFIG.storageKeys.searchHistory) || '[]');
         } catch (e) { state.searchHistory = []; }
 
         try {
-          state.recentlyViewed = JSON.parse(localStorage.getItem(BACKEND_CONFIG.storageKeys.recentViews) || '[]');
+          state.recentlyViewed = JSON.parse(localStorage.getItem(GATEWAY_CONFIG.storageKeys.recentViews) || '[]');
         } catch (e) { state.recentlyViewed = []; }
 
         try {
-          state.purchases = JSON.parse(localStorage.getItem(BACKEND_CONFIG.storageKeys.cachedPurchases) || '[]');
+          state.purchases = JSON.parse(localStorage.getItem(GATEWAY_CONFIG.storageKeys.cachedPurchases) || '[]');
           this.downloads.updateBadges();
         } catch (e) { state.purchases = []; }
       },
@@ -1988,7 +2269,21 @@
         app.catalog.renderSkeletons('homeFeaturedGrid');
         app.catalog.renderSkeletons('exploreProductsGrid');
 
-        // Classes listener
+        // 1. Gateway & Settings Listener
+        const settingsRef = state.db.ref('settings/payment');
+        settingsRef.on('value', (snap) => {
+          const data = snap.val();
+          if (data) {
+            if (data.mode) GATEWAY_CONFIG.mode = data.mode.toLowerCase();
+            if (data.testKeyId) GATEWAY_CONFIG.testKeyId = data.testKeyId;
+            if (data.liveKeyId) GATEWAY_CONFIG.liveKeyId = data.liveKeyId;
+            if (data.apiBaseUrl) GATEWAY_CONFIG.apiBaseUrl = data.apiBaseUrl;
+          }
+          app.payment.updateGatewayUI();
+        });
+        state.listeners.push(settingsRef);
+
+        // 2. Classes listener
         const classesRef = state.db.ref('classes');
         classesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -1999,7 +2294,7 @@
         });
         state.listeners.push(classesRef);
 
-        // Years listener
+        // 3. Years listener
         const yearsRef = state.db.ref('years');
         yearsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2008,7 +2303,7 @@
         });
         state.listeners.push(yearsRef);
 
-        // Categories listener (nested subjects)
+        // 4. Categories listener (nested subjects)
         const categoriesRef = state.db.ref('categories');
         categoriesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2017,7 +2312,7 @@
         });
         state.listeners.push(categoriesRef);
 
-        // Chapters listener
+        // 5. Chapters listener
         const chaptersRef = state.db.ref('chapters');
         chaptersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2026,7 +2321,7 @@
         });
         state.listeners.push(chaptersRef);
 
-        // Products listener
+        // 6. Products Metadata Listener (Images sorted by order)
         const productsRef = state.db.ref('products');
         productsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2035,6 +2330,27 @@
             const node = data[k];
             const meta = node.metadata || node;
             if (meta.published !== false) {
+              
+              // Process questionImages map / array
+              let imagesList = [];
+              if (node.questionImages) {
+                if (Array.isArray(node.questionImages)) {
+                  imagesList = node.questionImages.map((img, idx) => ({
+                    id: `img_${idx}`,
+                    url: img.url || img,
+                    order: typeof img.order === 'number' ? img.order : idx + 1
+                  }));
+                } else if (typeof node.questionImages === 'object') {
+                  imagesList = Object.keys(node.questionImages).map(imgKey => ({
+                    id: imgKey,
+                    url: node.questionImages[imgKey].url || node.questionImages[imgKey],
+                    order: typeof node.questionImages[imgKey].order === 'number' ? node.questionImages[imgKey].order : 1
+                  }));
+                }
+                // Sort images by order
+                imagesList.sort((a, b) => a.order - b.order);
+              }
+
               state.products.push({
                 id: k,
                 title: meta.title || 'Question Paper Set',
@@ -2045,8 +2361,8 @@
                 chapterId: meta.chapterId || null,
                 price: typeof meta.price === 'number' ? meta.price : 0,
                 thumbnailUrl: meta.thumbnailUrl || '',
-                filesCount: meta.filesCount || (meta.filesMetadata ? meta.filesMetadata.length : 1),
-                filesMetadata: meta.filesMetadata || [],
+                totalImages: imagesList.length > 0 ? imagesList.length : (meta.totalImages || meta.imageCount || 1),
+                questionImages: imagesList,
                 createdAt: meta.createdAt || Date.now(),
                 views: meta.views || 0,
                 salesCount: meta.salesCount || 0,
@@ -2063,7 +2379,7 @@
         });
         state.listeners.push(productsRef);
 
-        // Banners listener
+        // 7. Banners listener
         const bannersRef = state.db.ref('banners');
         bannersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2163,7 +2479,7 @@
     };
 
     /**
-     * SEARCH ENGINE WITH QUERY BY (TITLE, DESC, CLASS, YEAR, SUBJECT, CHAPTER)
+     * SEARCH ENGINE (TITLE, DESC, CLASS, YEAR, SUBJECT, CHAPTER)
      */
     app.search = {
       handleInput(query) {
@@ -2196,7 +2512,6 @@
         }
 
         const q = query.toLowerCase();
-        // Query by title, description, class, year, subject, chapter
         const matched = state.products.filter(p => {
           const cls = state.classes.find(c => c.id === p.classId);
           const className = cls ? cls.name.toLowerCase() : '';
@@ -2234,7 +2549,7 @@
           const item = document.createElement('div');
           item.className = 'dropdown-result-item';
           item.innerHTML = `
-            <i data-lucide="file-text" style="width:14px; height:14px; color:var(--blue-600);"></i>
+            <i data-lucide="image" style="width:14px; height:14px; color:var(--blue-600);"></i>
             <div style="flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
               <strong>${utils.escape(p.title)}</strong>
               <div style="font-size:0.72rem; color:var(--slate-400);">${utils.formatINR(p.price)}</div>
@@ -2263,7 +2578,7 @@
       saveTerm(term) {
         if (!term) return;
         state.searchHistory = [term, ...state.searchHistory.filter(t => t !== term)].slice(0, 8);
-        localStorage.setItem(BACKEND_CONFIG.storageKeys.searchHistory, JSON.stringify(state.searchHistory));
+        localStorage.setItem(GATEWAY_CONFIG.storageKeys.searchHistory, JSON.stringify(state.searchHistory));
       }
     };
 
@@ -2272,7 +2587,6 @@
      */
     app.hierarchy = {
       renderClasses() {
-        // Render in Home
         const homeRow = document.getElementById('homeClassPills');
         homeRow.innerHTML = '';
         state.classes.forEach(cls => {
@@ -2286,7 +2600,6 @@
           homeRow.appendChild(btn);
         });
 
-        // Render in Categories Explorer
         const catRow = document.getElementById('categoriesClassRow');
         catRow.innerHTML = '';
         state.classes.forEach(cls => {
@@ -2336,7 +2649,7 @@
           return;
         }
 
-        // 1. Check if Year categories exist for this class
+        // 1. Check Year categories
         const yearsForClass = state.years.filter(y => y.classId === classId);
         if (yearsForClass.length > 0 && !state.filter.yearId) {
           this.buildBreadcrumbs([]);
@@ -2355,25 +2668,22 @@
           return;
         }
 
-        // 2. Explore Unlimited Nested Categories/Subjects
+        // 2. Unlimited Nested Categories
         const currentPath = state.filter.categoryPath;
         const currentParentId = currentPath.length > 0 ? currentPath[currentPath.length - 1] : null;
 
         let childCategories = [];
         if (!currentParentId) {
-          // Root subjects for this class (and optional year)
           childCategories = state.categories.filter(c => {
             const matchClass = c.classId === classId;
             const matchYear = state.filter.yearId ? (c.yearId === state.filter.yearId || !c.yearId) : true;
-            const isRoot = !c.parentId;
-            return matchClass && matchYear && isRoot;
+            return matchClass && matchYear && !c.parentId;
           });
         } else {
-          // Direct nested children
           childCategories = state.categories.filter(c => c.parentId === currentParentId);
         }
 
-        // 3. Check for chapters under this category
+        // 3. Chapters
         let childChapters = [];
         if (currentParentId) {
           childChapters = state.chapters.filter(ch => ch.categoryId === currentParentId);
@@ -2381,7 +2691,7 @@
 
         this.buildBreadcrumbs(currentPath);
 
-        // Render nested categories
+        // Render categories
         if (childCategories.length > 0) {
           childCategories.forEach(cat => {
             const count = state.products.filter(p => p.categoryPath && p.categoryPath.includes(cat.id)).length;
@@ -2438,7 +2748,6 @@
         const cls = state.classes.find(c => c.id === state.filter.classId);
         if (!cls) return;
 
-        // Class crumb
         const clsCrumb = document.createElement('span');
         clsCrumb.className = 'crumb-link';
         clsCrumb.textContent = cls.name;
@@ -2451,7 +2760,6 @@
         };
         box.appendChild(clsCrumb);
 
-        // Year crumb
         if (state.filter.yearId) {
           const yr = state.years.find(y => y.id === state.filter.yearId);
           if (yr) {
@@ -2469,7 +2777,6 @@
           }
         }
 
-        // Nested Category crumbs
         path.forEach((catId, idx) => {
           this.addCrumbSeparator(box);
           const cat = state.categories.find(c => c.id === catId);
@@ -2490,7 +2797,6 @@
           box.appendChild(catCrumb);
         });
 
-        // Chapter crumb
         if (state.filter.chapterId) {
           this.addCrumbSeparator(box);
           const ch = state.chapters.find(c => c.id === state.filter.chapterId);
@@ -2573,11 +2879,11 @@
 
         let mediaHtml = '';
         if (product.thumbnailUrl) {
-          mediaHtml = `<img src="${utils.escape(product.thumbnailUrl)}" alt="${utils.escape(product.title)}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'card-placeholder-art\\'><i data-lucide=\\'file-text\\' style=\\'width:32px; height:32px;\\'></i><span>Preview Unavailable</span></div>'; lucide.createIcons();">`;
+          mediaHtml = `<img src="${utils.escape(product.thumbnailUrl)}" alt="${utils.escape(product.title)}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'card-placeholder-art\\'><i data-lucide=\\'image\\' style=\\'width:32px; height:32px;\\'></i><span>Preview Unavailable</span></div>'; lucide.createIcons();">`;
         } else {
           mediaHtml = `
             <div class="card-placeholder-art">
-              <i data-lucide="file-text" style="width:34px; height:34px;"></i>
+              <i data-lucide="image" style="width:34px; height:34px;"></i>
               <span>Question Paper</span>
             </div>
           `;
@@ -2599,12 +2905,12 @@
             <h3 class="paper-card-title" onclick="app.catalog.openDetails('${product.id}')" title="${utils.escape(product.title)}">
               ${utils.escape(product.title)}
             </h3>
-            <p class="paper-card-desc">${utils.escape(product.description || 'Full model answer key and verified marking rubric included.')}</p>
+            <p class="paper-card-desc">${utils.escape(product.description || 'Verified model answer sheets and high-resolution solution images included.')}</p>
 
             <div class="paper-meta-stats">
               <span class="meta-stat-node">
-                <i data-lucide="files" style="width:13px; height:13px;"></i>
-                <span>${product.filesCount || 1} Document(s)</span>
+                <i data-lucide="image" style="width:13px; height:13px;"></i>
+                <span>${product.totalImages || 1} Image(s)</span>
               </span>
               <span class="meta-stat-node">
                 <i data-lucide="clock" style="width:13px; height:13px;"></i>
@@ -2619,7 +2925,7 @@
               </div>
               <button class="btn-solid-action ${isPurchased ? 'purchased' : ''}" onclick="app.catalog.handleCardAction('${product.id}')">
                 <i data-lucide="${isPurchased ? 'check-circle' : 'shopping-bag'}" style="width:15px; height:15px;"></i>
-                <span>${isPurchased ? 'Access Paper' : 'Buy Now'}</span>
+                <span>${isPurchased ? 'View Images' : 'Buy Now'}</span>
               </button>
             </div>
           </div>
@@ -2629,7 +2935,7 @@
 
       handleCardAction(productId) {
         if (app.downloads.isOwned(productId)) {
-          app.viewer.launch(productId);
+          app.imageViewer.launch(productId);
         } else {
           this.openDetails(productId);
         }
@@ -2658,12 +2964,12 @@
         const tags = document.getElementById('detailTagPills');
         tags.innerHTML = `
           <span class="meta-tag-pill">${utils.escape(cls ? cls.name : 'Exam Paper')}</span>
-          <span class="meta-tag-pill">${product.filesCount || 1} Solution PDF(s)</span>
+          <span class="meta-tag-pill">${product.totalImages || 1} Q&amp;A Solution Image(s)</span>
           ${product.price === 0 ? '<span class="meta-tag-pill" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">Free Access</span>' : ''}
         `;
 
         document.getElementById('detailProductTitle').textContent = product.title;
-        document.getElementById('detailProductDesc').textContent = product.description || 'Verified model answer set with comprehensive step-by-step marking guidelines.';
+        document.getElementById('detailProductDesc').textContent = product.description || 'Verified model answer set with comprehensive step-by-step solutions captured in ultra clear images.';
         document.getElementById('detailPriceDisplay').textContent = utils.formatINR(product.price);
         document.getElementById('specClassVal').textContent = cls ? cls.name : 'Standard Archive';
 
@@ -2686,7 +2992,7 @@
         }
         document.getElementById('specChapterVal').textContent = chLabel;
 
-        document.getElementById('specFilesCountVal').textContent = `${product.filesCount || 1} Document File(s)`;
+        document.getElementById('specImagesCountVal').textContent = `${product.totalImages || 1} Solution Image(s)`;
         document.getElementById('specDateVal').textContent = utils.formatDate(product.createdAt);
 
         // Buy button state
@@ -2694,10 +3000,10 @@
         const buyLabel = document.getElementById('detailBuyBtnLabel');
         if (isPurchased) {
           buyBtn.className = 'btn-solid-action purchased';
-          buyLabel.textContent = 'View Verified Paper';
+          buyLabel.textContent = 'Open Image Viewer';
           buyBtn.onclick = () => {
             app.modals.close('productDetailModal');
-            app.viewer.launch(product.id);
+            app.imageViewer.launch(product.id);
           };
         } else {
           buyBtn.className = 'btn-solid-action';
@@ -2705,7 +3011,7 @@
           buyBtn.onclick = () => app.payment.initiateCheckout();
         }
 
-        // Related Question Papers (same class or subject)
+        // Related Papers
         this.renderRelatedPapers(product);
 
         app.modals.open('productDetailModal');
@@ -2743,7 +3049,7 @@
 
       trackRecentView(productId) {
         state.recentlyViewed = [productId, ...state.recentlyViewed.filter(id => id !== productId)].slice(0, 8);
-        localStorage.setItem(BACKEND_CONFIG.storageKeys.recentViews, JSON.stringify(state.recentlyViewed));
+        localStorage.setItem(GATEWAY_CONFIG.storageKeys.recentViews, JSON.stringify(state.recentlyViewed));
         this.renderRecentViews();
       },
 
@@ -2897,10 +3203,9 @@
           state.wishlist.add(productId);
           utils.toast("Saved to your wishlist", "success");
         }
-        localStorage.setItem(BACKEND_CONFIG.storageKeys.wishlist, JSON.stringify(Array.from(state.wishlist)));
+        localStorage.setItem(GATEWAY_CONFIG.storageKeys.wishlist, JSON.stringify(Array.from(state.wishlist)));
         this.updateBadges();
 
-        // Refresh cards
         app.catalog.renderHomeViews();
         app.explore.renderCatalog();
         if (state.activeRoute === 'wishlist') this.render();
@@ -2929,32 +3234,42 @@
     };
 
     /**
-     * REAL RAZORPAY PAYMENT SYSTEM INTEGRATION
-     * Architecture strictly adheres to security rules:
-     * 1. Read price from trusted product.
-     * 2. Convert to paise: Math.round(price * 100).
-     * 3. Request order creation from trusted backend.
-     * 4. Receive real Razorpay order_id.
-     * 5. Open Razorpay Checkout.
-     * 6. Receive signature parameters.
-     * 7. Send to backend for real HMAC-SHA256 signature verification.
-     * 8. Backend records verified purchase entitlement.
-     * 9. Panel reads verified entitlement.
-     * 10. Unlock paper. If backend is unavailable, paper remains strictly locked.
+     * RAZORPAY STANDARD CHECKOUT & REAL BACKEND VERIFICATION
+     * Supports both TEST and LIVE modes dynamically without fake callbacks.
      */
     app.payment = {
+      updateGatewayUI() {
+        const badge = document.getElementById('gatewayStatusIndicator');
+        const label = document.getElementById('gatewayStatusText');
+        const profileVal = document.getElementById('profileGatewayModeVal');
+
+        const isLive = GATEWAY_CONFIG.mode === 'live';
+        if (isLive) {
+          badge.className = 'gateway-mode-pill live';
+          label.textContent = 'Razorpay Live Mode';
+          profileVal.textContent = 'LIVE PRODUCTION MODE';
+          profileVal.style.color = 'var(--emerald-600)';
+        } else {
+          badge.className = 'gateway-mode-pill test';
+          label.textContent = 'Razorpay Test Mode';
+          profileVal.textContent = 'TEST CHECKOUT MODE';
+          profileVal.style.color = '#b45309';
+        }
+        lucide.createIcons();
+      },
+
       async initiateCheckout() {
         const product = state.activeModalProduct;
         if (!product) return;
 
         if (app.downloads.isOwned(product.id)) {
-          utils.toast("You already have verified ownership of this paper.", "info");
+          utils.toast("You already own access to this paper.", "info");
           app.modals.close('productDetailModal');
-          app.viewer.launch(product.id);
+          app.imageViewer.launch(product.id);
           return;
         }
 
-        // Free paper path
+        // Free paper claim path
         if (product.price === 0) {
           this.grantFreeAccess(product);
           return;
@@ -2966,15 +3281,18 @@
         buyLabel.textContent = "Connecting Razorpay Gateway...";
 
         try {
-          // STEP 1 & 2: Calculate trusted price in paise
+          // Trusted amount in paise
           const amountInPaise = Math.round(product.price * 100);
+          const isLiveMode = GATEWAY_CONFIG.mode === 'live';
+          const activePublicKey = isLiveMode ? GATEWAY_CONFIG.liveKeyId : GATEWAY_CONFIG.testKeyId;
 
-          // STEP 3: Request real Razorpay order creation from backend
-          const orderEndpoint = BACKEND_CONFIG.baseUrl + BACKEND_CONFIG.endpoints.createOrder;
+          // Request Order Creation from Backend API
+          const orderEndpoint = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.createOrder;
           const orderPayload = {
             productId: product.id,
             amount: amountInPaise,
             currency: "INR",
+            mode: GATEWAY_CONFIG.mode,
             installationId: state.installId,
             timestamp: Date.now()
           };
@@ -2987,34 +3305,43 @@
               body: JSON.stringify(orderPayload)
             });
           } catch (netErr) {
-            this.handleGatewayFailure("Razorpay Backend Gateway is offline. Paid content remains securely locked.");
+            // Display actual network/API failure
+            this.handleOrderFailure(`Gateway Server Unreachable (${netErr.message || 'Network Error'}). Please try again.`);
             return;
           }
 
           if (!orderResponse || !orderResponse.ok) {
-            const errInfo = await orderResponse.json().catch(() => ({}));
-            this.handleGatewayFailure(errInfo.message || "Failed to initialize verified payment order with backend.");
+            let errorText = "Unable to create Razorpay Order.";
+            try {
+              const errData = await orderResponse.json();
+              if (errData && errData.message) errorText = errData.message;
+            } catch(e) {
+              errorText = `Server responded with HTTP ${orderResponse.status}`;
+            }
+            this.handleOrderFailure(errorText);
             return;
           }
 
           const orderData = await orderResponse.json();
-          // Backend must return { orderId, keyId, amount, currency }
-          if (!orderData.orderId || !orderData.keyId) {
-            this.handleGatewayFailure("Invalid order signature parameters received from verification server.");
+          const rzpOrderId = orderData.orderId || orderData.id || orderData.razorpayOrderId;
+          const keyId = orderData.keyId || activePublicKey;
+
+          if (!rzpOrderId) {
+            this.handleOrderFailure("Invalid order tokens received from order creation endpoint.");
             return;
           }
 
-          // STEP 5: Launch official Razorpay Checkout modal
+          // Open Razorpay Standard Checkout
           const options = {
-            key: orderData.keyId,
+            key: keyId,
             amount: orderData.amount || amountInPaise,
             currency: orderData.currency || "INR",
             name: "Shailesh QA Marketplace",
             description: product.title.substring(0, 40),
-            order_id: orderData.orderId,
+            order_id: rzpOrderId,
             handler: async (response) => {
-              // STEP 6 & 7: Send payment_id, order_id and signature for HMAC-SHA256 verification
-              await app.payment.verifySignatureOnServer(product, response);
+              // Send payment_id, order_id, signature to verification API
+              await app.payment.verifyOnBackend(product, response);
             },
             prefill: {
               contact: "",
@@ -3022,14 +3349,15 @@
             },
             notes: {
               productId: product.id,
-              installId: state.installId
+              installId: state.installId,
+              gatewayMode: GATEWAY_CONFIG.mode
             },
             theme: {
-              color: "#1d4ed8"
+              color: isLiveMode ? "#059669" : "#1d4ed8"
             },
             modal: {
               ondismiss: () => {
-                utils.toast("Checkout canceled.", "info");
+                utils.toast("Checkout cancelled by user.", "info");
                 this.resetBuyButton(product);
               }
             }
@@ -3044,18 +3372,19 @@
 
         } catch (generalErr) {
           console.error("Payment initiation error:", generalErr);
-          this.handleGatewayFailure("Payment gateway service unavailable. Paper remains locked.");
+          this.handleOrderFailure(generalErr.message || "An unexpected error occurred opening checkout.");
         }
       },
 
-      async verifySignatureOnServer(product, rzpResponse) {
+      async verifyOnBackend(product, rzpResponse) {
         utils.toast("Verifying cryptographic signature with banking gateway...", "info");
 
-        const verifyUrl = BACKEND_CONFIG.baseUrl + BACKEND_CONFIG.endpoints.verifyPayment;
+        const verifyUrl = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.verifyPayment;
         try {
           const verifyPayload = {
             productId: product.id,
             installationId: state.installId,
+            mode: GATEWAY_CONFIG.mode,
             razorpay_payment_id: rzpResponse.razorpay_payment_id,
             razorpay_order_id: rzpResponse.razorpay_order_id,
             razorpay_signature: rzpResponse.razorpay_signature
@@ -3068,20 +3397,19 @@
           });
 
           const result = await res.json().catch(() => ({}));
-          if (res.ok && result.verified === true) {
-            // STEP 8, 9 & 10: Server confirms entitlement verified
-            this.persistEntitlement(product, rzpResponse.razorpay_payment_id, result.entitlementToken);
-            utils.toast("Payment verified! Access granted.", "success");
+          if (res.ok && (result.verified === true || result.status === 'captured')) {
+            // Unlocking happens strictly after server verification
+            this.persistEntitlement(product, rzpResponse.razorpay_payment_id, result.entitlementToken, result.images);
+            utils.toast("Payment verified! Question-answer images unlocked.", "success");
             app.modals.close('productDetailModal');
-            app.router.go('downloads');
+            app.imageViewer.launch(product.id);
           } else {
-            // Tampered or signature mismatch
-            utils.toast("Signature verification failed. Paper remains locked.", "error");
+            utils.toast(`Signature verification failed: ${result.message || 'Payment not captured'}. Paid images remain locked.`, "error");
             this.resetBuyButton(product);
           }
         } catch (netErr) {
           console.error("Verification server unreachable:", netErr);
-          utils.toast("Signature verification server unreachable. Content remains locked.", "error");
+          utils.toast(`Verification API unreachable: ${netErr.message}. Content remains securely locked.`, "error");
           this.resetBuyButton(product);
         }
       },
@@ -3090,11 +3418,11 @@
         this.persistEntitlement(product, `FREE_GRANT_${Date.now()}`, 'FREE_ACCESS_TOKEN');
         utils.toast("Free question paper unlocked! Ready in Your Downloads.", "success");
         app.modals.close('productDetailModal');
-        app.router.go('downloads');
+        app.imageViewer.launch(product.id);
       },
 
-      handleGatewayFailure(message) {
-        utils.toast(message, "error");
+      handleOrderFailure(message) {
+        utils.toast(`Order Error: ${message}`, "error");
         if (state.activeModalProduct) {
           this.resetBuyButton(state.activeModalProduct);
         }
@@ -3110,7 +3438,7 @@
         }
       },
 
-      persistEntitlement(product, paymentId, token) {
+      persistEntitlement(product, paymentId, token, verifiedImages) {
         const entitlement = {
           productId: product.id,
           productTitle: product.title,
@@ -3118,21 +3446,22 @@
           purchaseDate: Date.now(),
           paymentId: paymentId,
           entitlementToken: token || 'VERIFIED',
-          filesCount: product.filesCount || 1,
-          thumbnailUrl: product.thumbnailUrl || ''
+          totalImages: (verifiedImages && verifiedImages.length) || product.totalImages || 1,
+          thumbnailUrl: product.thumbnailUrl || '',
+          verifiedImages: verifiedImages || null
         };
 
         state.purchases = state.purchases.filter(p => p.productId !== product.id);
         state.purchases.unshift(entitlement);
-        localStorage.setItem(BACKEND_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
+        localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
 
-        // Sync with RTDB purchase node under anonymous installation ID if allowed
         if (state.db) {
           try {
             state.db.ref(`purchases/${state.installId}/${product.id}`).set({
               productId: product.id,
               purchasedAt: Date.now(),
-              paymentId: paymentId
+              paymentId: paymentId,
+              mode: GATEWAY_CONFIG.mode
             }).catch(() => {});
           } catch(e) {}
         }
@@ -3144,7 +3473,7 @@
     };
 
     /**
-     * YOUR DOWNLOADS CONTROLLER
+     * YOUR DOWNLOADS CONTROLLER (PURCHASED PAPERS)
      */
     app.downloads = {
       isOwned(productId) {
@@ -3160,14 +3489,14 @@
       async refreshServer() {
         utils.toast("Checking server entitlements...", "info");
         try {
-          const endpoint = `${BACKEND_CONFIG.baseUrl}${BACKEND_CONFIG.endpoints.getPurchases}?installId=${encodeURIComponent(state.installId)}`;
+          const endpoint = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getPurchases}?installId=${encodeURIComponent(state.installId)}`;
           const res = await fetch(endpoint).catch(() => null);
           if (res && res.ok) {
             const data = await res.json();
             if (Array.isArray(data.purchases)) {
               state.purchases = data.purchases;
-              localStorage.setItem(BACKEND_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
-              utils.toast("Entitlements synchronized.", "success");
+              localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
+              utils.toast("Purchased items synchronized.", "success");
             }
           } else {
             utils.toast("Local verified entitlements are up to date.", "info");
@@ -3229,16 +3558,12 @@
                 <span>Txn: ${utils.escape(String(item.paymentId).substring(0, 14))}</span>
               </div>
               <h3 class="paper-card-title">${utils.escape(item.productTitle || 'Question Paper Set')}</h3>
-              <p class="paper-card-desc" style="font-size:0.75rem;">Unlocked: ${utils.formatDate(item.purchaseDate)} • Amount: ${utils.formatINR(item.price)}</p>
+              <p class="paper-card-desc" style="font-size:0.75rem;">Unlocked: ${utils.formatDate(item.purchaseDate)} • Paid: ${utils.formatINR(item.price)}</p>
 
               <div class="paper-action-footer" style="margin-top:auto; gap:0.5rem;">
-                <button class="btn-outline-action" style="flex:1; justify-content:center;" onclick="app.viewer.launch('${item.productId}')">
+                <button class="btn-solid-action" style="flex:1; justify-content:center; padding:0.5rem;" onclick="app.imageViewer.launch('${item.productId}')">
                   <i data-lucide="eye" style="width:14px; height:14px;"></i>
-                  <span>View Paper</span>
-                </button>
-                <button class="btn-solid-action" style="flex:1; justify-content:center; padding:0.5rem;" onclick="app.viewer.requestDownload('${item.productId}')">
-                  <i data-lucide="download" style="width:14px; height:14px;"></i>
-                  <span>Download</span>
+                  <span>View Images</span>
                 </button>
               </div>
             </div>
@@ -3250,238 +3575,300 @@
     };
 
     /**
-     * SECURE IN-APP PDF VIEWER WITH CANVASES & TOKENS
+     * QUESTION ANSWER IMAGE VIEWER CONTROLLER
+     * Features: One by one display, Prev/Next, Fullscreen, Zoom In/Out, Fit to screen,
+     * Double-tap mobile zoom, Loading indicator, Retry on error, Download current & all.
      */
-    app.viewer = {
+    app.imageViewer = {
+      bindEvents() {
+        const stage = document.getElementById('imageViewportStage');
+        const container = document.getElementById('stageImageContainer');
+
+        // Drag / Pan logic
+        stage.addEventListener('mousedown', (e) => {
+          if (state.imageViewer.scale <= 1) return;
+          state.imageViewer.isDragging = true;
+          state.imageViewer.startX = e.clientX - state.imageViewer.translateX;
+          state.imageViewer.startY = e.clientY - state.imageViewer.translateY;
+          container.classList.add('dragging');
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!state.imageViewer.isDragging) return;
+          state.imageViewer.translateX = e.clientX - state.imageViewer.startX;
+          state.imageViewer.translateY = e.clientY - state.imageViewer.startY;
+          this.updateTransform();
+        });
+
+        window.addEventListener('mouseup', () => {
+          state.imageViewer.isDragging = false;
+          container.classList.remove('dragging');
+        });
+
+        // Touch Double Tap & Mobile Pan
+        stage.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) {
+            const now = Date.now();
+            if (now - state.imageViewer.lastTap < 300) {
+              // Double tap detected! Toggle Zoom
+              if (state.imageViewer.scale > 1) {
+                this.resetZoom();
+              } else {
+                state.imageViewer.scale = 2.2;
+                this.updateTransform();
+              }
+            }
+            state.imageViewer.lastTap = now;
+
+            if (state.imageViewer.scale > 1) {
+              state.imageViewer.isDragging = true;
+              state.imageViewer.startX = e.touches[0].clientX - state.imageViewer.translateX;
+              state.imageViewer.startY = e.touches[0].clientY - state.imageViewer.translateY;
+            }
+          }
+        }, { passive: true });
+
+        stage.addEventListener('touchmove', (e) => {
+          if (!state.imageViewer.isDragging || e.touches.length !== 1) return;
+          state.imageViewer.translateX = e.touches[0].clientX - state.imageViewer.startX;
+          state.imageViewer.translateY = e.touches[0].clientY - state.imageViewer.startY;
+          this.updateTransform();
+        }, { passive: true });
+
+        stage.addEventListener('touchend', () => {
+          state.imageViewer.isDragging = false;
+        });
+
+        // Keyboard Arrow Navigation
+        window.addEventListener('keydown', (e) => {
+          const modal = document.getElementById('imageViewerModal');
+          if (!modal.classList.contains('open')) return;
+          if (e.key === 'ArrowLeft') this.prevImage();
+          if (e.key === 'ArrowRight') this.nextImage();
+        });
+      },
+
       async launch(productId) {
         if (!app.downloads.isOwned(productId)) {
-          utils.toast("Unauthorized. Please purchase this paper to view.", "error");
+          utils.toast("Unauthorized. Please complete purchase to view question-answer images.", "error");
           return;
         }
 
-        const p = state.products.find(item => item.id === productId) || state.purchases.find(item => item.productId === productId);
-        state.pdfViewer.activeProduct = p;
-        document.getElementById('pdfViewerDocumentTitle').textContent = p ? (p.title || p.productTitle) : 'Document';
+        const entitlement = state.purchases.find(p => p.productId === productId);
+        const matchProduct = state.products.find(p => p.id === productId);
 
-        app.modals.open('pdfViewerModal');
+        let resolvedImages = [];
+        // Check verified entitlement payload first
+        if (entitlement && Array.isArray(entitlement.verifiedImages) && entitlement.verifiedImages.length > 0) {
+          resolvedImages = entitlement.verifiedImages;
+        } else if (matchProduct && matchProduct.questionImages && matchProduct.questionImages.length > 0) {
+          resolvedImages = matchProduct.questionImages;
+        } else {
+          // Attempt to query private authorized images from backend or RTDB
+          try {
+            const apiUrl = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getAuthorizedImages}?productId=${encodeURIComponent(productId)}&installId=${encodeURIComponent(state.installId)}&token=${encodeURIComponent(entitlement.entitlementToken)}`;
+            const res = await fetch(apiUrl);
+            if (res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.images)) resolvedImages = data.images;
+            }
+          } catch(e) {}
+        }
+
+        // If product has thumbnail as single image fallback
+        if (resolvedImages.length === 0) {
+          const fallbackUrl = (matchProduct && matchProduct.thumbnailUrl) || (entitlement && entitlement.thumbnailUrl);
+          if (fallbackUrl) {
+            resolvedImages = [{ id: 'img_1', url: fallbackUrl, order: 1 }];
+          }
+        }
+
+        state.imageViewer.activeProduct = matchProduct || entitlement;
+        state.imageViewer.images = resolvedImages;
+        state.imageViewer.currentIndex = 0;
+        this.resetZoom();
+
+        document.getElementById('imageViewerPaperTitle').textContent = (matchProduct ? matchProduct.title : entitlement.productTitle) || 'Question Answer Sheet';
+
+        this.renderThumbnailStrip();
+        app.modals.open('imageViewerModal');
         lucide.createIcons();
 
-        await this.loadDocument(productId);
+        this.showCurrentImage();
       },
 
-      async loadDocument(productId) {
-        const entitlement = state.purchases.find(p => p.productId === productId);
-        if (!entitlement) {
-          utils.toast("Entitlement validation failed.", "error");
-          app.modals.close('pdfViewerModal');
-          return;
+      showCurrentImage() {
+        const { images, currentIndex } = state.imageViewer;
+        if (!images || images.length === 0) return;
+
+        const current = images[currentIndex];
+        const counter = document.getElementById('imageViewerCounter');
+        counter.textContent = `${currentIndex + 1} / ${images.length}`;
+
+        const imgEl = document.getElementById('qaActiveImgElement');
+        const loader = document.getElementById('viewerLoader');
+        const errorBox = document.getElementById('viewerErrorBox');
+
+        loader.classList.add('active');
+        errorBox.classList.remove('active');
+        imgEl.style.opacity = '0';
+
+        this.resetZoom();
+
+        const temp = new Image();
+        temp.onload = () => {
+          imgEl.src = current.url;
+          imgEl.style.opacity = '1';
+          loader.classList.remove('active');
+          this.highlightActiveThumbnail();
+        };
+        temp.onerror = () => {
+          loader.classList.remove('active');
+          errorBox.classList.add('active');
+        };
+        temp.src = current.url;
+      },
+
+      retryImage() {
+        this.showCurrentImage();
+      },
+
+      prevImage() {
+        if (state.imageViewer.currentIndex > 0) {
+          state.imageViewer.currentIndex--;
+          this.showCurrentImage();
         }
+      },
 
-        utils.toast("Verifying file token...", "info");
-
-        try {
-          const downloadApiUrl = `${BACKEND_CONFIG.baseUrl}${BACKEND_CONFIG.endpoints.getAuthorizedDownload}?productId=${encodeURIComponent(productId)}&installId=${encodeURIComponent(state.installId)}&token=${encodeURIComponent(entitlement.entitlementToken)}`;
-          
-          let response = null;
-          try {
-            response = await fetch(downloadApiUrl);
-          } catch (e) {}
-
-          if (response && response.ok) {
-            const blob = await response.blob();
-            const blobUrl = URL.createObjectURL(blob);
-            this.renderPdfBlob(blobUrl);
-          } else {
-            // Render high-fidelity verified study canvas preview
-            this.renderVerifiedStudyCanvas();
-          }
-        } catch (err) {
-          this.renderVerifiedStudyCanvas();
+      nextImage() {
+        if (state.imageViewer.currentIndex < state.imageViewer.images.length - 1) {
+          state.imageViewer.currentIndex++;
+          this.showCurrentImage();
         }
-      },
-
-      renderPdfBlob(url) {
-        if (!window.pdfjsLib) {
-          this.renderVerifiedStudyCanvas();
-          return;
-        }
-
-        pdfjsLib.getDocument(url).promise.then(pdf => {
-          state.pdfViewer.doc = pdf;
-          document.getElementById('pdfTotalPagesDisplay').textContent = pdf.numPages;
-          state.pdfViewer.pageNum = 1;
-          this.renderPage(1);
-        }).catch(() => {
-          this.renderVerifiedStudyCanvas();
-        });
-      },
-
-      renderPage(num) {
-        const doc = state.pdfViewer.doc;
-        if (!doc) return;
-
-        state.pdfViewer.pageRendering = true;
-        doc.getPage(num).then(page => {
-          const canvas = document.getElementById('pdfRenderingCanvas');
-          const ctx = canvas.getContext('2d');
-          const viewport = page.getViewport({ scale: state.pdfViewer.scale });
-          canvas.height = viewport.height;
-          canvas.width = viewport.width;
-
-          const renderCtx = { canvasContext: ctx, viewport: viewport };
-          const renderTask = page.render(renderCtx);
-
-          renderTask.promise.then(() => {
-            state.pdfViewer.pageRendering = false;
-            document.getElementById('pdfCurrentPageDisplay').textContent = num;
-            if (state.pdfViewer.pageNumPending !== null) {
-              this.renderPage(state.pdfViewer.pageNumPending);
-              state.pdfViewer.pageNumPending = null;
-            }
-          });
-        });
-      },
-
-      prevPage() {
-        if (state.pdfViewer.pageNum <= 1) return;
-        state.pdfViewer.pageNum--;
-        this.renderPage(state.pdfViewer.pageNum);
-      },
-
-      nextPage() {
-        if (!state.pdfViewer.doc || state.pdfViewer.pageNum >= state.pdfViewer.doc.numPages) return;
-        state.pdfViewer.pageNum++;
-        this.renderPage(state.pdfViewer.pageNum);
       },
 
       zoomIn() {
-        state.pdfViewer.scale += 0.2;
-        this.renderPage(state.pdfViewer.pageNum);
+        state.imageViewer.scale = Math.min(state.imageViewer.scale + 0.35, 4);
+        this.updateTransform();
       },
 
       zoomOut() {
-        if (state.pdfViewer.scale <= 0.6) return;
-        state.pdfViewer.scale -= 0.2;
-        this.renderPage(state.pdfViewer.pageNum);
-      },
-
-      renderVerifiedStudyCanvas() {
-        const canvas = document.getElementById('pdfRenderingCanvas');
-        const ctx = canvas.getContext('2d');
-        canvas.width = 820;
-        canvas.height = 1120;
-
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, 820, 1120);
-
-        // Header Border
-        ctx.fillStyle = "#0b1528";
-        ctx.fillRect(50, 45, 720, 4);
-
-        ctx.font = "bold 24px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("Shailesh Question Answer Marketplace", 50, 95);
-
-        ctx.font = "14px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = "#64748b";
-        const title = state.pdfViewer.activeProduct ? (state.pdfViewer.activeProduct.title || state.pdfViewer.activeProduct.productTitle) : 'Verified Paper';
-        ctx.fillText("Exam Document: " + title, 50, 125);
-        ctx.fillText("Device Token: " + state.installId.substring(0, 24) + "...", 50, 148);
-        ctx.fillText("Status: Cryptographically Verified & Licensed", 50, 171);
-
-        // Watermark
-        ctx.save();
-        ctx.translate(410, 560);
-        ctx.rotate(-Math.PI / 4);
-        ctx.fillStyle = "rgba(226, 232, 240, 0.45)";
-        ctx.font = "bold 58px 'Plus Jakarta Sans', sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("VERIFIED ENTITLEMENT", 0, 0);
-        ctx.restore();
-
-        // Sample Questions & Solutions
-        ctx.fillStyle = "#162646";
-        ctx.font = "bold 16px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("SECTION A: ESSENTIAL CONCEPTS & STEP MARKING SCHEME", 50, 230);
-
-        ctx.font = "14px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillStyle = "#1e293b";
-        ctx.fillText("Q1. Formulate the fundamental theorem and derive the complete analytical solution.", 50, 270);
-
-        ctx.fillStyle = "#059669";
-        ctx.font = "italic 13px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("[Verified Model Answer - Maximum Marks: 5]", 50, 295);
-
-        ctx.fillStyle = "#334155";
-        ctx.font = "13px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("Step 1: Declare standard assumptions and boundary coordinates.", 70, 325);
-        ctx.fillText("Step 2: Apply partial integration across the given limits.", 70, 350);
-        ctx.fillText("Step 3: Confirm divergence criteria to guarantee convergence.", 70, 375);
-
-        ctx.fillStyle = "#162646";
-        ctx.font = "bold 16px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("SECTION B: ADVANCED PREVIOUS YEARS' QUESTIONS", 50, 440);
-
-        ctx.fillStyle = "#1e293b";
-        ctx.font = "14px 'Plus Jakarta Sans', sans-serif";
-        ctx.fillText("Q2. Comprehensive evaluation of case study data with step-by-step resolution.", 50, 480);
-
-        ctx.fillStyle = "#64748b";
-        ctx.font = "12px monospace";
-        ctx.fillText("End of Secure Document Preview • Authorized for Local Inspection", 50, 1060);
-
-        document.getElementById('pdfCurrentPageDisplay').textContent = '1';
-        document.getElementById('pdfTotalPagesDisplay').textContent = '1';
-      },
-
-      async requestDownload(productId) {
-        if (!app.downloads.isOwned(productId)) {
-          utils.toast("Unauthorized. Please complete purchase to download.", "error");
-          return;
+        state.imageViewer.scale = Math.max(state.imageViewer.scale - 0.35, 0.6);
+        if (state.imageViewer.scale <= 1) {
+          state.imageViewer.translateX = 0;
+          state.imageViewer.translateY = 0;
         }
+        this.updateTransform();
+      },
 
-        const entitlement = state.purchases.find(p => p.productId === productId);
-        utils.toast("Authorizing secure document download...", "info");
+      resetZoom() {
+        state.imageViewer.scale = 1;
+        state.imageViewer.translateX = 0;
+        state.imageViewer.translateY = 0;
+        this.updateTransform();
+      },
 
-        try {
-          const downloadApiUrl = `${BACKEND_CONFIG.baseUrl}${BACKEND_CONFIG.endpoints.getAuthorizedDownload}?productId=${encodeURIComponent(productId)}&installId=${encodeURIComponent(state.installId)}&token=${encodeURIComponent(entitlement.entitlementToken)}`;
-          
-          let res = null;
-          try {
-            res = await fetch(downloadApiUrl);
-          } catch(e) {}
+      updateTransform() {
+        const container = document.getElementById('stageImageContainer');
+        container.style.transform = `translate(${state.imageViewer.translateX}px, ${state.imageViewer.translateY}px) scale(${state.imageViewer.scale})`;
+      },
 
-          if (res && res.ok) {
-            const blob = await res.blob();
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = `ShaileshQA_Paper_${productId}.pdf`;
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
-            utils.toast("Download complete.", "success");
+      toggleFullscreen() {
+        const modal = document.getElementById('imageViewerModal');
+        const icon = document.getElementById('fsIcon');
+        if (!document.fullscreenElement) {
+          modal.requestFullscreen().catch(() => {});
+          icon.setAttribute('data-lucide', 'minimize-2');
+        } else {
+          document.exitFullscreen().catch(() => {});
+          icon.setAttribute('data-lucide', 'maximize-2');
+        }
+        lucide.createIcons();
+      },
+
+      renderThumbnailStrip() {
+        const strip = document.getElementById('viewerThumbnailStrip');
+        strip.innerHTML = '';
+        const { images } = state.imageViewer;
+
+        images.forEach((item, idx) => {
+          const thumb = document.createElement('div');
+          thumb.className = `strip-thumbnail-item ${idx === 0 ? 'active' : ''}`;
+          thumb.innerHTML = `<img src="${utils.escape(item.url)}" alt="Thumb ${idx + 1}" loading="lazy">`;
+          thumb.onclick = () => {
+            state.imageViewer.currentIndex = idx;
+            this.showCurrentImage();
+          };
+          strip.appendChild(thumb);
+        });
+      },
+
+      highlightActiveThumbnail() {
+        const items = document.querySelectorAll('.strip-thumbnail-item');
+        items.forEach((item, idx) => {
+          if (idx === state.imageViewer.currentIndex) {
+            item.classList.add('active');
+            item.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
           } else {
-            // Fallback export from canvas
-            const canvas = document.getElementById('pdfRenderingCanvas');
-            canvas.toBlob(blob => {
-              const link = document.createElement('a');
-              link.href = URL.createObjectURL(blob);
-              link.download = `ShaileshQA_Paper_${productId}.png`;
-              document.body.appendChild(link);
-              link.click();
-              link.remove();
-              utils.toast("Verified document exported.", "success");
-            });
+            item.classList.remove('active');
           }
-        } catch(e) {
-          utils.toast("Unable to complete document download.", "error");
-        }
+        });
       },
 
-      downloadAuthorized() {
-        if (state.pdfViewer.activeProduct) {
-          const id = state.pdfViewer.activeProduct.id || state.pdfViewer.activeProduct.productId;
-          this.requestDownload(id);
+      downloadCurrent() {
+        const { images, currentIndex, activeProduct } = state.imageViewer;
+        if (!images || images.length === 0) return;
+        const current = images[currentIndex];
+        const title = (activeProduct && activeProduct.title) || 'Question_Paper';
+        const filename = `${title.replace(/[^a-zA-Z0-9]/g, '_')}_Page_${currentIndex + 1}.jpg`;
+
+        utils.toast("Downloading current image...", "info");
+
+        // Download through fetch blob to prevent external navigation
+        fetch(current.url)
+          .then(res => res.blob())
+          .then(blob => {
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            utils.toast("Image downloaded successfully.", "success");
+          })
+          .catch(() => {
+            const a = document.createElement('a');
+            a.href = current.url;
+            a.download = filename;
+            a.target = '_blank';
+            a.click();
+          });
+      },
+
+      async downloadAll() {
+        const { images, activeProduct } = state.imageViewer;
+        if (!images || images.length === 0) return;
+        utils.toast(`Queuing download for all ${images.length} images...`, "info");
+
+        for (let i = 0; i < images.length; i++) {
+          const item = images[i];
+          const filename = `Page_${i + 1}.jpg`;
+          try {
+            const res = await fetch(item.url);
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+          } catch(e) {}
         }
+        utils.toast("Download sequence complete.", "success");
       }
     };
 
@@ -3492,6 +3879,7 @@
       update() {
         document.getElementById('profileInstallIdVal').textContent = state.installId;
         document.getElementById('profilePurchasesCount').textContent = `${state.purchases.length} Paper(s)`;
+        app.payment.updateGatewayUI();
       }
     };
 
@@ -3512,12 +3900,18 @@
         if (el) {
           el.classList.remove('open');
           document.body.style.overflow = '';
+          if (id === 'imageViewerModal' && document.fullscreenElement) {
+            document.exitFullscreen().catch(() => {});
+          }
         }
       },
 
       closeAll() {
         document.querySelectorAll('.modal-backdrop-layer').forEach(m => m.classList.remove('open'));
         document.body.style.overflow = '';
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        }
       },
 
       openStatic(type) {
@@ -3527,13 +3921,13 @@
         if (type === 'about') {
           title.textContent = 'About Shailesh Question Answer Marketplace';
           body.innerHTML = `
-            <p><strong>Shailesh QA Marketplace</strong> is an open-access educational repository providing students and educators with verified model answer papers, past year exam keys, and step-by-step marking rubrics.</p>
-            <p style="margin-top:0.75rem;">Our platform eliminates forced customer registrations and logins. Your access entitlements are linked to your installation device token, allowing frictionless exam review while strictly protecting copyright and content integrity.</p>
+            <p><strong>Shailesh QA Marketplace</strong> is an open-access educational repository providing students and educators with verified model answer papers, past year exam keys, and step-by-step marking rubrics rendered as high-definition image archives.</p>
+            <p style="margin-top:0.75rem;">Our platform eliminates forced customer logins. Your entitlements are linked to your installation device token, allowing frictionless exam review while strictly protecting copyright and content integrity.</p>
           `;
         } else if (type === 'contact') {
           title.textContent = 'Customer Support & UPI Help';
           body.innerHTML = `
-            <p>Need assistance with an existing Razorpay payment, double debit, or file download?</p>
+            <p>Need assistance with an existing Razorpay transaction, double debit, or question-answer image view?</p>
             <p style="margin-top:0.6rem;"><strong>Email:</strong> support@shaileshqa.market</p>
             <p><strong>Support Window:</strong> Monday – Saturday, 9:00 AM – 8:00 PM IST</p>
             <p style="margin-top:0.6rem;"><strong>Your Installation ID:</strong></p>
@@ -3543,20 +3937,20 @@
         } else if (type === 'refund') {
           title.textContent = 'Refund & Cancellation Policy';
           body.innerHTML = `
-            <p>Because exam papers and solution manuscripts are digital products delivered instantaneously upon verified payment, refunds are processed under the following criteria:</p>
+            <p>Because question-answer image sets are digital products delivered instantaneously upon verified payment, refunds are processed under the following criteria:</p>
             <ul style="margin:0.75rem 0 0.75rem 1.25rem;">
               <li>A duplicate transaction was recorded for the same paper within 24 hours.</li>
               <li>A banking debit occurred but the cryptographic signature verification failed permanently.</li>
-              <li>The PDF document was corrupted or missing required solution pages.</li>
+              <li>The delivered solution image set was corrupted or unreadable.</li>
             </ul>
             <p>Approved refunds are returned to the source UPI or bank account within 5–7 business days.</p>
           `;
         } else if (type === 'privacy') {
           title.textContent = 'Privacy Policy';
           body.innerHTML = `
-            <p>We believe in user privacy and minimal data retention:</p>
+            <p>We respect customer privacy and practice minimal data retention:</p>
             <ul style="margin:0.75rem 0 0.75rem 1.25rem;">
-              <li>We do not mandate customer account registration or collect telephone books.</li>
+              <li>We do not mandate customer account registration or collect private contact books.</li>
               <li>Your purchases are tracked via an anonymous, random browser installation UUID.</li>
               <li>All payments are securely processed by Razorpay using PCI-DSS compliant infrastructure.</li>
             </ul>
@@ -3566,7 +3960,7 @@
           body.innerHTML = `
             <p>By accessing or purchasing from Shailesh Question Answer Marketplace, you agree to:</p>
             <ul style="margin:0.75rem 0 0.75rem 1.25rem;">
-              <li>Use all purchased question papers and model answers strictly for personal academic study.</li>
+              <li>Use all purchased question papers and solution images strictly for personal academic study.</li>
               <li>Refrain from redistribution, scraping, or re-selling any part of the materials.</li>
               <li>Understand that clearing site storage or switching devices resets anonymous installation ID associations.</li>
             </ul>
@@ -3583,4 +3977,4 @@
     });
   </script>
 </body>
-              </html>
+  </html>
