@@ -38,6 +38,8 @@
       --rose-50: #fff1f2;
       --amber-500: #f59e0b;
       --amber-50: #fffbeb;
+      --purple-600: #7c3aed;
+      --purple-50: #f5f3ff;
       --slate-50: #f8fafc;
       --slate-100: #f1f5f9;
       --slate-200: #e2e8f0;
@@ -467,7 +469,7 @@
       background-color: var(--surface-white);
     }
 
-    /* Gateway Environment Mode Indicator */
+    /* Dual Mode System Indicators */
     .gateway-mode-pill {
       display: inline-flex;
       align-items: center;
@@ -479,15 +481,25 @@
       letter-spacing: 0.03em;
       text-transform: uppercase;
     }
-    .gateway-mode-pill.test {
+    .gateway-mode-pill.backend-live {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid #a7f3d0;
+    }
+    .gateway-mode-pill.backend-test {
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border: 1px solid #bfdbfe;
+    }
+    .gateway-mode-pill.direct-test {
       background: var(--amber-50);
       color: #b45309;
       border: 1px solid #fde68a;
     }
-    .gateway-mode-pill.live {
-      background: var(--emerald-50);
-      color: var(--emerald-600);
-      border: 1px solid #a7f3d0;
+    .gateway-mode-pill.direct-live {
+      background: var(--rose-50);
+      color: var(--rose-500);
+      border: 1px solid #fecdd3;
     }
 
     /* Product Cards Grid */
@@ -1066,9 +1078,28 @@
       border-top: 1px solid var(--slate-200);
     }
 
-    /* =========================================================================
-       QUESTION ANSWER IMAGE VIEWER (FULL SCREEN MOBILE-FIRST ENGINE)
-       ========================================================================= */
+    /* Dual Mode Verification Banner */
+    .verification-info-box {
+      border-radius: var(--radius-md);
+      padding: 0.75rem 1rem;
+      font-size: 0.82rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+    }
+    .verification-info-box.direct-warn {
+      background: var(--amber-50);
+      border: 1px solid #fde68a;
+      color: #92400e;
+    }
+    .verification-info-box.backend-secure {
+      background: var(--emerald-50);
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    /* QUESTION ANSWER IMAGE VIEWER (FULL SCREEN) */
     .image-viewer-dialog {
       width: 100vw;
       height: 100vh;
@@ -1322,7 +1353,7 @@
       object-fit: cover;
     }
 
-    /* Informative Banner Box */
+    /* Device Info Banner */
     .device-info-banner {
       background: #fffbeb;
       border: 1px solid #fef3c7;
@@ -1629,9 +1660,9 @@
         </select>
 
         <!-- Gateway Mode Badge in Filter Bar -->
-        <div id="gatewayStatusIndicator" class="gateway-mode-pill test">
-          <i data-lucide="zap" style="width:13px; height:13px;"></i>
-          <span id="gatewayStatusText">Razorpay Test Mode</span>
+        <div id="gatewayStatusIndicator" class="gateway-mode-pill backend-test">
+          <i data-lucide="shield-check" style="width:13px; height:13px;"></i>
+          <span id="gatewayStatusText">Detecting Gateway Mode...</span>
         </div>
 
         <button class="btn-outline-action" onclick="app.explore.resetFilters()" style="margin-left:auto;">
@@ -1680,7 +1711,7 @@
         <!-- Active Breadcrumb Path with Back Navigation -->
         <div class="breadcrumb-trail-box" id="hierarchyBreadcrumbBox" style="display:none;"></div>
 
-        <!-- Dynamic Nested Children (Years -> Root Subjects -> Nested Subjects -> Chapters) -->
+        <!-- Dynamic Nested Children -->
         <div class="chips-flow-container" id="nestedChipsContainer"></div>
       </div>
 
@@ -1735,7 +1766,7 @@
         <i data-lucide="alert-circle" style="width:20px; height:20px; flex-shrink:0; margin-top:2px;"></i>
         <div>
           <div style="font-weight:700; margin-bottom:2px;">Guest Installation Session</div>
-          <div>Your verified purchases are associated with this browser's unique installation token (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>). Clearing site cookies will reset this association. Keep your Razorpay payment receipts for support recovery.</div>
+          <div>Your verified purchases are associated with this browser's unique installation token (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>). Clearing site cookies will reset this association. Keep your Razorpay payment receipts for recovery.</div>
         </div>
       </div>
 
@@ -1793,8 +1824,8 @@
             <div style="font-size:1.1rem; font-weight:800; color:var(--emerald-600);" id="profilePurchasesCount">0 Papers</div>
           </div>
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
-            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Payment Gateway Mode</div>
-            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">TEST MODE</div>
+            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Payment Gateway Active Mode</div>
+            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">Detecting...</div>
           </div>
         </div>
 
@@ -1881,7 +1912,7 @@
           <ul class="footer-nav-list">
             <li><a class="footer-nav-item" onclick="app.modals.openStatic('privacy')">Privacy Policy</a></li>
             <li><a class="footer-nav-item" onclick="app.modals.openStatic('terms')">Terms of Service</a></li>
-            <li><span style="font-size:0.74rem; color:var(--slate-400);">Razorpay 256-bit encrypted checkout</span></li>
+            <li><span style="font-size:0.74rem; color:var(--slate-400);">Razorpay Dual-Mode Integration</span></li>
           </ul>
         </div>
       </div>
@@ -1905,6 +1936,9 @@
         <div class="tag-pills-row" id="detailTagPills"></div>
         <h2 class="detail-product-title" id="detailProductTitle">Question Paper Title</h2>
         <p class="detail-product-description" id="detailProductDesc">Comprehensive paper description.</p>
+
+        <!-- Dynamic Payment Mode / Security Notice in Modal -->
+        <div id="modalPaymentModeNotice" class="verification-info-box" style="display:none;"></div>
 
         <div class="specs-grid-table">
           <div class="spec-column-box">
@@ -2056,7 +2090,7 @@
   <!-- MAIN JAVASCRIPT APPLICATION -->
   <script>
     /**
-     * CONFIGURATION & CONSTANTS
+     * FIREBASE CONFIGURATION (Exact Project)
      */
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDbfjs3BJMg92emOy7i6AEplQMJjLjPrEY",
@@ -2069,15 +2103,19 @@
     };
 
     /**
-     * RAZORPAY GATEWAY & TRUSTED BACKEND API CONFIGURATION
-     * Dynamic payment configuration supporting both TEST and LIVE modes.
-     * Synchronized in real-time from Firebase `/settings/payment` or fallback.
+     * DUAL-MODE PAYMENT GATEWAY CONFIGURATION
+     * Automatically synchronized in real-time from Admin Panel via Firebase `/settings/payment`.
+     * Admin chooses:
+     * 1. mode: 'test' | 'live'
+     * 2. backendEnabled: true (Backend ON) | false (Backend OFF / Direct Mode)
+     * 3. Credentials & API URLs
      */
     const GATEWAY_CONFIG = {
-      mode: "test", // 'test' or 'live'
-      testKeyId: "rzp_test_51722880000000", // Default test public key
-      liveKeyId: "rzp_live_51722880000000", // Default live public key
-      apiBaseUrl: "https://api.yourtrustedbackend.com/api/v1", // Order creation & verification server
+      mode: "test",                  // 'test' or 'live'
+      backendEnabled: true,          // true = Backend ON (Secure Server API), false = Backend OFF (Direct Razorpay Mode)
+      testKeyId: "rzp_test_51722880000000",
+      liveKeyId: "rzp_live_51722880000000",
+      apiBaseUrl: "https://api.yourtrustedbackend.com/api/v1", // Configured Backend Server
       endpoints: {
         createOrder: "/razorpay/create-order",
         verifyPayment: "/razorpay/verify-payment",
@@ -2118,10 +2156,9 @@
         sortBy: 'newest'
       },
       activeModalProduct: null,
-      // Image Viewer Runtime State
       imageViewer: {
         activeProduct: null,
-        images: [], // Array of sorted { url, order, id }
+        images: [],
         currentIndex: 0,
         scale: 1,
         translateX: 0,
@@ -2186,7 +2223,7 @@
           item.style.transform = 'translateY(10px)';
           item.style.transition = 'all 0.25s ease';
           setTimeout(() => item.remove(), 260);
-        }, 3600);
+        }, 3800);
       }
     };
 
@@ -2197,7 +2234,7 @@
       init() {
         document.getElementById('currentYearFooter').textContent = new Date().getFullYear();
 
-        // 1. Setup persistent client installation id for anonymous identification
+        // 1. Setup persistent anonymous installation identifier
         this.initInstallId();
 
         // 2. Load cached local states
@@ -2264,17 +2301,24 @@
       startRealtimeListeners() {
         if (!state.db) return;
 
-        // Render Skeletons
         app.catalog.renderSkeletons('homeLatestGrid');
         app.catalog.renderSkeletons('homeFeaturedGrid');
         app.catalog.renderSkeletons('exploreProductsGrid');
 
-        // 1. Gateway & Settings Listener
+        // 1. PAYMENT SETTINGS LISTENER (Automatic Detection of Dual Mode)
         const settingsRef = state.db.ref('settings/payment');
         settingsRef.on('value', (snap) => {
           const data = snap.val();
           if (data) {
             if (data.mode) GATEWAY_CONFIG.mode = data.mode.toLowerCase();
+            
+            // Backend ON vs OFF flag
+            if (typeof data.backendEnabled !== 'undefined') {
+              GATEWAY_CONFIG.backendEnabled = !!data.backendEnabled;
+            } else if (typeof data.backendMode !== 'undefined') {
+              GATEWAY_CONFIG.backendEnabled = (data.backendMode === 'on' || data.backendMode === true);
+            }
+
             if (data.testKeyId) GATEWAY_CONFIG.testKeyId = data.testKeyId;
             if (data.liveKeyId) GATEWAY_CONFIG.liveKeyId = data.liveKeyId;
             if (data.apiBaseUrl) GATEWAY_CONFIG.apiBaseUrl = data.apiBaseUrl;
@@ -2321,7 +2365,7 @@
         });
         state.listeners.push(chaptersRef);
 
-        // 6. Products Metadata Listener (Images sorted by order)
+        // 6. Products Metadata Listener
         const productsRef = state.db.ref('products');
         productsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2331,7 +2375,6 @@
             const meta = node.metadata || node;
             if (meta.published !== false) {
               
-              // Process questionImages map / array
               let imagesList = [];
               if (node.questionImages) {
                 if (Array.isArray(node.questionImages)) {
@@ -2347,7 +2390,6 @@
                     order: typeof node.questionImages[imgKey].order === 'number' ? node.questionImages[imgKey].order : 1
                   }));
                 }
-                // Sort images by order
                 imagesList.sort((a, b) => a.order - b.order);
               }
 
@@ -2450,14 +2492,10 @@
           history.pushState({ route: routeName }, '', `#${routeName}`);
         }
 
-        // Hide all views
         document.querySelectorAll('.app-view').forEach(v => v.classList.remove('active'));
-
-        // Reset nav states
         document.querySelectorAll('.nav-link-btn').forEach(btn => btn.classList.remove('active'));
         document.querySelectorAll('.mobile-nav-tab').forEach(tab => tab.classList.remove('active'));
 
-        // Activate view & nav
         const cap = routeName.charAt(0).toUpperCase() + routeName.slice(1);
         const targetView = document.getElementById(`view${cap}`);
         if (targetView) targetView.classList.add('active');
@@ -2471,7 +2509,6 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
         lucide.createIcons();
 
-        // Lifecycle trigger
         if (routeName === 'wishlist') app.wishlist.render();
         if (routeName === 'downloads') app.downloads.render();
         if (routeName === 'profile') app.profile.update();
@@ -2649,7 +2686,6 @@
           return;
         }
 
-        // 1. Check Year categories
         const yearsForClass = state.years.filter(y => y.classId === classId);
         if (yearsForClass.length > 0 && !state.filter.yearId) {
           this.buildBreadcrumbs([]);
@@ -2668,7 +2704,6 @@
           return;
         }
 
-        // 2. Unlimited Nested Categories
         const currentPath = state.filter.categoryPath;
         const currentParentId = currentPath.length > 0 ? currentPath[currentPath.length - 1] : null;
 
@@ -2683,7 +2718,6 @@
           childCategories = state.categories.filter(c => c.parentId === currentParentId);
         }
 
-        // 3. Chapters
         let childChapters = [];
         if (currentParentId) {
           childChapters = state.chapters.filter(ch => ch.categoryId === currentParentId);
@@ -2691,7 +2725,6 @@
 
         this.buildBreadcrumbs(currentPath);
 
-        // Render categories
         if (childCategories.length > 0) {
           childCategories.forEach(cat => {
             const count = state.products.filter(p => p.categoryPath && p.categoryPath.includes(cat.id)).length;
@@ -2712,7 +2745,6 @@
           });
         }
 
-        // Render chapters
         if (childChapters.length > 0) {
           childChapters.forEach(ch => {
             const count = state.products.filter(p => p.chapterId === ch.id).length;
@@ -2995,6 +3027,31 @@
         document.getElementById('specImagesCountVal').textContent = `${product.totalImages || 1} Solution Image(s)`;
         document.getElementById('specDateVal').textContent = utils.formatDate(product.createdAt);
 
+        // Mode Notice inside Modal
+        const modeBox = document.getElementById('modalPaymentModeNotice');
+        if (product.price > 0 && !isPurchased) {
+          modeBox.style.display = 'flex';
+          if (GATEWAY_CONFIG.backendEnabled) {
+            modeBox.className = 'verification-info-box backend-secure';
+            modeBox.innerHTML = `
+              <i data-lucide="shield-check" style="width:18px; height:18px; flex-shrink:0;"></i>
+              <div>
+                <strong>Backend Verification Active:</strong> Transactions are cryptographically authenticated via secure HMAC-SHA256 server validation before unlocking content.
+              </div>
+            `;
+          } else {
+            modeBox.className = 'verification-info-box direct-warn';
+            modeBox.innerHTML = `
+              <i data-lucide="alert-triangle" style="width:18px; height:18px; flex-shrink:0;"></i>
+              <div>
+                <strong>Direct Checkout Mode (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Running in client-direct checkout mode without backend order API. Intended for demonstration / test execution only.
+              </div>
+            `;
+          }
+        } else {
+          modeBox.style.display = 'none';
+        }
+
         // Buy button state
         const buyBtn = document.getElementById('detailBuyActionBtn');
         const buyLabel = document.getElementById('detailBuyBtnLabel');
@@ -3011,7 +3068,6 @@
           buyBtn.onclick = () => app.payment.initiateCheckout();
         }
 
-        // Related Papers
         this.renderRelatedPapers(product);
 
         app.modals.open('productDetailModal');
@@ -3070,7 +3126,6 @@
       },
 
       renderHomeViews() {
-        // Featured
         const featuredGrid = document.getElementById('homeFeaturedGrid');
         featuredGrid.innerHTML = '';
         const feat = state.products.filter(p => p.isFeatured || p.price > 0).slice(0, 4);
@@ -3081,21 +3136,17 @@
           feat.forEach(p => featuredGrid.appendChild(this.createCard(p)));
         }
 
-        // Latest
         const latestGrid = document.getElementById('homeLatestGrid');
         latestGrid.innerHTML = '';
         const latest = [...state.products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 4);
         latest.forEach(p => latestGrid.appendChild(this.createCard(p)));
 
-        // Popular
         const popularGrid = document.getElementById('homePopularGrid');
         popularGrid.innerHTML = '';
         const popular = [...state.products].sort((a, b) => (b.salesCount || 0) - (a.salesCount || 0)).slice(0, 4);
         popular.forEach(p => popularGrid.appendChild(this.createCard(p)));
 
-        // Recent
         this.renderRecentViews();
-
         lucide.createIcons();
       },
 
@@ -3172,7 +3223,6 @@
           return true;
         });
 
-        // Sorts
         if (sortBy === 'newest') list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
         if (sortBy === 'popular') list.sort((a, b) => (b.salesCount || 0) - (a.salesCount || 0));
         if (sortBy === 'price_asc') list.sort((a, b) => a.price - b.price);
@@ -3234,8 +3284,13 @@
     };
 
     /**
-     * RAZORPAY STANDARD CHECKOUT & REAL BACKEND VERIFICATION
-     * Supports both TEST and LIVE modes dynamically without fake callbacks.
+     * RAZORPAY DUAL MODE PAYMENT SYSTEM CONTROLLER
+     * Integrated with Admin Panel configuration:
+     * - Automatic Mode Detection (Backend ON vs Backend OFF Direct Mode).
+     * - Automatic Environment Detection (Test vs Live).
+     * - Strictly prevents user override of payment modes.
+     * - Enforces server-side verification when Backend ON.
+     * - Clearly labels Direct Mode as Testing Only (does not falsely claim server verification).
      */
     app.payment = {
       updateGatewayUI() {
@@ -3244,16 +3299,32 @@
         const profileVal = document.getElementById('profileGatewayModeVal');
 
         const isLive = GATEWAY_CONFIG.mode === 'live';
-        if (isLive) {
-          badge.className = 'gateway-mode-pill live';
-          label.textContent = 'Razorpay Live Mode';
-          profileVal.textContent = 'LIVE PRODUCTION MODE';
-          profileVal.style.color = 'var(--emerald-600)';
+        const isBackendOn = !!GATEWAY_CONFIG.backendEnabled;
+
+        if (isBackendOn) {
+          if (isLive) {
+            badge.className = 'gateway-mode-pill backend-live';
+            label.textContent = 'Backend ON (Live Production)';
+            profileVal.textContent = 'BACKEND ON • LIVE VERIFIED';
+            profileVal.style.color = 'var(--emerald-600)';
+          } else {
+            badge.className = 'gateway-mode-pill backend-test';
+            label.textContent = 'Backend ON (Test Mode)';
+            profileVal.textContent = 'BACKEND ON • TEST MODE';
+            profileVal.style.color = 'var(--blue-600)';
+          }
         } else {
-          badge.className = 'gateway-mode-pill test';
-          label.textContent = 'Razorpay Test Mode';
-          profileVal.textContent = 'TEST CHECKOUT MODE';
-          profileVal.style.color = '#b45309';
+          if (isLive) {
+            badge.className = 'gateway-mode-pill direct-live';
+            label.textContent = 'Direct Mode (Live - Restricted)';
+            profileVal.textContent = 'DIRECT MODE (LIVE WARNING)';
+            profileVal.style.color = 'var(--rose-500)';
+          } else {
+            badge.className = 'gateway-mode-pill direct-test';
+            label.textContent = 'Direct Mode (Testing Only)';
+            profileVal.textContent = 'DIRECT MODE • TESTING ONLY';
+            profileVal.style.color = '#b45309';
+          }
         }
         lucide.createIcons();
       },
@@ -3262,6 +3333,7 @@
         const product = state.activeModalProduct;
         if (!product) return;
 
+        // Check if already purchased
         if (app.downloads.isOwned(product.id)) {
           utils.toast("You already own access to this paper.", "info");
           app.modals.close('productDetailModal');
@@ -3280,103 +3352,161 @@
         buyBtn.disabled = true;
         buyLabel.textContent = "Connecting Razorpay Gateway...";
 
-        try {
-          // Trusted amount in paise
-          const amountInPaise = Math.round(product.price * 100);
-          const isLiveMode = GATEWAY_CONFIG.mode === 'live';
-          const activePublicKey = isLiveMode ? GATEWAY_CONFIG.liveKeyId : GATEWAY_CONFIG.testKeyId;
+        const isLiveMode = GATEWAY_CONFIG.mode === 'live';
+        const activePublicKey = isLiveMode ? GATEWAY_CONFIG.liveKeyId : GATEWAY_CONFIG.testKeyId;
+        const amountInPaise = Math.round(product.price * 100);
 
-          // Request Order Creation from Backend API
-          const orderEndpoint = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.createOrder;
-          const orderPayload = {
-            productId: product.id,
+        // =========================================================================
+        // SCENARIO 1: BACKEND ON MODE (Strict Server Validation & Signature Verification)
+        // =========================================================================
+        if (GATEWAY_CONFIG.backendEnabled) {
+          try {
+            utils.toast("Backend Mode: Requesting authenticated order token...", "info");
+
+            const orderEndpoint = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.createOrder;
+            const orderPayload = {
+              productId: product.id,
+              amount: amountInPaise,
+              currency: "INR",
+              mode: GATEWAY_CONFIG.mode,
+              installationId: state.installId,
+              timestamp: Date.now()
+            };
+
+            let orderResponse;
+            try {
+              orderResponse = await fetch(orderEndpoint, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderPayload)
+              });
+            } catch (netErr) {
+              // Actual API connection failure
+              this.handlePaymentFailure(`Backend Offline: Unable to reach verification server (${netErr.message || 'Network Failure'}). Paid content remains securely locked.`);
+              return;
+            }
+
+            if (!orderResponse || !orderResponse.ok) {
+              let errorMsg = "Failed to create order on verification server.";
+              try {
+                const errData = await orderResponse.json();
+                if (errData && errData.message) errorMsg = errData.message;
+              } catch(e) {
+                errorMsg = `Server returned HTTP ${orderResponse.status}`;
+              }
+              this.handlePaymentFailure(`Backend Order Failed: ${errorMsg}`);
+              return;
+            }
+
+            const orderData = await orderResponse.json();
+            const rzpOrderId = orderData.orderId || orderData.id || orderData.razorpayOrderId;
+            const keyId = orderData.keyId || activePublicKey;
+
+            if (!rzpOrderId) {
+              this.handlePaymentFailure("Invalid order tokens received from backend endpoint. Content locked.");
+              return;
+            }
+
+            // Open Standard Razorpay Checkout with Backend Order ID
+            const options = {
+              key: keyId,
+              amount: orderData.amount || amountInPaise,
+              currency: orderData.currency || "INR",
+              name: "Shailesh QA Marketplace",
+              description: product.title.substring(0, 40),
+              order_id: rzpOrderId,
+              handler: async (response) => {
+                // Send payment details to backend for HMAC-SHA256 signature verification
+                await app.payment.verifySignatureOnBackend(product, rzpOrderId, response);
+              },
+              prefill: { contact: "", email: "" },
+              notes: {
+                productId: product.id,
+                installationId: state.installId,
+                gatewayMode: GATEWAY_CONFIG.mode,
+                executionType: "BACKEND_ON"
+              },
+              theme: { color: isLiveMode ? "#059669" : "#1d4ed8" },
+              modal: {
+                ondismiss: () => {
+                  utils.toast("Payment checkout was cancelled by user.", "info");
+                  this.resetBuyButton(product);
+                }
+              }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.on('payment.failed', (resp) => {
+              const reason = resp.error ? resp.error.description : 'Transaction declined';
+              utils.toast(`Payment Failed: ${reason}`, "error");
+              this.resetBuyButton(product);
+            });
+            rzp.open();
+
+          } catch (generalErr) {
+            console.error("Backend ON checkout initiation error:", generalErr);
+            this.handlePaymentFailure(`Payment Gateway Error: ${generalErr.message || 'Initialization failed'}`);
+          }
+          return;
+        }
+
+        // =========================================================================
+        // SCENARIO 2: BACKEND OFF DIRECT MODE (Client Direct Razorpay Checkout)
+        // =========================================================================
+        try {
+          // If Direct Mode is set to Live Mode, security guidelines require server verification
+          if (isLiveMode) {
+            this.handlePaymentFailure("Security Notice: Admin has configured Direct Mode (Backend OFF) in Live Environment. To prevent unverified transactions and guarantee buyer entitlements, Live Content unlocks require Backend ON. Please inform administrator.");
+            return;
+          }
+
+          utils.toast("Direct Mode (Testing Only): Initializing direct checkout...", "info");
+
+          const directOptions = {
+            key: activePublicKey,
             amount: amountInPaise,
             currency: "INR",
-            mode: GATEWAY_CONFIG.mode,
-            installationId: state.installId,
-            timestamp: Date.now()
-          };
-
-          let orderResponse;
-          try {
-            orderResponse = await fetch(orderEndpoint, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(orderPayload)
-            });
-          } catch (netErr) {
-            // Display actual network/API failure
-            this.handleOrderFailure(`Gateway Server Unreachable (${netErr.message || 'Network Error'}). Please try again.`);
-            return;
-          }
-
-          if (!orderResponse || !orderResponse.ok) {
-            let errorText = "Unable to create Razorpay Order.";
-            try {
-              const errData = await orderResponse.json();
-              if (errData && errData.message) errorText = errData.message;
-            } catch(e) {
-              errorText = `Server responded with HTTP ${orderResponse.status}`;
-            }
-            this.handleOrderFailure(errorText);
-            return;
-          }
-
-          const orderData = await orderResponse.json();
-          const rzpOrderId = orderData.orderId || orderData.id || orderData.razorpayOrderId;
-          const keyId = orderData.keyId || activePublicKey;
-
-          if (!rzpOrderId) {
-            this.handleOrderFailure("Invalid order tokens received from order creation endpoint.");
-            return;
-          }
-
-          // Open Razorpay Standard Checkout
-          const options = {
-            key: keyId,
-            amount: orderData.amount || amountInPaise,
-            currency: orderData.currency || "INR",
-            name: "Shailesh QA Marketplace",
+            name: "Shailesh QA Marketplace [Direct Test]",
             description: product.title.substring(0, 40),
-            order_id: rzpOrderId,
-            handler: async (response) => {
-              // Send payment_id, order_id, signature to verification API
-              await app.payment.verifyOnBackend(product, response);
+            handler: (response) => {
+              // Direct Mode: Browser-only callback
+              // Strictly designated as Testing Only and never falsely labeled as Server-Verified
+              this.handleDirectTestPaymentSuccess(product, response);
             },
-            prefill: {
-              contact: "",
-              email: ""
-            },
+            prefill: { contact: "", email: "" },
             notes: {
               productId: product.id,
-              installId: state.installId,
-              gatewayMode: GATEWAY_CONFIG.mode
+              installationId: state.installId,
+              gatewayMode: "test",
+              executionType: "DIRECT_MODE_TESTING"
             },
-            theme: {
-              color: isLiveMode ? "#059669" : "#1d4ed8"
-            },
+            theme: { color: "#d97706" },
             modal: {
               ondismiss: () => {
-                utils.toast("Checkout cancelled by user.", "info");
+                utils.toast("Direct Test checkout was cancelled.", "info");
                 this.resetBuyButton(product);
               }
             }
           };
 
-          const rzp = new Razorpay(options);
-          rzp.on('payment.failed', (resp) => {
-            utils.toast(`Payment declined: ${resp.error.description || 'Transaction unsuccessful'}`, "error");
+          const directRzp = new Razorpay(directOptions);
+          directRzp.on('payment.failed', (resp) => {
+            const reason = resp.error ? resp.error.description : 'Test transaction failed';
+            utils.toast(`Direct Payment Failed: ${reason}`, "error");
             this.resetBuyButton(product);
           });
-          rzp.open();
+          directRzp.open();
 
-        } catch (generalErr) {
-          console.error("Payment initiation error:", generalErr);
-          this.handleOrderFailure(generalErr.message || "An unexpected error occurred opening checkout.");
+        } catch (directErr) {
+          console.error("Direct mode checkout error:", directErr);
+          this.handlePaymentFailure(`Direct Mode Checkout Error: ${directErr.message || 'Unable to start checkout'}`);
         }
       },
 
-      async verifyOnBackend(product, rzpResponse) {
+      /**
+       * Server-Side Verification Routine (Backend ON Mode)
+       */
+      async verifySignatureOnBackend(product, orderId, rzpResponse) {
         utils.toast("Verifying cryptographic signature with banking gateway...", "info");
 
         const verifyUrl = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.verifyPayment;
@@ -3386,43 +3516,93 @@
             installationId: state.installId,
             mode: GATEWAY_CONFIG.mode,
             razorpay_payment_id: rzpResponse.razorpay_payment_id,
-            razorpay_order_id: rzpResponse.razorpay_order_id,
+            razorpay_order_id: rzpResponse.razorpay_order_id || orderId,
             razorpay_signature: rzpResponse.razorpay_signature
           };
 
-          const res = await fetch(verifyUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(verifyPayload)
-          });
+          let res;
+          try {
+            res = await fetch(verifyUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(verifyPayload)
+            });
+          } catch(netErr) {
+            this.handlePaymentFailure(`Verification Server Unreachable: Signature verification could not be confirmed. Paid content remains locked.`);
+            return;
+          }
 
           const result = await res.json().catch(() => ({}));
           if (res.ok && (result.verified === true || result.status === 'captured')) {
-            // Unlocking happens strictly after server verification
-            this.persistEntitlement(product, rzpResponse.razorpay_payment_id, result.entitlementToken, result.images);
-            utils.toast("Payment verified! Question-answer images unlocked.", "success");
+            // Unlocked strictly after server confirmation
+            const paymentDetails = {
+              orderId: rzpResponse.razorpay_order_id || orderId,
+              paymentId: rzpResponse.razorpay_payment_id,
+              productId: product.id,
+              amount: product.price,
+              currency: "INR",
+              paymentMode: `Backend ON (${GATEWAY_CONFIG.mode.toUpperCase()})`,
+              verificationStatus: "Server-Verified (Captured)",
+              purchaseDate: Date.now()
+            };
+
+            this.persistEntitlement(product, paymentDetails, result.entitlementToken, result.images);
+            utils.toast("Payment Successful & Cryptographically Verified! Content unlocked.", "success");
             app.modals.close('productDetailModal');
             app.imageViewer.launch(product.id);
           } else {
-            utils.toast(`Signature verification failed: ${result.message || 'Payment not captured'}. Paid images remain locked.`, "error");
-            this.resetBuyButton(product);
+            const failReason = result.message || "Invalid signature or captured status mismatch";
+            this.handlePaymentFailure(`Verification Failed: ${failReason}. Content remains locked.`);
           }
-        } catch (netErr) {
-          console.error("Verification server unreachable:", netErr);
-          utils.toast(`Verification API unreachable: ${netErr.message}. Content remains securely locked.`, "error");
-          this.resetBuyButton(product);
+        } catch (generalVerifyErr) {
+          console.error("Backend verification error:", generalVerifyErr);
+          this.handlePaymentFailure(`Verification Error: ${generalVerifyErr.message || 'Verification exception'}`);
         }
       },
 
+      /**
+       * Direct Mode Handler (Testing Only - Browser Callback)
+       */
+      handleDirectTestPaymentSuccess(product, rzpResponse) {
+        // Direct Mode does not have a server order or server signature check
+        // Clearly marked as Client-side unverified testing only
+        const paymentDetails = {
+          orderId: "DIRECT_NO_SERVER_ORDER",
+          paymentId: rzpResponse.razorpay_payment_id || `TEST_PAY_${Date.now()}`,
+          productId: product.id,
+          amount: product.price,
+          currency: "INR",
+          paymentMode: "Direct Mode (Backend OFF - Test)",
+          verificationStatus: "Testing Only (Client Callback - Unverified by Server)",
+          purchaseDate: Date.now()
+        };
+
+        this.persistEntitlement(product, paymentDetails, "DIRECT_TEST_TOKEN", null);
+        utils.toast("Direct Test Payment Accepted! (Testing Mode: Client-verified only)", "success");
+        app.modals.close('productDetailModal');
+        app.imageViewer.launch(product.id);
+      },
+
       grantFreeAccess(product) {
-        this.persistEntitlement(product, `FREE_GRANT_${Date.now()}`, 'FREE_ACCESS_TOKEN');
+        const paymentDetails = {
+          orderId: "FREE_ORDER",
+          paymentId: `FREE_GRANT_${Date.now()}`,
+          productId: product.id,
+          amount: 0,
+          currency: "INR",
+          paymentMode: "Free Access",
+          verificationStatus: "Complimentary Access Granted",
+          purchaseDate: Date.now()
+        };
+
+        this.persistEntitlement(product, paymentDetails, "FREE_TOKEN", null);
         utils.toast("Free question paper unlocked! Ready in Your Downloads.", "success");
         app.modals.close('productDetailModal');
         app.imageViewer.launch(product.id);
       },
 
-      handleOrderFailure(message) {
-        utils.toast(`Order Error: ${message}`, "error");
+      handlePaymentFailure(message) {
+        utils.toast(message, "error");
         if (state.activeModalProduct) {
           this.resetBuyButton(state.activeModalProduct);
         }
@@ -3438,13 +3618,17 @@
         }
       },
 
-      persistEntitlement(product, paymentId, token, verifiedImages) {
+      persistEntitlement(product, paymentDetails, token, verifiedImages) {
         const entitlement = {
           productId: product.id,
           productTitle: product.title,
           price: product.price,
-          purchaseDate: Date.now(),
-          paymentId: paymentId,
+          purchaseDate: paymentDetails.purchaseDate,
+          paymentId: paymentDetails.paymentId,
+          orderId: paymentDetails.orderId,
+          currency: paymentDetails.currency,
+          paymentMode: paymentDetails.paymentMode,
+          verificationStatus: paymentDetails.verificationStatus,
           entitlementToken: token || 'VERIFIED',
           totalImages: (verifiedImages && verifiedImages.length) || product.totalImages || 1,
           thumbnailUrl: product.thumbnailUrl || '',
@@ -3455,13 +3639,18 @@
         state.purchases.unshift(entitlement);
         localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
 
+        // Sync with RTDB purchase record under installation identifier
         if (state.db) {
           try {
             state.db.ref(`purchases/${state.installId}/${product.id}`).set({
               productId: product.id,
-              purchasedAt: Date.now(),
-              paymentId: paymentId,
-              mode: GATEWAY_CONFIG.mode
+              orderId: paymentDetails.orderId,
+              paymentId: paymentDetails.paymentId,
+              amount: paymentDetails.amount,
+              currency: paymentDetails.currency,
+              paymentMode: paymentDetails.paymentMode,
+              verificationStatus: paymentDetails.verificationStatus,
+              purchasedAt: paymentDetails.purchaseDate
             }).catch(() => {});
           } catch(e) {}
         }
@@ -3489,17 +3678,21 @@
       async refreshServer() {
         utils.toast("Checking server entitlements...", "info");
         try {
-          const endpoint = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getPurchases}?installId=${encodeURIComponent(state.installId)}`;
-          const res = await fetch(endpoint).catch(() => null);
-          if (res && res.ok) {
-            const data = await res.json();
-            if (Array.isArray(data.purchases)) {
-              state.purchases = data.purchases;
-              localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
-              utils.toast("Purchased items synchronized.", "success");
+          if (GATEWAY_CONFIG.backendEnabled) {
+            const endpoint = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getPurchases}?installId=${encodeURIComponent(state.installId)}`;
+            const res = await fetch(endpoint).catch(() => null);
+            if (res && res.ok) {
+              const data = await res.json();
+              if (Array.isArray(data.purchases)) {
+                state.purchases = data.purchases;
+                localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
+                utils.toast("Purchased items synchronized with server.", "success");
+              }
+            } else {
+              utils.toast("Device records up to date.", "info");
             }
           } else {
-            utils.toast("Local verified entitlements are up to date.", "info");
+            utils.toast("Direct Mode active: Synced with local device store.", "info");
           }
         } catch (e) {
           utils.toast("Synchronized with device store.", "info");
@@ -3547,18 +3740,27 @@
             `;
           }
 
+          const isDirectMode = item.paymentMode && item.paymentMode.includes('Direct Mode');
+
           card.innerHTML = `
             <div class="paper-card-media" style="height:150px;">
               ${thumbHtml}
-              <span class="class-pill-badge" style="background:var(--emerald-600);">Verified Access</span>
+              <span class="class-pill-badge" style="background:${isDirectMode ? '#b45309' : 'var(--emerald-600)'};">
+                ${isDirectMode ? 'Direct Test' : 'Server Verified'}
+              </span>
             </div>
             <div class="paper-card-body">
-              <div class="hierarchy-trail-line" style="color:var(--emerald-600);">
-                <i data-lucide="check" style="width:12px; height:12px;"></i>
-                <span>Txn: ${utils.escape(String(item.paymentId).substring(0, 14))}</span>
+              <div class="hierarchy-trail-line" style="color:${isDirectMode ? '#b45309' : 'var(--emerald-600)'};">
+                <i data-lucide="${isDirectMode ? 'alert-circle' : 'shield-check'}" style="width:12px; height:12px;"></i>
+                <span>${utils.escape(item.verificationStatus || 'Verified Access')}</span>
               </div>
               <h3 class="paper-card-title">${utils.escape(item.productTitle || 'Question Paper Set')}</h3>
-              <p class="paper-card-desc" style="font-size:0.75rem;">Unlocked: ${utils.formatDate(item.purchaseDate)} • Paid: ${utils.formatINR(item.price)}</p>
+              
+              <div style="font-size:0.75rem; color:var(--slate-500); line-height:1.45; margin-bottom:0.75rem;">
+                <div><strong>Txn ID:</strong> ${utils.escape(String(item.paymentId || 'N/A').substring(0, 18))}</div>
+                ${item.orderId && item.orderId !== 'DIRECT_NO_SERVER_ORDER' ? `<div><strong>Order ID:</strong> ${utils.escape(String(item.orderId).substring(0, 18))}</div>` : ''}
+                <div><strong>Paid:</strong> ${utils.formatINR(item.price)} • ${utils.formatDate(item.purchaseDate)}</div>
+              </div>
 
               <div class="paper-action-footer" style="margin-top:auto; gap:0.5rem;">
                 <button class="btn-solid-action" style="flex:1; justify-content:center; padding:0.5rem;" onclick="app.imageViewer.launch('${item.productId}')">
@@ -3576,15 +3778,12 @@
 
     /**
      * QUESTION ANSWER IMAGE VIEWER CONTROLLER
-     * Features: One by one display, Prev/Next, Fullscreen, Zoom In/Out, Fit to screen,
-     * Double-tap mobile zoom, Loading indicator, Retry on error, Download current & all.
      */
     app.imageViewer = {
       bindEvents() {
         const stage = document.getElementById('imageViewportStage');
         const container = document.getElementById('stageImageContainer');
 
-        // Drag / Pan logic
         stage.addEventListener('mousedown', (e) => {
           if (state.imageViewer.scale <= 1) return;
           state.imageViewer.isDragging = true;
@@ -3605,12 +3804,10 @@
           container.classList.remove('dragging');
         });
 
-        // Touch Double Tap & Mobile Pan
         stage.addEventListener('touchstart', (e) => {
           if (e.touches.length === 1) {
             const now = Date.now();
             if (now - state.imageViewer.lastTap < 300) {
-              // Double tap detected! Toggle Zoom
               if (state.imageViewer.scale > 1) {
                 this.resetZoom();
               } else {
@@ -3639,7 +3836,6 @@
           state.imageViewer.isDragging = false;
         });
 
-        // Keyboard Arrow Navigation
         window.addEventListener('keydown', (e) => {
           const modal = document.getElementById('imageViewerModal');
           if (!modal.classList.contains('open')) return;
@@ -3658,13 +3854,11 @@
         const matchProduct = state.products.find(p => p.id === productId);
 
         let resolvedImages = [];
-        // Check verified entitlement payload first
         if (entitlement && Array.isArray(entitlement.verifiedImages) && entitlement.verifiedImages.length > 0) {
           resolvedImages = entitlement.verifiedImages;
         } else if (matchProduct && matchProduct.questionImages && matchProduct.questionImages.length > 0) {
           resolvedImages = matchProduct.questionImages;
-        } else {
-          // Attempt to query private authorized images from backend or RTDB
+        } else if (GATEWAY_CONFIG.backendEnabled) {
           try {
             const apiUrl = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getAuthorizedImages}?productId=${encodeURIComponent(productId)}&installId=${encodeURIComponent(state.installId)}&token=${encodeURIComponent(entitlement.entitlementToken)}`;
             const res = await fetch(apiUrl);
@@ -3675,7 +3869,6 @@
           } catch(e) {}
         }
 
-        // If product has thumbnail as single image fallback
         if (resolvedImages.length === 0) {
           const fallbackUrl = (matchProduct && matchProduct.thumbnailUrl) || (entitlement && entitlement.thumbnailUrl);
           if (fallbackUrl) {
@@ -3824,7 +4017,6 @@
 
         utils.toast("Downloading current image...", "info");
 
-        // Download through fetch blob to prevent external navigation
         fetch(current.url)
           .then(res => res.blob())
           .then(blob => {
@@ -3940,7 +4132,7 @@
             <p>Because question-answer image sets are digital products delivered instantaneously upon verified payment, refunds are processed under the following criteria:</p>
             <ul style="margin:0.75rem 0 0.75rem 1.25rem;">
               <li>A duplicate transaction was recorded for the same paper within 24 hours.</li>
-              <li>A banking debit occurred but the cryptographic signature verification failed permanently.</li>
+              <li>A banking debit occurred but cryptographic signature verification failed permanently.</li>
               <li>The delivered solution image set was corrupted or unreadable.</li>
             </ul>
             <p>Approved refunds are returned to the source UPI or bank account within 5–7 business days.</p>
@@ -3977,4 +4169,4 @@
     });
   </script>
 </body>
-  </html>
+              </html>
