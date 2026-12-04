@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="referrer" content="no-referrer">
   <title>Shailesh QA | Question Answer Marketplace</title>
   <meta name="description" content="Access verified question papers, model answers, step-by-step solutions and high-resolution question-answer image archives.">
 
@@ -150,7 +151,7 @@
     .header-search {
       position: relative;
       flex: 1;
-      max-width: 480px;
+      max-width: 460px;
     }
 
     .search-box-input {
@@ -235,16 +236,16 @@
     .desktop-nav {
       display: flex;
       align-items: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
       flex-shrink: 0;
     }
 
     .nav-link-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      padding: 0.55rem 0.88rem;
-      font-size: 0.85rem;
+      gap: 0.4rem;
+      padding: 0.52rem 0.82rem;
+      font-size: 0.84rem;
       font-weight: 600;
       border-radius: 99px;
       border: 1px solid transparent;
@@ -254,6 +255,7 @@
       text-decoration: none;
       transition: var(--transition-smooth);
       position: relative;
+      white-space: nowrap;
     }
 
     .nav-link-btn:hover {
@@ -292,7 +294,7 @@
       border-top: 1px solid var(--slate-200);
       display: none;
       grid-template-columns: repeat(6, 1fr);
-      padding: 0.35rem 0.25rem;
+      padding: 0.35rem 0.2rem;
       z-index: 50;
       box-shadow: 0 -4px 16px rgba(11, 21, 40, 0.05);
     }
@@ -303,7 +305,7 @@
       align-items: center;
       justify-content: center;
       gap: 0.2rem;
-      padding: 0.35rem 0.2rem;
+      padding: 0.35rem 0.15rem;
       color: var(--slate-400);
       font-size: 0.65rem;
       font-weight: 600;
@@ -1449,7 +1451,7 @@
     }
 
     .support-contact-card {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-850) 100%);
       color: #ffffff;
       border-radius: var(--radius-lg);
       padding: 1.5rem;
@@ -1460,6 +1462,97 @@
       color: #93c5fd;
       text-decoration: underline;
       font-weight: 700;
+    }
+
+    /* Help & Support Custom Styles */
+    .support-tickets-card {
+      background: var(--surface-white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-subtle);
+      margin-bottom: 2rem;
+    }
+
+    .ticket-item-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+      background: var(--surface-white);
+      transition: var(--transition-smooth);
+    }
+
+    .ticket-item-card:hover {
+      border-color: var(--blue-400);
+      box-shadow: var(--shadow-card);
+    }
+
+    .ticket-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .ticket-status-badge.pending {
+      background: var(--amber-50);
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .ticket-status-badge.in-progress {
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border: 1px solid #bfdbfe;
+    }
+
+    .ticket-status-badge.resolved {
+      background: var(--emerald-50);
+      color: var(--emerald-600);
+      border: 1px solid #a7f3d0;
+    }
+
+    .ticket-status-badge.rejected {
+      background: var(--rose-50);
+      color: var(--rose-500);
+      border: 1px solid #fecdd3;
+    }
+
+    .form-group-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .form-label-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-700);
+    }
+
+    .form-input-control {
+      width: 100%;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.86rem;
+      font-family: inherit;
+      color: var(--slate-900);
+      background: var(--surface-white);
+      outline: none;
+      transition: var(--transition-smooth);
+    }
+
+    .form-input-control:focus {
+      border-color: var(--blue-500);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
     }
 
     .toast-stack {
@@ -1669,6 +1762,10 @@
           <span>Your Downloads</span>
           <span class="nav-badge-pill" id="deskDownloadsCount">0</span>
         </button>
+        <button class="nav-link-btn" onclick="app.router.go('support')" id="navDeskSupport">
+          <i data-lucide="life-buoy" style="width:16px; height:16px;"></i>
+          <span>Help &amp; Support</span>
+        </button>
         <button class="nav-link-btn" onclick="app.router.go('profile')" id="navDeskProfile">
           <i data-lucide="user" style="width:16px; height:16px;"></i>
           <span>Profile</span>
@@ -1768,7 +1865,6 @@
           <option value="price_desc">Sort: Price (High to Low)</option>
         </select>
 
-        <!-- Dynamic Gateway Indicator -->
         <div id="gatewayStatusIndicator" class="gateway-mode-pill direct-test">
           <i data-lucide="zap" style="width:13px; height:13px;"></i>
           <span id="gatewayStatusText">Direct Mode (Test)</span>
@@ -1814,17 +1910,11 @@
           <button class="btn-outline-action" onclick="app.hierarchy.resetAll()">Reset Trail</button>
         </div>
 
-        <!-- Level 1: Classes from Firebase -->
         <div class="hierarchy-step-row" id="categoriesClassRow"></div>
-
-        <!-- Active Breadcrumb Path with Back Navigation -->
         <div class="breadcrumb-trail-box" id="hierarchyBreadcrumbBox" style="display:none;"></div>
-
-        <!-- Dynamic Nested Children -->
         <div class="chips-flow-container" id="nestedChipsContainer"></div>
       </div>
 
-      <!-- Matching Papers Under Chosen Leaf Category -->
       <div class="section-header-row" style="margin-top:2rem;">
         <div class="section-headline-group">
           <span class="section-tagline">Curriculum Papers</span>
@@ -1873,8 +1963,8 @@
       <div class="device-info-banner">
         <i data-lucide="alert-circle" style="width:20px; height:20px; flex-shrink:0; margin-top:2px;"></i>
         <div>
-          <div style="font-weight:700; margin-bottom:2px;">Guest Installation Session</div>
-          <div>Your verified purchases are associated with this browser's unique installation token (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>). Clearing site cookies will reset this association. Keep your Razorpay payment receipts for recovery.</div>
+          <div style="font-weight:700; margin-bottom:2px;">Guest Installation Session & Real-Time Sync</div>
+          <div>खरीदी गई सामग्री आपके डिवाइस टोकन (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>) के साथ सर्वर-सिंक्रनाइज़्ड है। यदि एडमिन द्वारा किसी सामग्री का एक्सेस रद्द (Revoke) किया जाता है, तो वह सूची से स्वतः हट जाएगी।</div>
         </div>
       </div>
 
@@ -1890,7 +1980,7 @@
           </select>
           <button class="btn-outline-action" onclick="app.downloads.refreshServer()">
             <i data-lucide="refresh-cw" style="width:14px; height:14px;"></i>
-            <span>Refresh</span>
+            <span>Refresh &amp; Sync</span>
           </button>
         </div>
       </div>
@@ -1908,7 +1998,117 @@
     </div>
   </main>
 
-  <!-- VIEW 6: PROFILE & PREFERENCES -->
+  <!-- VIEW 6: HELP & SUPPORT -->
+  <main class="app-view" id="viewSupport">
+    <div class="container">
+      <div class="section-header-row">
+        <div class="section-headline-group">
+          <span class="section-tagline">Assistance &amp; Resolution</span>
+          <h2 class="section-main-heading">Help &amp; Support Desk</h2>
+        </div>
+      </div>
+
+      <div class="support-tickets-card">
+        <div style="display:flex; align-items:center; gap:0.75rem; margin-bottom:1.25rem;">
+          <div style="width:44px; height:44px; border-radius:10px; background:var(--blue-50); color:var(--blue-600); display:flex; align-items:center; justify-content:center;">
+            <i data-lucide="life-buoy" style="width:24px; height:24px;"></i>
+          </div>
+          <div>
+            <h3 style="font-size:1.15rem; font-weight:800; color:var(--navy-900);">Generate Support Ticket</h3>
+            <p style="font-size:0.82rem; color:var(--slate-500);">किसी भी पेमेंट, डाउनलोड या कंटेंट समस्या के लिए सीधे टिकट दर्ज करें।</p>
+          </div>
+        </div>
+
+        <!-- Security Disclaimer regarding UID -->
+        <div class="policy-callout-box" style="margin-top:0; margin-bottom:1.5rem; font-size:0.8rem;">
+          <strong>Security Notice:</strong> आपकी पहचान आपके डिवाइस इंस्टॉलेशन टोकन (UID) पर आधारित है। आपके द्वारा दर्ज टिकट केवल इसी ब्राउज़र प्रोफाइल पर प्रदर्शित होंगे। कृपया निजी संवेदनशील पासवर्ड या बैंक पिन साझा न करें।
+        </div>
+
+        <form id="supportTicketForm" onsubmit="event.preventDefault(); app.support.submitTicket();">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
+            <div class="form-group-item">
+              <label class="form-label-title" for="ticketCategorySelect">Problem Category (समस्या की श्रेणी) *</label>
+              <select id="ticketCategorySelect" class="form-input-control" required>
+                <option value="">-- समस्या का प्रकार चुनें --</option>
+                <option value="Payment Successful But Notes Not Received">Payment Successful But Notes Not Received</option>
+                <option value="Payment Failed">Payment Failed</option>
+                <option value="Amount Deducted But Purchase Not Completed">Amount Deducted But Purchase Not Completed</option>
+                <option value="Purchased Notes Not Downloading">Purchased Notes Not Downloading</option>
+                <option value="Downloaded Notes Missing">Downloaded Notes Missing</option>
+                <option value="Wrong Notes Received">Wrong Notes Received</option>
+                <option value="Product/Image Not Opening">Product/Image Not Opening</option>
+                <option value="Account Related Problem">Account Related Problem</option>
+                <option value="Website Technical Problem">Website Technical Problem</option>
+                <option value="Refund Related Query">Refund Related Query</option>
+                <option value="Other Problem">Other Problem</option>
+              </select>
+            </div>
+
+            <div class="form-group-item">
+              <label class="form-label-title" for="ticketProductSelect">Related Product (संबंधित नोट्स / पेपर)</label>
+              <select id="ticketProductSelect" class="form-input-control" onchange="app.support.handleProductSelect(this.value)">
+                <option value="">General / No Specific Product</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
+            <div class="form-group-item">
+              <label class="form-label-title" for="ticketUserId">Your Installation UID (डिवाइस टोकन)</label>
+              <input type="text" id="ticketUserId" class="form-input-control" readonly style="background:var(--slate-100); font-family:monospace; font-weight:700;">
+            </div>
+
+            <div class="form-group-item">
+              <label class="form-label-title" for="ticketPaymentId">Razorpay Payment ID (यदि उपलब्ध हो)</label>
+              <input type="text" id="ticketPaymentId" class="form-input-control" placeholder="उदा. pay_XXXXXXXXXXXXXX">
+            </div>
+
+            <div class="form-group-item">
+              <label class="form-label-title" for="ticketOrderId">Razorpay Order ID (वैकल्पिक)</label>
+              <input type="text" id="ticketOrderId" class="form-input-control" placeholder="उदा. order_XXXXXXXXXXXXXX">
+            </div>
+          </div>
+
+          <div class="form-group-item">
+            <label class="form-label-title" for="ticketDescription">Describe Problem (समस्या का पूरा विवरण) *</label>
+            <textarea id="ticketDescription" class="form-input-control" rows="4" placeholder="अपनी समस्या विस्तार से लिखें ताकि हमारी टीम तुरंत समाधान कर सके..." required></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="submit" id="btnSubmitTicket" class="btn-solid-action" style="padding:0.75rem 1.75rem;">
+              <i data-lucide="send" style="width:16px; height:16px;"></i>
+              <span>Submit Support Ticket</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- User Tickets List -->
+      <div class="section-header-row">
+        <div class="section-headline-group">
+          <span class="section-tagline">Track Status</span>
+          <h2 class="section-main-heading">My Support Tickets</h2>
+        </div>
+        <button class="btn-outline-action" onclick="app.support.refreshTickets()">
+          <i data-lucide="refresh-cw" style="width:14px; height:14px;"></i>
+          <span>Refresh Tickets</span>
+        </button>
+      </div>
+
+      <div id="supportTicketsListContainer"></div>
+
+      <div class="status-empty-box" id="supportTicketsEmptyState" style="display:none;">
+        <div class="status-icon-ring">
+          <i data-lucide="inbox" style="width:30px; height:30px;"></i>
+        </div>
+        <h3 class="status-title">No support tickets found</h3>
+        <p class="status-description">आपने अभी तक कोई सपोर्ट टिकट दर्ज नहीं किया है। यदि आपको किसी प्रकार की सहायता चाहिए तो ऊपर दिए गए फॉर्म से टिकट बनाएं।</p>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- VIEW 7: PROFILE & PREFERENCES -->
   <main class="app-view" id="viewProfile">
     <div class="container">
       <div class="profile-card">
@@ -1950,10 +2150,16 @@
             <div><strong>Support Email:</strong> <a href="mailto:supportnoteshub@gmail.com" style="color: var(--blue-600); font-weight: 700; text-decoration: underline;">supportnoteshub@gmail.com</a></div>
             <div><strong>Support Timing:</strong> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 99px; font-weight: 700;">रोज़ 3:00 PM से 6:00 PM तक</span></div>
           </div>
-          <a href="mailto:supportnoteshub@gmail.com" class="btn-solid-action" style="text-decoration: none;">
-            <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
-            <span>Send Email to Support</span>
-          </a>
+          <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+            <button class="btn-solid-action" onclick="app.router.go('support')">
+              <i data-lucide="life-buoy" style="width: 16px; height: 16px;"></i>
+              <span>Open Help &amp; Support Desk</span>
+            </button>
+            <a href="mailto:supportnoteshub@gmail.com" class="btn-outline-action" style="text-decoration:none;">
+              <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
+              <span>Send Email</span>
+            </a>
+          </div>
         </div>
 
         <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem; color:var(--navy-900);">Policies & Legal Information</h3>
@@ -2001,15 +2207,14 @@
       <i data-lucide="layers" style="width:18px; height:18px;"></i>
       <span>Categories</span>
     </div>
-    <div class="mobile-nav-tab" id="mobTabWishlist" onclick="app.router.go('wishlist')">
-      <i data-lucide="heart" style="width:18px; height:18px;"></i>
-      <span>Wishlist</span>
-      <span class="tab-badge" id="mobWishlistCount">0</span>
-    </div>
     <div class="mobile-nav-tab" id="mobTabDownloads" onclick="app.router.go('downloads')">
       <i data-lucide="image" style="width:18px; height:18px;"></i>
       <span>Downloads</span>
       <span class="tab-badge" id="mobDownloadsCount">0</span>
+    </div>
+    <div class="mobile-nav-tab" id="mobTabSupport" onclick="app.router.go('support')">
+      <i data-lucide="life-buoy" style="width:18px; height:18px;"></i>
+      <span>Support</span>
     </div>
     <div class="mobile-nav-tab" id="mobTabProfile" onclick="app.router.go('profile')">
       <i data-lucide="user" style="width:18px; height:18px;"></i>
@@ -2041,6 +2246,7 @@
             <li><a class="footer-nav-item" onclick="app.router.go('explore')">Explore Catalog</a></li>
             <li><a class="footer-nav-item" onclick="app.router.go('categories')">Curriculum Hierarchy</a></li>
             <li><a class="footer-nav-item" onclick="app.router.go('downloads')">Purchased Downloads</a></li>
+            <li><a class="footer-nav-item" onclick="app.router.go('support')">Help &amp; Support</a></li>
             <li><a class="footer-nav-item" onclick="app.router.go('profile')">Student Profile</a></li>
           </ul>
         </div>
@@ -2077,7 +2283,7 @@
         <i data-lucide="x" style="width:18px; height:18px;"></i>
       </button>
       <div id="detailMediaWrap">
-        <img src="" id="detailProductImage" class="detail-hero-frame" alt="Product Thumbnail">
+        <img src="" id="detailProductImage" class="detail-hero-frame" alt="Product Thumbnail" referrerpolicy="no-referrer">
       </div>
       <div class="detail-body-pad">
         <div class="tag-pills-row" id="detailTagPills"></div>
@@ -2199,7 +2405,7 @@
         </button>
 
         <div class="stage-image-container" id="stageImageContainer">
-          <img src="" id="qaActiveImgElement" class="qa-active-image" alt="Question Answer Sheet">
+          <img src="" id="qaActiveImgElement" class="qa-active-image" alt="Question Answer Sheet" referrerpolicy="no-referrer">
         </div>
 
         <div class="viewer-loader-overlay" id="viewerLoader">
@@ -2210,7 +2416,7 @@
         <div class="viewer-error-box" id="viewerErrorBox">
           <i data-lucide="alert-triangle" style="width:36px; height:36px; color:var(--rose-500);"></i>
           <h4 style="font-weight:700; font-size:1rem;">Failed to load image</h4>
-          <p style="font-size:0.8rem; color:var(--slate-400);">The image could not be loaded from the storage host. Please check your network connection.</p>
+          <p style="font-size:0.8rem; color:var(--slate-400);">इमेज लोड नहीं हो सकी। री-ट्राई करें या अपना नेटवर्क कनेक्शन जांचें।</p>
           <button class="btn-solid-action" onclick="app.imageViewer.retryImage()" style="margin-top:0.25rem;">
             <i data-lucide="refresh-cw" style="width:14px; height:14px;"></i>
             <span>Retry Image</span>
@@ -2224,7 +2430,7 @@
     </div>
   </div>
 
-  <!-- MODAL: STATIC INFO & POLICIES (ABOUT, CONTACT, REFUND, TERMS, PRIVACY) -->
+  <!-- MODAL: STATIC INFO & POLICIES -->
   <div class="modal-backdrop-layer" id="staticInfoModal">
     <div class="modal-window" style="padding:1.85rem;">
       <button class="modal-close-trigger" onclick="app.modals.close('staticInfoModal')">
@@ -2295,6 +2501,7 @@
       wishlist: new Set(),
       searchHistory: [],
       recentlyViewed: [],
+      userTickets: [],
       listeners: [],
       filter: {
         classId: null,
@@ -2319,7 +2526,7 @@
       }
     };
 
-    // Core Utilities
+    // Core Utilities & Image Sanitizer
     const utils = {
       escape(str) {
         if (!str) return '';
@@ -2329,6 +2536,28 @@
           .replace(/>/g, '&gt;')
           .replace(/"/g, '&quot;')
           .replace(/'/g, '&#039;');
+      },
+
+      /**
+       * Feature 1: Robust Image URL sanitization & ImgBB direct resolving
+       */
+      cleanImageUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return '';
+        let url = rawUrl.trim();
+        
+        // Remove trailing slashes and normalize http to https
+        if (url.startsWith('http://')) {
+          url = 'https://' + url.substring(7);
+        }
+
+        // Prevent double url encoding artifacts
+        try {
+          if (url.includes('%3A%2F%2F')) {
+            url = decodeURIComponent(url);
+          }
+        } catch(e) {}
+
+        return url;
       },
 
       formatINR(amount) {
@@ -2346,9 +2575,24 @@
         }
       },
 
+      formatDateTime(ts) {
+        if (!ts) return 'Recent';
+        try {
+          const d = new Date(ts);
+          return d.toLocaleString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        } catch (e) {
+          return 'Recent';
+        }
+      },
+
       generateUUID() {
         if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
         return 'ins_' + Math.random().toString(36).substring(2, 12) + Date.now().toString(36);
+      },
+
+      generateTicketId() {
+        const rand = Math.floor(100000 + Math.random() * 900000);
+        return `TKT-${rand}`;
       },
 
       toast(msg, type = 'info') {
@@ -2469,6 +2713,8 @@
         state.installId = id;
         document.getElementById('dispInstallIdDownloads').textContent = id.substring(0, 16) + '...';
         document.getElementById('profileInstallIdVal').textContent = id;
+        const uidField = document.getElementById('ticketUserId');
+        if (uidField) uidField.value = id;
       },
 
       loadLocalCache() {
@@ -2512,6 +2758,7 @@
         app.catalog.renderSkeletons('homeFeaturedGrid');
         app.catalog.renderSkeletons('exploreProductsGrid');
 
+        // 1. Settings Listener
         const processSettingsSnap = (snap) => {
           const data = snap.val();
           if (data) {
@@ -2533,6 +2780,7 @@
         settingsRootRef.on('value', processSettingsSnap);
         state.listeners.push(settingsRootRef);
 
+        // 2. Classes listener
         const classesRef = state.db.ref('classes');
         classesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2543,6 +2791,7 @@
         });
         state.listeners.push(classesRef);
 
+        // 3. Years listener
         const yearsRef = state.db.ref('years');
         yearsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2551,6 +2800,7 @@
         });
         state.listeners.push(yearsRef);
 
+        // 4. Categories listener
         const categoriesRef = state.db.ref('categories');
         categoriesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2559,6 +2809,7 @@
         });
         state.listeners.push(categoriesRef);
 
+        // 5. Chapters listener
         const chaptersRef = state.db.ref('chapters');
         chaptersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2567,6 +2818,7 @@
         });
         state.listeners.push(chaptersRef);
 
+        // 6. Products Metadata Listener (With URL sanitization)
         const productsRef = state.db.ref('products');
         productsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2581,13 +2833,13 @@
                 if (Array.isArray(node.questionImages)) {
                   imagesList = node.questionImages.map((img, idx) => ({
                     id: `img_${idx}`,
-                    url: img.url || img,
+                    url: utils.cleanImageUrl(img.url || img),
                     order: typeof img.order === 'number' ? img.order : idx + 1
                   }));
                 } else if (typeof node.questionImages === 'object') {
                   imagesList = Object.keys(node.questionImages).map(imgKey => ({
                     id: imgKey,
-                    url: node.questionImages[imgKey].url || node.questionImages[imgKey],
+                    url: utils.cleanImageUrl(node.questionImages[imgKey].url || node.questionImages[imgKey]),
                     order: typeof node.questionImages[imgKey].order === 'number' ? node.questionImages[imgKey].order : 1
                   }));
                 }
@@ -2603,7 +2855,7 @@
                 categoryPath: meta.categoryPath || (meta.categoryId ? [meta.categoryId] : []),
                 chapterId: meta.chapterId || null,
                 price: typeof meta.price === 'number' ? meta.price : 0,
-                thumbnailUrl: meta.thumbnailUrl || '',
+                thumbnailUrl: utils.cleanImageUrl(meta.thumbnailUrl || ''),
                 totalImages: imagesList.length > 0 ? imagesList.length : (meta.totalImages || meta.imageCount || 1),
                 questionImages: imagesList,
                 createdAt: meta.createdAt || Date.now(),
@@ -2619,9 +2871,11 @@
           app.hierarchy.renderMatchingPapers();
           app.wishlist.render();
           app.downloads.render();
+          app.support.populateProductsDropdown();
         });
         state.listeners.push(productsRef);
 
+        // 7. Banners listener
         const bannersRef = state.db.ref('banners');
         bannersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2634,6 +2888,27 @@
           }
         });
         state.listeners.push(bannersRef);
+
+        // 8. FEATURE 4: Real-Time Server-Side Purchases & Revocation Synchronization Listener
+        const userPurchasesRef = state.db.ref(`purchases/${state.installId}`);
+        userPurchasesRef.on('value', (snap) => {
+          const serverData = snap.val() || {};
+          app.downloads.syncServerEntitlements(serverData);
+        });
+        state.listeners.push(userPurchasesRef);
+
+        // 9. FEATURE 2 & 3: Real-Time Support Tickets Listener for Current User UID
+        const userTicketsRef = state.db.ref(`support_tickets/${state.installId}`);
+        userTicketsRef.on('value', (snap) => {
+          const ticketsData = snap.val() || {};
+          state.userTickets = Object.keys(ticketsData).map(k => ({
+            ticketId: k,
+            ...ticketsData[k]
+          })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+          app.support.renderTickets();
+        });
+        state.listeners.push(userTicketsRef);
       },
 
       bindGlobalEvents() {
@@ -2671,7 +2946,7 @@
      * ROUTER
      */
     app.router = {
-      routes: ['home', 'explore', 'categories', 'wishlist', 'downloads', 'profile'],
+      routes: ['home', 'explore', 'categories', 'wishlist', 'downloads', 'support', 'profile'],
 
       init() {
         window.addEventListener('popstate', (e) => {
@@ -2711,6 +2986,10 @@
 
         if (routeName === 'wishlist') app.wishlist.render();
         if (routeName === 'downloads') app.downloads.render();
+        if (routeName === 'support') {
+          app.support.populateProductsDropdown();
+          app.support.renderTickets();
+        }
         if (routeName === 'profile') app.profile.update();
       }
     };
@@ -3078,7 +3357,7 @@
     };
 
     /**
-     * CATALOG & CARD RENDERING ENGINE
+     * CATALOG & CARD RENDERING ENGINE (Feature 1: Enhanced ImgBB & Image Loading)
      */
     app.catalog = {
       renderSkeletons(targetId) {
@@ -3109,9 +3388,27 @@
         const cls = state.classes.find(c => c.id === product.classId);
         const className = cls ? cls.name : 'Exam Paper';
 
+        // Clean image URL and error retry handling
+        const cleanThumb = utils.cleanImageUrl(product.thumbnailUrl);
         let mediaHtml = '';
-        if (product.thumbnailUrl) {
-          mediaHtml = `<img src="${utils.escape(product.thumbnailUrl)}" alt="${utils.escape(product.title)}" loading="lazy" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'card-placeholder-art\\'><i data-lucide=\\'image\\' style=\\'width:32px; height:32px;\\'></i><span>Preview Unavailable</span></div>'; lucide.createIcons();">`;
+
+        if (cleanThumb) {
+          mediaHtml = `
+            <img 
+              src="${utils.escape(cleanThumb)}" 
+              alt="${utils.escape(product.title)}" 
+              loading="lazy" 
+              referrerpolicy="no-referrer"
+              onerror="
+                if (!this.dataset.retried) {
+                  this.dataset.retried = '1';
+                  this.src = '${cleanThumb}' + (this.src.indexOf('?') > -1 ? '&' : '?') + 'retry=' + Date.now();
+                } else {
+                  this.onerror = null;
+                  this.parentElement.innerHTML = '<div class=\\'card-placeholder-art\\'><i data-lucide=\\'image\\' style=\\'width:32px; height:32px;\\'></i><span>Preview Unavailable</span></div>';
+                  lucide.createIcons();
+                }
+              ">`;
         } else {
           mediaHtml = `
             <div class="card-placeholder-art">
@@ -3184,9 +3481,13 @@
         const cls = state.classes.find(c => c.id === product.classId);
 
         const img = document.getElementById('detailProductImage');
-        if (product.thumbnailUrl) {
-          img.src = product.thumbnailUrl;
+        const cleanThumb = utils.cleanImageUrl(product.thumbnailUrl);
+        if (cleanThumb) {
+          img.src = cleanThumb;
           img.style.display = 'block';
+          img.onerror = () => {
+            img.style.display = 'none';
+          };
         } else {
           img.style.display = 'none';
         }
@@ -3468,7 +3769,6 @@
       updateBadges() {
         const count = state.wishlist.size;
         document.getElementById('deskWishlistCount').textContent = count;
-        document.getElementById('mobWishlistCount').textContent = count;
       },
 
       render() {
@@ -3562,9 +3862,7 @@
         const activePublicKey = isLiveMode ? GATEWAY_CONFIG.liveKeyId : GATEWAY_CONFIG.testKeyId;
         const amountInPaise = Math.round(product.price * 100);
 
-        // =========================================================================
-        // CASE A: BACKEND MODE IS ON -> Use Backend API
-        // =========================================================================
+        // CASE A: BACKEND MODE IS ON
         if (GATEWAY_CONFIG.backendEnabled === true) {
           try {
             utils.toast(`Backend Mode ON: Requesting authenticated order (${isLiveMode ? 'Live' : 'Test'})...`, "info");
@@ -3653,9 +3951,7 @@
           return;
         }
 
-        // =========================================================================
-        // CASE B: BACKEND MODE IS OFF -> Direct Razorpay Mode (NO Backend API Calls!)
-        // =========================================================================
+        // CASE B: BACKEND MODE IS OFF -> Direct Razorpay Mode
         try {
           if (!activePublicKey || activePublicKey.trim() === '') {
             this.handlePaymentFailure(`Razorpay Key ID is not configured for ${isLiveMode ? 'Live' : 'Test'} Mode in Admin Panel.`);
@@ -3704,9 +4000,6 @@
         }
       },
 
-      /**
-       * Server-Side Verification Routine (Used ONLY when Backend ON)
-       */
       async verifySignatureOnBackend(product, orderId, rzpResponse) {
         utils.toast("Verifying cryptographic signature with banking gateway...", "info");
 
@@ -3760,9 +4053,6 @@
         }
       },
 
-      /**
-       * Direct Mode Handler (Used ONLY when Backend OFF)
-       */
       handleDirectPaymentSuccess(product, rzpResponse, isLiveMode) {
         if (!rzpResponse || !rzpResponse.razorpay_payment_id) {
           this.handlePaymentFailure("Payment failed: Invalid or missing Razorpay Payment ID.");
@@ -3835,7 +4125,8 @@
           entitlementToken: token || 'VERIFIED',
           totalImages: (verifiedImages && verifiedImages.length) || product.totalImages || 1,
           thumbnailUrl: product.thumbnailUrl || '',
-          verifiedImages: verifiedImages || null
+          verifiedImages: verifiedImages || null,
+          status: 'active'
         };
 
         state.purchases = state.purchases.filter(p => p.productId !== product.id);
@@ -3852,7 +4143,8 @@
               currency: paymentDetails.currency,
               paymentMode: paymentDetails.paymentMode,
               verificationStatus: paymentDetails.verificationStatus,
-              purchasedAt: paymentDetails.purchaseDate
+              purchasedAt: paymentDetails.purchaseDate,
+              status: 'active'
             }).catch(() => {});
           } catch(e) {}
         }
@@ -3864,43 +4156,93 @@
     };
 
     /**
-     * YOUR DOWNLOADS CONTROLLER (PURCHASED PAPERS)
+     * YOUR DOWNLOADS & ACCESS SYNCHRONIZATION CONTROLLER (FEATURE 4)
      */
     app.downloads = {
       isOwned(productId) {
-        return state.purchases.some(p => p.productId === productId);
+        const item = state.purchases.find(p => p.productId === productId);
+        if (!item) return false;
+        // Verify entitlement is not revoked
+        if (item.status === 'revoked' || item.revoked === true) return false;
+        return true;
       },
 
       updateBadges() {
-        const count = state.purchases.length;
-        document.getElementById('deskDownloadsCount').textContent = count;
-        document.getElementById('mobDownloadsCount').textContent = count;
+        const activeCount = state.purchases.filter(p => p.status !== 'revoked' && !p.revoked).length;
+        document.getElementById('deskDownloadsCount').textContent = activeCount;
+        const mobBadge = document.getElementById('mobDownloadsCount');
+        if (mobBadge) mobBadge.textContent = activeCount;
+      },
+
+      /**
+       * Feature 4: Server-Side Real-Time Revocation Sync
+       */
+      syncServerEntitlements(serverPurchasesMap) {
+        if (!serverPurchasesMap || typeof serverPurchasesMap !== 'object') {
+          // If server purchases node is completely cleared/revoked by admin
+          state.purchases = [];
+          localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify([]));
+          this.updateBadges();
+          this.render();
+          app.catalog.renderHomeViews();
+          app.explore.renderCatalog();
+          return;
+        }
+
+        const validPurchases = [];
+        let revokedCount = 0;
+
+        Object.keys(serverPurchasesMap).forEach(productId => {
+          const rec = serverPurchasesMap[productId];
+          if (!rec) return;
+
+          // If Admin revoked access explicitly
+          if (rec.status === 'revoked' || rec.revoked === true || rec.accessRevoked === true) {
+            revokedCount++;
+            return;
+          }
+
+          const matchedProd = state.products.find(p => p.id === productId);
+          validPurchases.push({
+            productId: productId,
+            productTitle: matchedProd ? matchedProd.title : (rec.productTitle || 'Question Paper Set'),
+            price: rec.amount || (matchedProd ? matchedProd.price : 0),
+            purchaseDate: rec.purchasedAt || rec.purchaseDate || Date.now(),
+            paymentId: rec.paymentId || 'N/A',
+            orderId: rec.orderId || 'N/A',
+            currency: rec.currency || 'INR',
+            paymentMode: rec.paymentMode || 'Razorpay',
+            verificationStatus: rec.verificationStatus || 'Verified Access',
+            totalImages: matchedProd ? matchedProd.totalImages : (rec.totalImages || 1),
+            thumbnailUrl: matchedProd ? matchedProd.thumbnailUrl : (rec.thumbnailUrl || ''),
+            status: 'active'
+          });
+        });
+
+        state.purchases = validPurchases;
+        localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(validPurchases));
+
+        this.updateBadges();
+        this.render();
+        app.catalog.renderHomeViews();
+        app.explore.renderCatalog();
+
+        if (revokedCount > 0) {
+          console.log(`[Sync] ${revokedCount} revoked items synchronized from server.`);
+        }
       },
 
       async refreshServer() {
-        utils.toast("Checking server entitlements...", "info");
-        try {
-          if (GATEWAY_CONFIG.backendEnabled) {
-            const endpoint = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getPurchases}?installId=${encodeURIComponent(state.installId)}`;
-            const res = await fetch(endpoint).catch(() => null);
-            if (res && res.ok) {
-              const data = await res.json();
-              if (Array.isArray(data.purchases)) {
-                state.purchases = data.purchases;
-                localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
-                utils.toast("Purchased items synchronized with server.", "success");
-              }
-            } else {
-              utils.toast("Device records up to date.", "info");
-            }
-          } else {
-            utils.toast("Direct Mode active: Synced with local device store.", "info");
+        utils.toast("Synchronizing entitlements with server...", "info");
+        if (state.db) {
+          try {
+            const snap = await state.db.ref(`purchases/${state.installId}`).once('value');
+            this.syncServerEntitlements(snap.val() || {});
+            utils.toast("Purchased items synchronized successfully.", "success");
+          } catch(e) {
+            utils.toast("Synchronized with device store.", "info");
           }
-        } catch (e) {
-          utils.toast("Synchronized with device store.", "info");
         }
-        this.updateBadges();
-        this.render();
       },
 
       handleSort(val) {
@@ -3917,22 +4259,39 @@
         const empty = document.getElementById('downloadsEmptyState');
         grid.innerHTML = '';
 
-        if (state.purchases.length === 0) {
+        const activeList = state.purchases.filter(p => p.status !== 'revoked' && !p.revoked);
+
+        if (activeList.length === 0) {
           empty.style.display = 'block';
           return;
         }
 
         empty.style.display = 'none';
-        state.purchases.forEach(item => {
+        activeList.forEach(item => {
           const card = document.createElement('div');
           card.className = 'paper-card';
 
           const matchProduct = state.products.find(p => p.id === item.productId);
-          const thumb = item.thumbnailUrl || (matchProduct ? matchProduct.thumbnailUrl : '');
+          const thumb = utils.cleanImageUrl(item.thumbnailUrl || (matchProduct ? matchProduct.thumbnailUrl : ''));
 
           let thumbHtml = '';
           if (thumb) {
-            thumbHtml = `<img src="${utils.escape(thumb)}" alt="${utils.escape(item.productTitle)}">`;
+            thumbHtml = `
+              <img 
+                src="${utils.escape(thumb)}" 
+                alt="${utils.escape(item.productTitle)}"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+                onerror="
+                  if (!this.dataset.retried) {
+                    this.dataset.retried = '1';
+                    this.src = '${thumb}' + (this.src.indexOf('?') > -1 ? '&' : '?') + 'retry=' + Date.now();
+                  } else {
+                    this.onerror = null;
+                    this.parentElement.innerHTML = '<div class=\\'card-placeholder-art\\'><i data-lucide=\\'shield-check\\' style=\\'width:34px; height:34px; color:var(--emerald-600);\\'></i><span>Verified Solution</span></div>';
+                    lucide.createIcons();
+                  }
+                ">`;
           } else {
             thumbHtml = `
               <div class="card-placeholder-art">
@@ -3979,7 +4338,7 @@
     };
 
     /**
-     * QUESTION ANSWER IMAGE VIEWER CONTROLLER
+     * QUESTION ANSWER IMAGE VIEWER CONTROLLER (Feature 1: ImgBB Support)
      */
     app.imageViewer = {
       bindEvents() {
@@ -4048,7 +4407,7 @@
 
       async launch(productId) {
         if (!app.downloads.isOwned(productId)) {
-          utils.toast("Unauthorized. Please complete purchase to view question-answer images.", "error");
+          utils.toast("Access is revoked or not authorized.", "error");
           return;
         }
 
@@ -4066,13 +4425,19 @@
             const res = await fetch(apiUrl);
             if (res.ok) {
               const data = await res.json();
-              if (Array.isArray(data.images)) resolvedImages = data.images;
+              if (Array.isArray(data.images)) {
+                resolvedImages = data.images.map((img, i) => ({
+                  id: img.id || `img_${i}`,
+                  url: utils.cleanImageUrl(img.url || img),
+                  order: img.order || (i + 1)
+                }));
+              }
             }
           } catch(e) {}
         }
 
         if (resolvedImages.length === 0) {
-          const fallbackUrl = (matchProduct && matchProduct.thumbnailUrl) || (entitlement && entitlement.thumbnailUrl);
+          const fallbackUrl = utils.cleanImageUrl((matchProduct && matchProduct.thumbnailUrl) || (entitlement && entitlement.thumbnailUrl));
           if (fallbackUrl) {
             resolvedImages = [{ id: 'img_1', url: fallbackUrl, order: 1 }];
           }
@@ -4092,36 +4457,50 @@
         this.showCurrentImage();
       },
 
-      showCurrentImage() {
+            showCurrentImage() {
         const { images, currentIndex } = state.imageViewer;
         if (!images || images.length === 0) return;
 
         const current = images[currentIndex];
         const counter = document.getElementById('imageViewerCounter');
-        counter.textContent = `${currentIndex + 1} / ${images.length}`;
+        if (counter) counter.textContent = `${currentIndex + 1} / ${images.length}`;
 
         const imgEl = document.getElementById('qaActiveImgElement');
         const loader = document.getElementById('viewerLoader');
         const errorBox = document.getElementById('viewerErrorBox');
 
-        loader.classList.add('active');
-        errorBox.classList.remove('active');
-        imgEl.style.opacity = '0';
+        if (loader) loader.classList.add('active');
+        if (errorBox) errorBox.classList.remove('active');
+        if (imgEl) imgEl.style.opacity = '0';
 
         this.resetZoom();
 
+        // Feature 1: ImgBB and multi-source URL sanitization with retry logic
+        const cleanUrl = utils.cleanImageUrl(current.url);
         const temp = new Image();
+        temp.referrerPolicy = "no-referrer";
+        
         temp.onload = () => {
-          imgEl.src = current.url;
-          imgEl.style.opacity = '1';
-          loader.classList.remove('active');
+          if (imgEl) {
+            imgEl.src = cleanUrl;
+            imgEl.style.opacity = '1';
+          }
+          if (loader) loader.classList.remove('active');
           this.highlightActiveThumbnail();
         };
+
         temp.onerror = () => {
-          loader.classList.remove('active');
-          errorBox.classList.add('active');
+          // Automatic cache-busting retry for ImgBB direct URLs
+          if (!temp.dataset.retried) {
+            temp.dataset.retried = '1';
+            temp.src = cleanUrl + (cleanUrl.indexOf('?') > -1 ? '&' : '?') + 'retry=' + Date.now();
+            return;
+          }
+          if (loader) loader.classList.remove('active');
+          if (errorBox) errorBox.classList.add('active');
         };
-        temp.src = current.url;
+
+        temp.src = cleanUrl;
       },
 
       retryImage() {
@@ -4165,7 +4544,9 @@
 
       updateTransform() {
         const container = document.getElementById('stageImageContainer');
-        container.style.transform = `translate(${state.imageViewer.translateX}px, ${state.imageViewer.translateY}px) scale(${state.imageViewer.scale})`;
+        if (container) {
+          container.style.transform = `translate(${state.imageViewer.translateX}px, ${state.imageViewer.translateY}px) scale(${state.imageViewer.scale})`;
+        }
       },
 
       toggleFullscreen() {
@@ -4173,23 +4554,32 @@
         const icon = document.getElementById('fsIcon');
         if (!document.fullscreenElement) {
           modal.requestFullscreen().catch(() => {});
-          icon.setAttribute('data-lucide', 'minimize-2');
+          if (icon) icon.setAttribute('data-lucide', 'minimize-2');
         } else {
           document.exitFullscreen().catch(() => {});
-          icon.setAttribute('data-lucide', 'maximize-2');
+          if (icon) icon.setAttribute('data-lucide', 'maximize-2');
         }
         lucide.createIcons();
       },
 
       renderThumbnailStrip() {
         const strip = document.getElementById('viewerThumbnailStrip');
+        if (!strip) return;
         strip.innerHTML = '';
         const { images } = state.imageViewer;
 
         images.forEach((item, idx) => {
+          const thumbUrl = utils.cleanImageUrl(item.url);
           const thumb = document.createElement('div');
           thumb.className = `strip-thumbnail-item ${idx === 0 ? 'active' : ''}`;
-          thumb.innerHTML = `<img src="${utils.escape(item.url)}" alt="Thumb ${idx + 1}" loading="lazy">`;
+          thumb.innerHTML = `
+            <img 
+              src="${utils.escape(thumbUrl)}" 
+              alt="Thumb ${idx + 1}" 
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'44\\' height=\\'44\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'%2364748b\\' stroke-width=\\'2\\'><rect width=\\'18\\' height=\\'18\\' x=\\'3\\' y=\\'3\\' rx=\\'2\\'/><circle cx=\\'9\\' cy=\\'9\\' r=\\'2\\'/><path d=\\'m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\\'/></svg>';">
+          `;
           thumb.onclick = () => {
             state.imageViewer.currentIndex = idx;
             this.showCurrentImage();
@@ -4214,12 +4604,13 @@
         const { images, currentIndex, activeProduct } = state.imageViewer;
         if (!images || images.length === 0) return;
         const current = images[currentIndex];
+        const cleanUrl = utils.cleanImageUrl(current.url);
         const title = (activeProduct && activeProduct.title) || 'Question_Paper';
         const filename = `${title.replace(/[^a-zA-Z0-9]/g, '_')}_Page_${currentIndex + 1}.jpg`;
 
         utils.toast("Downloading current image...", "info");
 
-        fetch(current.url)
+        fetch(cleanUrl, { referrerPolicy: 'no-referrer' })
           .then(res => res.blob())
           .then(blob => {
             const url = URL.createObjectURL(blob);
@@ -4234,7 +4625,7 @@
           })
           .catch(() => {
             const a = document.createElement('a');
-            a.href = current.url;
+            a.href = cleanUrl;
             a.download = filename;
             a.target = '_blank';
             a.click();
@@ -4248,9 +4639,10 @@
 
         for (let i = 0; i < images.length; i++) {
           const item = images[i];
+          const cleanUrl = utils.cleanImageUrl(item.url);
           const filename = `Page_${i + 1}.jpg`;
           try {
-            const res = await fetch(item.url);
+            const res = await fetch(cleanUrl, { referrerPolicy: 'no-referrer' });
             const blob = await res.blob();
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
@@ -4267,19 +4659,257 @@
     };
 
     /**
+     * FEATURE 2 & 3: HELP & SUPPORT CONTROLLER
+     * Manages categories, dynamic UID population, ticket submission, and status synchronization.
+     */
+    app.support = {
+      populateProductsDropdown() {
+        const select = document.getElementById('ticketProductSelect');
+        if (!select) return;
+
+        const currentVal = select.value;
+        select.innerHTML = '<option value="">General / No Specific Product</option>';
+
+        // 1. Purchased Notes (for quick reference)
+        if (state.purchases && state.purchases.length > 0) {
+          const grpPurchased = document.createElement('optgroup');
+          grpPurchased.label = "Purchased Question Papers";
+          state.purchases.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.productId;
+            opt.textContent = `[Purchased] ${item.productTitle || item.productId}`;
+            opt.dataset.paymentId = item.paymentId || '';
+            opt.dataset.orderId = item.orderId || '';
+            grpPurchased.appendChild(opt);
+          });
+          select.appendChild(grpPurchased);
+        }
+
+        // 2. All Available Catalog Products
+        if (state.products && state.products.length > 0) {
+          const grpAll = document.createElement('optgroup');
+          grpAll.label = "All Marketplace Products";
+          state.products.forEach(p => {
+            const opt = document.createElement('option');
+            opt.value = p.id;
+            opt.textContent = p.title;
+            grpAll.appendChild(opt);
+          });
+          select.appendChild(grpAll);
+        }
+
+        if (currentVal) select.value = currentVal;
+      },
+
+      handleProductSelect(productId) {
+        const select = document.getElementById('ticketProductSelect');
+        if (!select) return;
+
+        const opt = select.options[select.selectedIndex];
+        const payInput = document.getElementById('ticketPaymentId');
+        const orderInput = document.getElementById('ticketOrderId');
+
+        if (opt && opt.dataset) {
+          if (opt.dataset.paymentId && payInput && !payInput.value) {
+            payInput.value = opt.dataset.paymentId;
+          }
+          if (opt.dataset.orderId && orderInput && !orderInput.value) {
+            orderInput.value = opt.dataset.orderId;
+          }
+        }
+      },
+
+      async submitTicket() {
+        const category = document.getElementById('ticketCategorySelect').value;
+        const description = document.getElementById('ticketDescription').value.trim();
+        const productId = document.getElementById('ticketProductSelect').value;
+        const paymentId = document.getElementById('ticketPaymentId').value.trim();
+        const orderId = document.getElementById('ticketOrderId').value.trim();
+
+        if (!category) {
+          utils.toast("कृपया समस्या की श्रेणी (Category) चुनें।", "error");
+          return;
+        }
+        if (!description || description.length < 10) {
+          utils.toast("कृपया समस्या का विवरण कम से कम 10 अक्षरों में विस्तार से लिखें।", "error");
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmitTicket');
+        if (btn) btn.disabled = true;
+
+        const ticketId = utils.generateTicketId();
+        const matchedProd = state.products.find(p => p.id === productId);
+
+        const ticketData = {
+          ticketId: ticketId,
+          uid: state.installId,
+          category: category,
+          productId: productId || 'N/A',
+          productTitle: matchedProd ? matchedProd.title : (productId ? 'Question Paper' : 'N/A'),
+          description: description,
+          paymentId: paymentId || 'N/A',
+          orderId: orderId || 'N/A',
+          status: 'Pending', // Pending, In Progress, Resolved, Rejected
+          createdAt: Date.now(),
+          adminReply: '',
+          resolvedAt: null
+        };
+
+        try {
+          if (state.db) {
+            // Feature 3: Saved securely under isolated user installation UID path
+            await state.db.ref(`support_tickets/${state.installId}/${ticketId}`).set(ticketData);
+
+            // Mirror to admin queue for backend processing
+            try {
+              await state.db.ref(`admin_support_queue/${ticketId}`).set(ticketData);
+            } catch(e) {}
+          }
+
+          // Immediate local state update
+          state.userTickets = [ticketData, ...state.userTickets.filter(t => t.ticketId !== ticketId)];
+          this.renderTickets();
+
+          // Reset form
+          document.getElementById('ticketCategorySelect').value = '';
+          document.getElementById('ticketDescription').value = '';
+          document.getElementById('ticketProductSelect').value = '';
+          document.getElementById('ticketPaymentId').value = '';
+          document.getElementById('ticketOrderId').value = '';
+
+          utils.toast(`सपोर्ट टिकट सफलतापूर्वक दर्ज! Ticket ID: ${ticketId}`, "success");
+        } catch (err) {
+          console.error("Support ticket submission error:", err);
+          utils.toast("टिकट सबमिट करने में असमर्थ। कृपया पुनः प्रयास करें।", "error");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      },
+
+      async refreshTickets() {
+        utils.toast("सपोर्ट टिकट सिंक्रनाइज़ किए जा रहे हैं...", "info");
+        if (state.db) {
+          try {
+            const snap = await state.db.ref(`support_tickets/${state.installId}`).once('value');
+            const ticketsData = snap.val() || {};
+            state.userTickets = Object.keys(ticketsData).map(k => ({
+              ticketId: k,
+              ...ticketsData[k]
+            })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+            this.renderTickets();
+            utils.toast("सपोर्ट टिकट अपडेट हो चुके हैं।", "success");
+          } catch(e) {
+            utils.toast("टिकट लोड करने में समस्या।", "error");
+          }
+        }
+      },
+
+      renderTickets() {
+        const container = document.getElementById('supportTicketsListContainer');
+        const empty = document.getElementById('supportTicketsEmptyState');
+        if (!container) return;
+
+        container.innerHTML = '';
+        if (!state.userTickets || state.userTickets.length === 0) {
+          if (empty) empty.style.display = 'block';
+          return;
+        }
+
+        if (empty) empty.style.display = 'none';
+
+        state.userTickets.forEach(t => {
+          const card = document.createElement('div');
+          card.className = 'ticket-item-card';
+
+          const statusLower = (t.status || 'Pending').toLowerCase().replace(/\s+/g, '-');
+          let statusClass = 'pending';
+          let statusIcon = 'clock';
+
+          if (statusLower === 'in-progress') {
+            statusClass = 'in-progress';
+            statusIcon = 'loader';
+          } else if (statusLower === 'resolved') {
+            statusClass = 'resolved';
+            statusIcon = 'check-circle';
+          } else if (statusLower === 'rejected') {
+            statusClass = 'rejected';
+            statusIcon = 'x-circle';
+          }
+
+          card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+              <div>
+                <div style="font-family:'JetBrains Mono', monospace; font-weight:800; font-size:0.95rem; color:var(--navy-900);">
+                  ${utils.escape(t.ticketId || 'TKT-000000')}
+                </div>
+                <div style="font-size:0.75rem; color:var(--slate-400);">
+                  दर्ज किया गया: ${utils.formatDateTime(t.createdAt)}
+                </div>
+              </div>
+              <span class="ticket-status-badge ${statusClass}">
+                <i data-lucide="${statusIcon}" style="width:12px; height:12px;"></i>
+                <span>${utils.escape(t.status || 'Pending')}</span>
+              </span>
+            </div>
+
+            <div style="font-size:0.85rem; font-weight:700; color:var(--blue-600); margin-bottom:0.35rem;">
+              ${utils.escape(t.category || 'General Issue')}
+            </div>
+
+            ${t.productTitle && t.productTitle !== 'N/A' ? `
+              <div style="font-size:0.78rem; color:var(--slate-500); margin-bottom:0.5rem;">
+                <strong>संबंधित नोट्स:</strong> ${utils.escape(t.productTitle)}
+              </div>
+            ` : ''}
+
+            ${t.paymentId && t.paymentId !== 'N/A' ? `
+              <div style="font-size:0.76rem; color:var(--slate-500); margin-bottom:0.5rem;">
+                <strong>Payment ID:</strong> <code style="background:var(--slate-100); padding:1px 5px; border-radius:3px;">${utils.escape(t.paymentId)}</code>
+              </div>
+            ` : ''}
+
+            <div style="background:var(--slate-50); border:1px solid var(--slate-200); border-radius:var(--radius-sm); padding:0.75rem; font-size:0.84rem; color:var(--slate-700); margin-bottom:0.75rem; line-height:1.5; white-space:pre-wrap;">
+              <strong>समस्या का विवरण:</strong><br>${utils.escape(t.description || '')}
+            </div>
+
+            ${t.adminReply ? `
+              <div style="background:var(--emerald-50); border:1px solid #a7f3d0; border-radius:var(--radius-sm); padding:0.75rem; font-size:0.84rem; color:#065f46; line-height:1.5;">
+                <div style="font-weight:700; display:flex; align-items:center; gap:0.4rem; margin-bottom:0.25rem;">
+                  <i data-lucide="message-square" style="width:14px; height:14px;"></i>
+                  <span>Admin का उत्तर / Resolution:</span>
+                </div>
+                <div>${utils.escape(t.adminReply)}</div>
+                ${t.resolvedAt ? `<div style="font-size:0.7rem; color:#047857; margin-top:0.3rem;">समाधान दिनांक: ${utils.formatDateTime(t.resolvedAt)}</div>` : ''}
+              </div>
+            ` : `
+              <div style="font-size:0.75rem; color:var(--slate-400); font-style:italic;">
+                प्रतीक्षारत: हमारी सपोर्ट टीम शीघ्र ही आपके टिकट की समीक्षा कर उत्तर देगी।
+              </div>
+            `}
+          `;
+          container.appendChild(card);
+        });
+
+        lucide.createIcons();
+      }
+    };
+
+    /**
      * PROFILE CONTROLLER
      */
     app.profile = {
       update() {
         document.getElementById('profileInstallIdVal').textContent = state.installId;
-        document.getElementById('profilePurchasesCount').textContent = `${state.purchases.length} Paper(s)`;
+        const activeCount = state.purchases.filter(p => p.status !== 'revoked' && !p.revoked).length;
+        document.getElementById('profilePurchasesCount').textContent = `${activeCount} Paper(s)`;
         app.payment.updateGatewayUI();
       }
     };
 
     /**
-     * MODAL DIALOGS & COMPLETE POLICY SYSTEM
-     * (ABOUT US, CONTACT US, REFUND POLICY, TERMS & CONDITIONS, PRIVACY POLICY)
+     * MODAL DIALOGS CONTROLLER (About, Contact, Refund, Terms, Privacy)
      */
     app.modals = {
       open(id) {
@@ -4313,35 +4943,35 @@
         const titleEl = document.getElementById('staticDialogTitle');
         const bodyEl = document.getElementById('staticDialogBody');
         const badgeWrap = document.getElementById('staticModalBadgeWrapper');
-        badgeWrap.innerHTML = '';
+        if (badgeWrap) badgeWrap.innerHTML = '';
 
         if (type === 'about') {
-          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="info" style="width:13px; height:13px;"></i> Platform Overview</span>`;
+          if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="info" style="width:13px; height:13px;"></i> Platform Overview</span>`;
           titleEl.textContent = 'About Us (हमारे बारे में)';
           bodyEl.innerHTML = `
             <div class="policy-section-block">
               <h3><i data-lucide="graduation-cap" style="width:18px; height:18px; color:var(--blue-600);"></i> Shailesh QA</h3>
               <p>
-                <strong>Shailesh QA</strong> एक स्वतंत्र और समर्पित शैक्षणिक प्लेटफॉर्म है, जिसका मुख्य उद्देश्य छात्रों और शिक्षकों को व्यवस्थित, प्रामाणिक और उच्च गुणवत्ता वाली प्रश्न-उत्तर (Question-Answer) अध्ययन सामग्री उपलब्ध कराना है।
+                <strong>Shailesh QA</strong> एक समर्पित शैक्षणिक प्लेटफॉर्म है, जिसका उद्देश्य छात्रों को परीक्षा उपयोगी प्रश्न-उत्तर (Question-Answer) और उच्च-गुणवत्ता वाली अध्ययन सामग्री (Study Material) उपलब्ध कराना है।
               </p>
             </div>
 
             <div class="policy-section-block">
               <h3><i data-lucide="check-circle" style="width:18px; height:18px; color:var(--emerald-600);"></i> वास्तविक प्लेटफॉर्म फीचर्स</h3>
               <ul>
-                <li><strong>Class एवं Subject Hierarchy:</strong> कक्षा और विषय संरचना के अनुसार क्रमबद्ध चैप्टर-वाइज प्रश्न पत्र।</li>
-                <li><strong>High-Resolution Image Viewer:</strong> स्पष्ट और उच्च-गुणवत्ता वाली हल की गई प्रश्न-उत्तर इमेज शीट्स।</li>
-                <li><strong>Zero-Friction Access:</strong> बिना किसी जटिल पासवर्ड या मजबूरन लॉगिन के सीधा और सुरक्षित एक्सेस।</li>
-                <li><strong>Personalized Device Library:</strong> आपके ब्राउज़र इंस्टॉलेशन टोकन से जुड़ी हुई सुरक्षित "Your Downloads" सूची।</li>
+                <li><strong>Class & Curriculum Hierarchy:</strong> कक्षा, सत्र तथा विषयों के अनुसार व्यवस्थित प्रश्न पत्र।</li>
+                <li><strong>HD Question-Answer Images:</strong> स्टेप-बाई-स्टेप मार्किंग स्कीम युक्त हल की गई उच्च-गुणवत्ता वाली इमेज शीट्स।</li>
+                <li><strong>Frictionless Access:</strong> बिना किसी जटिल पासवर्ड या मजबूरन लॉगिन के सीधा और सुरक्षित एक्सेस।</li>
+                <li><strong>Integrated Support Desk:</strong> टिकट आधारित वास्तविक ग्राहक सहायता प्रणाली।</li>
               </ul>
             </div>
 
             <div class="policy-callout-box">
-              <strong>हमारा दृष्टिकोण:</strong> हम केवल वही सामग्री और सुविधाएं प्रस्तुत करते हैं जो छात्रों की परीक्षा तैयारी को सरल और पारदर्शी बनाती हैं।
+              <strong>हमारा दृष्टिकोण:</strong> हम केवल वही सामग्री और सुविधाएं प्रस्तुत करते हैं जो छात्रों की परीक्षा तैयारी को पारदर्शी और सुगम बनाती हैं।
             </div>
           `;
         } else if (type === 'contact') {
-          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="phone-call" style="width:13px; height:13px;"></i> Help &amp; Inquiries</span>`;
+          if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="phone-call" style="width:13px; height:13px;"></i> Help &amp; Inquiries</span>`;
           titleEl.textContent = 'Contact Us (संपर्क करें)';
           bodyEl.innerHTML = `
             <div class="policy-section-block">
@@ -4364,7 +4994,7 @@
 
             <div class="policy-section-block">
               <h3><i data-lucide="alert-circle" style="width:18px; height:18px; color:var(--amber-500);"></i> सहायता हेतु आवश्यक जानकारी</h3>
-              <p>यदि आपकी समस्या भुगतान या कंटेंट अनलॉकिंग से संबंधित है, तो कृपया ईमेल भेजते समय निम्नलिखित विवरण अवश्य शामिल करें:</p>
+              <p>यदि आपकी समस्या भुगतान या कंटेंट अनलॉकिंग से संबंधित है, तो कृपया ईमेल या सपोर्ट टिकट में निम्नलिखित विवरण अवश्य शामिल करें:</p>
               <ul>
                 <li>Razorpay Payment ID (रसीद संख्या)</li>
                 <li>आपका Installation Token: <code style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">${state.installId}</code></li>
@@ -4372,53 +5002,57 @@
               </ul>
             </div>
 
-            <div style="margin-top:1rem; text-align:center;">
+            <div style="margin-top:1rem; text-align:center; display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
               <a href="mailto:supportnoteshub@gmail.com" class="btn-solid-action" style="text-decoration:none; display:inline-flex;">
                 <i data-lucide="mail" style="width:16px; height:16px;"></i>
                 <span>Open Email App Now</span>
               </a>
+              <button class="btn-outline-action" onclick="app.modals.close('staticInfoModal'); app.router.go('support');">
+                <i data-lucide="life-buoy" style="width:16px; height:16px;"></i>
+                <span>Create Support Ticket</span>
+              </button>
             </div>
           `;
         } else if (type === 'refund') {
-          badgeWrap.innerHTML = `<span class="policy-header-badge" style="background:var(--rose-50); color:var(--rose-500);"><i data-lucide="rotate-ccw" style="width:13px; height:13px;"></i> Cancellation &amp; Refunds</span>`;
+          if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge" style="background:var(--rose-50); color:var(--rose-500);"><i data-lucide="rotate-ccw" style="width:13px; height:13px;"></i> Cancellation &amp; Refunds</span>`;
           titleEl.textContent = 'Refund Policy (रिफंड नीति)';
           bodyEl.innerHTML = `
             <div class="policy-section-block">
               <h3>1. डिजिटल सामग्री की प्रकृति</h3>
               <p>
-                Shailesh QA पर उपलब्ध सभी प्रश्न-उत्तर सेट और मॉडल आंसर शीट्स <strong>डिजिटल इमेज (Digital Question-Answer Images)</strong> के रूप में तत्काल उपलब्ध कराई जाती हैं।
+                वेबसाइट पर बेचा जाने वाला कंटेंट डिजिटल प्रश्न-उत्तर इमेज (Digital Question-Answer Images) है, जो सफल भुगतान के तुरंत बाद इन-ऐप इमेज व्यूअर में उपलब्ध हो जाता है।
               </p>
             </div>
 
             <div class="policy-section-block">
               <h3>2. खरीद से पूर्व सावधानी</h3>
               <p>
-                उपयोगकर्ता से अनुरोध है कि किसी भी डिजिटल सामग्री को खरीदने से पहले उसके शीर्षक, कक्षा (Class), विषय (Subject), चैप्टर, विवरण (Description) तथा शामिल इमेज की संख्या को भली-भांति देख और समझ लें।
+                उपयोगकर्ता से अनुरोध है कि डिजिटल कंटेंट खरीदने से पहले संबंधित प्रश्न पत्र का शीर्षक, कक्षा, विषय, विवरण तथा इमेज की संख्या ध्यानपूर्वक पढ़ और समझ लें।
               </p>
             </div>
 
             <div class="policy-section-block">
-              <h3>3. सामान्य रिफंड नियम (गैर-वापसी योग्य)</h3>
+              <h3>3. सामान्य रिफंड नियम</h3>
               <p>
-                डिजिटल उत्पादों की तुरंत आपूर्ति और इमेज व्यूअर में तत्काल एक्सेस होने के कारण, सामान्यतः सफलतापूर्वक उपलब्ध कराए गए डिजिटल कंटेंट की खरीद पर कोई रिफंड या कैंसलेशन मान्य नहीं होगा।
+                डिजिटल उत्पादों की तत्काल डिलीवरी के कारण, सामान्यतः सफलतापूर्वक उपलब्ध कराए गए डिजिटल कंटेंट की खरीद पर रिफंड उपलब्ध नहीं होगा।
               </p>
             </div>
 
             <div class="policy-section-block">
               <h3>4. विशेष परिस्थितियों में समाधान एवं रिफंड</h3>
-              <p>निम्नलिखित असाधारण मामलों में शिकायत की पुष्टि के पश्चात उचित समाधान अथवा रिफंड प्रदान किया जा सकता है:</p>
+              <p>केवल निम्नलिखित असाधारण मामलों में शिकायत की जांच के पश्चात उचित समाधान अथवा रिफंड प्रदान किया जा सकता है:</p>
               <ul>
-                <li><strong>Duplicate Payment:</strong> यदि एक ही प्रश्न-पत्र के लिए तकनीकी त्रुटिवश दो बार राशि कट गई हो।</li>
+                <li><strong>Duplicate Payment:</strong> यदि तकनीकी त्रुटि से एक ही नोट्स के लिए दो बार भुगतान कट गया हो।</li>
                 <li><strong>गलत राशि की कटौती:</strong> यदि उत्पाद पर दर्शाई गई कीमत से भिन्न राशि बैंक से कटी हो।</li>
-                <li><strong>कंटेंट एक्सेस न मिलना:</strong> बैंक/UPI से राशि कट जाने के बावजूद यदि 24 घंटे में भी कंटेंट अनलॉक न हुआ हो और तकनीकी सहायता टीम द्वारा भी समाधान संभव न हो।</li>
-                <li><strong>लागू कानून:</strong> लागू उपभोक्ता संरक्षण कानून या विनियामक प्रावधानों के तहत अनिवार्य अन्य मामले।</li>
+                <li><strong>कंटेंट एक्सेस न मिलना:</strong> पेमेंट सफल होने के बावजूद यदि इमेज व्यूअर में कंटेंट अनलॉक न हुआ हो और तकनीकी टीम द्वारा समाधान संभव न हो।</li>
+                <li><strong>तकनीकी समस्या या लागू कानून:</strong> तकनीकी विफलता या लागू उपभोक्ता संरक्षण कानूनों के तहत अनिवार्य मामलों में।</li>
               </ul>
             </div>
 
             <div class="policy-section-block">
               <h3>5. रिफंड हेतु संपर्क</h3>
               <p>
-                रिफंड संबंधी किसी भी जायज अनुरोध के लिए अपनी ट्रांजेक्शन आईडी और बैंक कटौती का साक्ष्य सहित हमारे आधिकारिक ईमेल पर संपर्क करें:
+                रिफंड संबंधी किसी भी जायज अनुरोध के लिए अपनी ट्रांजेक्शन आईडी और बैंक कटौती का साक्ष्य सहित हमारे ईमेल पर संपर्क करें:
               </p>
               <div class="policy-callout-box">
                 <strong>Email:</strong> <a href="mailto:supportnoteshub@gmail.com" style="color:var(--blue-600); font-weight:700;">supportnoteshub@gmail.com</a><br>
@@ -4429,12 +5063,12 @@
             <div class="policy-section-block">
               <h3>6. कानूनी सर्वोच्चता</h3>
               <p style="font-size:0.8rem; color:var(--slate-500);">
-                स्पष्टीकरण: इस प्लेटफॉर्म की कोई भी नीति या शर्त भारत में लागू किसी भी अनिवार्य कानूनी उपभोक्ता अधिकारों से ऊपर नहीं होगी।
+                स्पष्टीकरण: इस प्लेटफॉर्म की कोई भी नीति या नियम भारत में लागू किसी भी अनिवार्य कानूनी उपभोक्ता अधिकारों से ऊपर नहीं होगी।
               </p>
             </div>
           `;
         } else if (type === 'terms') {
-          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="file-check" style="width:13px; height:13px;"></i> Usage Terms</span>`;
+          if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="file-check" style="width:13px; height:13px;"></i> Usage Terms</span>`;
           titleEl.textContent = 'Terms & Conditions (उपयोग की शर्तें)';
           bodyEl.innerHTML = `
             <div class="policy-section-block">
@@ -4470,13 +5104,13 @@
             </div>
           `;
         } else if (type === 'privacy') {
-          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="shield" style="width:13px; height:13px;"></i> Data & Privacy</span>`;
+          if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="shield" style="width:13px; height:13px;"></i> Data & Privacy</span>`;
           titleEl.textContent = 'Privacy Policy (गोपनीयता नीति)';
           bodyEl.innerHTML = `
             <div class="policy-section-block">
               <h3>1. डेटा संग्रहण का सीमित उद्देश्य</h3>
               <p>
-                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी (जैसे ब्राउज़र इंस्टॉलेशन टोकन / UUID) बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस और लाइब्रेरी प्रबंधन हेतु अनिवार्य है।
+                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी (जैसे ब्राउज़र इंस्टॉलेशन टोकन / UUID) बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस, डाउनलोड सिंक्रनाइज़ेशन और सपोर्ट टिकट समाधान हेतु अनिवार्य है।
               </p>
             </div>
 
