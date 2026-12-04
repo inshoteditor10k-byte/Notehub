@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Shailesh Question Answer Marketplace | Premium Exam Archive</title>
+  <title>Shailesh QA | Question Answer Marketplace</title>
   <meta name="description" content="Access verified question papers, model answers, step-by-step solutions and high-resolution question-answer image archives.">
 
   <!-- Fonts & UI Icons -->
@@ -1034,7 +1034,7 @@
       font-size: 0.9rem;
       color: var(--slate-600);
       line-height: 1.6;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       white-space: pre-line;
     }
 
@@ -1046,7 +1046,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 0.85rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       font-size: 0.82rem;
     }
 
@@ -1066,6 +1066,40 @@
     .spec-bold-val {
       font-weight: 700;
       color: var(--navy-900);
+    }
+
+    /* Checkout Consent Agreement Box */
+    .consent-agreement-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 0.85rem 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--slate-700);
+    }
+
+    .consent-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+
+    .consent-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      cursor: pointer;
+      accent-color: var(--blue-600);
+      flex-shrink: 0;
+    }
+
+    .consent-label a {
+      color: var(--blue-600);
+      font-weight: 700;
+      text-decoration: underline;
     }
 
     .detail-footer-bar {
@@ -1360,6 +1394,74 @@
       margin-bottom: 1.5rem;
     }
 
+    /* Policy & Static Dialog Styling */
+    .policy-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.65rem;
+      background: var(--blue-50);
+      color: var(--blue-600);
+      border-radius: 99px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .policy-section-block {
+      margin-bottom: 1.25rem;
+    }
+
+    .policy-section-block h3 {
+      font-size: 1.05rem;
+      color: var(--navy-900);
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .policy-section-block p, .policy-section-block ul {
+      font-size: 0.86rem;
+      color: var(--slate-600);
+      line-height: 1.6;
+    }
+
+    .policy-section-block ul {
+      padding-left: 1.25rem;
+      margin-top: 0.4rem;
+    }
+
+    .policy-section-block li {
+      margin-bottom: 0.35rem;
+    }
+
+    .policy-callout-box {
+      background: #f8fafc;
+      border: 1px solid var(--slate-200);
+      border-left: 4px solid var(--blue-600);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.85rem;
+      color: var(--slate-700);
+    }
+
+    .support-contact-card {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      margin: 1rem 0;
+    }
+
+    .support-contact-card a {
+      color: #93c5fd;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+
     .toast-stack {
       position: fixed;
       bottom: 85px;
@@ -1406,7 +1508,7 @@
 
     .footer-columns-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr 1fr;
+      grid-template-columns: 2fr 1.2fr 1.2fr 1fr;
       gap: 2rem;
       margin-bottom: 2.5rem;
     }
@@ -1435,6 +1537,22 @@
       color: var(--blue-600);
     }
 
+    .footer-support-box {
+      margin-top: 1rem;
+      padding: 0.75rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .footer-support-box a {
+      color: var(--blue-600);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     .footer-sub-bar {
       display: flex;
       align-items: center;
@@ -1442,6 +1560,8 @@
       padding-top: 1.5rem;
       border-top: 1px solid var(--slate-100);
       font-size: 0.78rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
     }
 
     .profile-card {
@@ -1450,7 +1570,7 @@
       border-radius: var(--radius-xl);
       padding: 2rem;
       box-shadow: var(--shadow-subtle);
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto 2.5rem auto;
     }
 
@@ -1648,7 +1768,7 @@
           <option value="price_desc">Sort: Price (High to Low)</option>
         </select>
 
-        <!-- Dynamic Gateway Indicator (Synchronized with Admin Dual Mode) -->
+        <!-- Dynamic Gateway Indicator -->
         <div id="gatewayStatusIndicator" class="gateway-mode-pill direct-test">
           <i data-lucide="zap" style="width:13px; height:13px;"></i>
           <span id="gatewayStatusText">Direct Mode (Test)</span>
@@ -1798,7 +1918,7 @@
           </div>
           <div>
             <h2 style="font-size:1.25rem; font-weight:800; color:var(--navy-900);">Guest Student Profile</h2>
-            <p style="font-size:0.82rem; color:var(--slate-500);">Zero-friction access mode active</p>
+            <p style="font-size:0.82rem; color:var(--slate-500);">Shailesh QA Educational User Panel</p>
           </div>
         </div>
 
@@ -1817,19 +1937,51 @@
           </div>
         </div>
 
-        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem; color:var(--navy-900);">Support & Help</h3>
+        <!-- Official Support Box in Profile -->
+        <div style="background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); border: 1px solid #bfdbfe; border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.75rem;">
+          <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
+            <i data-lucide="headphones" style="width: 20px; height: 20px; color: var(--blue-600);"></i>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--navy-900);">Customer Support & Help Desk</h3>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 0.75rem;">
+            भुगतान, ट्रांजेक्शन या क्वेश्चन-आंसर इमेज एक्सेस में किसी भी सहायता के लिए हमारी सपोर्ट टीम से संपर्क करें।
+          </p>
+          <div style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.85rem; color: var(--slate-700); margin-bottom: 1rem;">
+            <div><strong>Support Email:</strong> <a href="mailto:supportnoteshub@gmail.com" style="color: var(--blue-600); font-weight: 700; text-decoration: underline;">supportnoteshub@gmail.com</a></div>
+            <div><strong>Support Timing:</strong> <span style="background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 99px; font-weight: 700;">रोज़ 3:00 PM से 6:00 PM तक</span></div>
+          </div>
+          <a href="mailto:supportnoteshub@gmail.com" class="btn-solid-action" style="text-decoration: none;">
+            <i data-lucide="mail" style="width: 16px; height: 16px;"></i>
+            <span>Send Email to Support</span>
+          </a>
+        </div>
+
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem; color:var(--navy-900);">Policies & Legal Information</h3>
         <p style="font-size:0.84rem; color:var(--slate-600); line-height:1.5; margin-bottom:1.25rem;">
-          Have questions regarding an order, payment, or image viewer rendering? Reach out with your Installation ID and Razorpay Payment Reference.
+          कृपया खरीदारी से पहले और प्लेटफॉर्म उपयोग के दौरान हमारी सभी नीतियां ध्यानपूर्वक पढ़ें।
         </p>
 
         <div style="display:flex; flex-wrap:wrap; gap:0.65rem;">
-          <button class="btn-solid-action" onclick="app.modals.openStatic('contact')">
-            <i data-lucide="life-buoy" style="width:16px; height:16px;"></i>
-            <span>Contact Support / UPI Help</span>
+          <button class="btn-outline-action" onclick="app.modals.openStatic('about')">
+            <i data-lucide="info" style="width:14px; height:14px;"></i>
+            <span>About Us</span>
           </button>
-          <button class="btn-outline-action" onclick="app.modals.openStatic('refund')">Refund Policy</button>
-          <button class="btn-outline-action" onclick="app.modals.openStatic('terms')">Terms & Conditions</button>
-          <button class="btn-outline-action" onclick="app.modals.openStatic('privacy')">Privacy Policy</button>
+          <button class="btn-outline-action" onclick="app.modals.openStatic('contact')">
+            <i data-lucide="phone-call" style="width:14px; height:14px;"></i>
+            <span>Contact Us</span>
+          </button>
+          <button class="btn-outline-action" onclick="app.modals.openStatic('refund')">
+            <i data-lucide="rotate-ccw" style="width:14px; height:14px;"></i>
+            <span>Refund Policy</span>
+          </button>
+          <button class="btn-outline-action" onclick="app.modals.openStatic('terms')">
+            <i data-lucide="file-check" style="width:14px; height:14px;"></i>
+            <span>Terms &amp; Conditions</span>
+          </button>
+          <button class="btn-outline-action" onclick="app.modals.openStatic('privacy')">
+            <i data-lucide="shield" style="width:14px; height:14px;"></i>
+            <span>Privacy Policy</span>
+          </button>
         </div>
       </div>
     </div>
@@ -1876,7 +2028,11 @@
             </div>
             <span>Shailesh QA</span>
           </div>
-          <p style="max-width:320px; line-height:1.5;">Empowering learners and educators with verified model answers, past year exam keys, and step-by-step marking rubrics in high-definition images.</p>
+          <p style="max-width:320px; line-height:1.5;">छात्रों को उच्च गुणवत्ता वाले प्रश्न-उत्तर (Question-Answer) और शैक्षणिक अध्ययन सामग्री (Study Material) सुलभ कराने हेतु समर्पित शैक्षणिक प्लेटफॉर्म।</p>
+          <div class="footer-support-box">
+            <div><strong>Support Email:</strong> <a href="mailto:supportnoteshub@gmail.com">supportnoteshub@gmail.com</a></div>
+            <div><strong>सपोर्ट का समय:</strong> <span style="color: #0369a1; font-weight: 700;">रोज़ 3:00 PM से 6:00 PM तक</span></div>
+          </div>
         </div>
         <div>
           <h4 class="footer-col-title">Navigation</h4>
@@ -1885,28 +2041,31 @@
             <li><a class="footer-nav-item" onclick="app.router.go('explore')">Explore Catalog</a></li>
             <li><a class="footer-nav-item" onclick="app.router.go('categories')">Curriculum Hierarchy</a></li>
             <li><a class="footer-nav-item" onclick="app.router.go('downloads')">Purchased Downloads</a></li>
+            <li><a class="footer-nav-item" onclick="app.router.go('profile')">Student Profile</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="footer-col-title">Assistance</h4>
+          <h4 class="footer-col-title">Help &amp; Policies</h4>
           <ul class="footer-nav-list">
             <li><a class="footer-nav-item" onclick="app.modals.openStatic('about')">About Us</a></li>
-            <li><a class="footer-nav-item" onclick="app.modals.openStatic('contact')">UPI & Payment Support</a></li>
+            <li><a class="footer-nav-item" onclick="app.modals.openStatic('contact')">Contact Us</a></li>
             <li><a class="footer-nav-item" onclick="app.modals.openStatic('refund')">Refund Policy</a></li>
+            <li><a class="footer-nav-item" onclick="app.modals.openStatic('privacy')">Privacy Policy</a></li>
+            <li><a class="footer-nav-item" onclick="app.modals.openStatic('terms')">Terms &amp; Conditions</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="footer-col-title">Security & Trust</h4>
+          <h4 class="footer-col-title">Security &amp; Trust</h4>
           <ul class="footer-nav-list">
-            <li><a class="footer-nav-item" onclick="app.modals.openStatic('privacy')">Privacy Policy</a></li>
-            <li><a class="footer-nav-item" onclick="app.modals.openStatic('terms')">Terms of Service</a></li>
-            <li><span style="font-size:0.74rem; color:var(--slate-400);">Razorpay Dual-Mode Integration</span></li>
+            <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="shield-check" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--emerald-600);"></i> Razorpay Secure Gateway</span></li>
+            <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="lock" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--blue-600);"></i> 256-Bit Encrypted Payments</span></li>
+            <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="user-x" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--slate-500);"></i> Zero Card/UPI Storage</span></li>
           </ul>
         </div>
       </div>
       <div class="footer-sub-bar">
-        <div>&copy; <span id="currentYearFooter"></span> Shailesh Question Answer Marketplace. All rights reserved.</div>
-        <div>Anonymous Device Session Active</div>
+        <div>&copy; <span id="currentYearFooter"></span> Shailesh QA. All rights reserved.</div>
+        <div>Support: <a href="mailto:supportnoteshub@gmail.com" style="color:var(--blue-600); text-decoration:underline;">supportnoteshub@gmail.com</a> (रोज़ 3 PM – 6 PM)</div>
       </div>
     </div>
   </footer>
@@ -1955,6 +2114,18 @@
           </div>
         </div>
 
+        <!-- Purchase Consent Checkbox (Mandatory, NOT Pre-Checked) -->
+        <div class="consent-agreement-box" id="modalConsentContainer">
+          <label class="consent-label" for="checkoutConsentCheckbox">
+            <input type="checkbox" id="checkoutConsentCheckbox">
+            <span>
+              यह सामग्री <strong>डिजिटल इमेज प्रारूप</strong> में है। मैं खरीद से पहले 
+              <a href="javascript:void(0)" onclick="app.modals.openStatic('terms')">Terms &amp; Conditions</a> एवं 
+              <a href="javascript:void(0)" onclick="app.modals.openStatic('refund')">Refund Policy</a> पढ़ने की पुष्टि करता/करती हूँ और इनसे सहमत हूँ।
+            </span>
+          </label>
+        </div>
+
         <!-- Related Papers Block inside Modal -->
         <div id="modalRelatedBlock" style="margin-bottom:1.5rem;">
           <h4 style="font-size:0.85rem; font-weight:700; color:var(--navy-900); margin-bottom:0.6rem;">Related Question Papers</h4>
@@ -1963,7 +2134,7 @@
 
         <div class="detail-footer-bar">
           <div class="price-block">
-            <span class="price-sub-caption">Access Fee</span>
+            <span class="price-sub-caption">Final Price (अंतिम शुल्क)</span>
             <span class="price-inr-value" id="detailPriceDisplay">₹0</span>
           </div>
           <div style="display:flex; gap:0.5rem;">
@@ -1981,11 +2152,10 @@
     </div>
   </div>
 
-  <!-- MODAL: QUESTION ANSWER IMAGE VIEWER (FULL ENGINE) -->
+  <!-- MODAL: QUESTION ANSWER IMAGE VIEWER -->
   <div class="modal-backdrop-layer" id="imageViewerModal" style="padding:0;">
     <div class="image-viewer-dialog">
       
-      <!-- Top Toolbar -->
       <div class="image-viewer-topbar">
         <div class="image-viewer-title-box">
           <i data-lucide="image" style="width:18px; height:18px; color:var(--blue-400); flex-shrink:0;"></i>
@@ -2018,7 +2188,6 @@
         </div>
       </div>
 
-      <!-- Main Stage Viewport -->
       <div class="image-viewport-stage" id="imageViewportStage">
         
         <button class="viewer-nav-arrow left" onclick="app.imageViewer.prevImage()" title="Previous Image">
@@ -2050,18 +2219,18 @@
 
       </div>
 
-      <!-- Bottom Thumbnail Navigation Strip -->
       <div class="image-viewer-bottomstrip" id="viewerThumbnailStrip"></div>
 
     </div>
   </div>
 
-  <!-- MODAL: STATIC INFO & POLICIES -->
+  <!-- MODAL: STATIC INFO & POLICIES (ABOUT, CONTACT, REFUND, TERMS, PRIVACY) -->
   <div class="modal-backdrop-layer" id="staticInfoModal">
     <div class="modal-window" style="padding:1.85rem;">
       <button class="modal-close-trigger" onclick="app.modals.close('staticInfoModal')">
         <i data-lucide="x" style="width:18px; height:18px;"></i>
       </button>
+      <div id="staticModalBadgeWrapper"></div>
       <h2 style="font-size:1.35rem; font-weight:800; color:var(--navy-900); margin-bottom:1rem;" id="staticDialogTitle">Information</h2>
       <div style="font-size:0.88rem; line-height:1.65; color:var(--slate-700);" id="staticDialogBody"></div>
     </div>
@@ -2087,14 +2256,10 @@
 
     /**
      * DUAL-MODE PAYMENT GATEWAY CONFIGURATION
-     * Crucial Fix:
-     * - backendEnabled defaults to FALSE (Direct Razorpay Mode is the default active mode).
-     * - If Backend Mode is OFF, Backend API is NEVER called, and NO backend offline error is shown.
-     * - In Direct Mode, Razorpay Checkout opens directly with admin's saved key.
      */
     const GATEWAY_CONFIG = {
-      mode: "test",                  // 'test' or 'live'
-      backendEnabled: false,         // Default: Direct Mode (false). Only true when Admin turns Backend Mode ON!
+      mode: "test",
+      backendEnabled: false,
       testKeyId: "rzp_test_51722880000000",
       liveKeyId: "rzp_live_51722880000000",
       testKeySecret: "",
@@ -2213,12 +2378,10 @@
 
     /**
      * PAYMENT SETTINGS DETECTOR
-     * Accurately parses payment configuration from Firebase Admin settings.
      */
     function applyPaymentSettings(data) {
       if (!data || typeof data !== 'object') return;
 
-      // 1. Mode Detection: Test vs Live
       if (data.mode) {
         const m = String(data.mode).toLowerCase();
         if (m === 'live' || m === 'production') GATEWAY_CONFIG.mode = 'live';
@@ -2233,8 +2396,6 @@
         GATEWAY_CONFIG.mode = (data.isLive === true || data.isLive === 'true') ? 'live' : 'test';
       }
 
-      // 2. Backend ON / OFF Detection
-      // When Admin sets Backend OFF, isBackendOn MUST be false!
       let isBackendOn = false;
       if (typeof data.backendMode !== 'undefined') {
         const bm = String(data.backendMode).toLowerCase();
@@ -2255,7 +2416,6 @@
 
       GATEWAY_CONFIG.backendEnabled = isBackendOn;
 
-      // 3. Credentials (Test and Live Keys)
       if (data.testKeyId || data.razorpayTestKeyId || data.test_key_id) {
         GATEWAY_CONFIG.testKeyId = data.testKeyId || data.razorpayTestKeyId || data.test_key_id;
       }
@@ -2276,7 +2436,6 @@
         }
       }
 
-      // 4. API URLs
       if (data.apiBaseUrl || data.backendUrl || data.apiUrl || data.serverUrl) {
         GATEWAY_CONFIG.apiBaseUrl = data.apiBaseUrl || data.backendUrl || data.apiUrl || data.serverUrl;
       }
@@ -2353,7 +2512,6 @@
         app.catalog.renderSkeletons('homeFeaturedGrid');
         app.catalog.renderSkeletons('exploreProductsGrid');
 
-        // 1. Multi-path Payment Settings Listeners
         const processSettingsSnap = (snap) => {
           const data = snap.val();
           if (data) {
@@ -2375,7 +2533,6 @@
         settingsRootRef.on('value', processSettingsSnap);
         state.listeners.push(settingsRootRef);
 
-        // 2. Classes listener
         const classesRef = state.db.ref('classes');
         classesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2386,7 +2543,6 @@
         });
         state.listeners.push(classesRef);
 
-        // 3. Years listener
         const yearsRef = state.db.ref('years');
         yearsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2395,7 +2551,6 @@
         });
         state.listeners.push(yearsRef);
 
-        // 4. Categories listener (nested subjects)
         const categoriesRef = state.db.ref('categories');
         categoriesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2404,7 +2559,6 @@
         });
         state.listeners.push(categoriesRef);
 
-        // 5. Chapters listener
         const chaptersRef = state.db.ref('chapters');
         chaptersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2413,7 +2567,6 @@
         });
         state.listeners.push(chaptersRef);
 
-        // 6. Products Metadata Listener
         const productsRef = state.db.ref('products');
         productsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2469,7 +2622,6 @@
         });
         state.listeners.push(productsRef);
 
-        // 7. Banners listener
         const bannersRef = state.db.ref('banners');
         bannersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2564,7 +2716,7 @@
     };
 
     /**
-     * SEARCH ENGINE (TITLE, DESC, CLASS, YEAR, SUBJECT, CHAPTER)
+     * SEARCH ENGINE
      */
     app.search = {
       handleInput(query) {
@@ -3071,7 +3223,16 @@
         document.getElementById('specImagesCountVal').textContent = `${product.totalImages || 1} Solution Image(s)`;
         document.getElementById('specDateVal').textContent = utils.formatDate(product.createdAt);
 
-        // Dynamic Mode Notice inside Modal
+        // Reset Consent Checkbox (Mandatory, NOT Pre-Checked)
+        const consentBox = document.getElementById('checkoutConsentCheckbox');
+        if (consentBox) consentBox.checked = false;
+
+        const consentContainer = document.getElementById('modalConsentContainer');
+        if (consentContainer) {
+          consentContainer.style.display = (product.price > 0 && !isPurchased) ? 'block' : 'none';
+        }
+
+        // Mode Notice inside Modal
         const modeBox = document.getElementById('modalPaymentModeNotice');
         if (product.price > 0 && !isPurchased) {
           modeBox.style.display = 'flex';
@@ -3328,18 +3489,6 @@
 
     /**
      * RAZORPAY DUAL MODE PAYMENT SYSTEM CONTROLLER
-     * 
-     * STRICT RULES:
-     * 1. When Backend Mode is OFF:
-     *    - DO NOT call backend API under any condition.
-     *    - DO NOT show "Backend Offline" error.
-     *    - Open Direct Razorpay Checkout directly with Admin's configured Key ID.
-     * 2. When Backend Mode is ON:
-     *    - Call Backend API for Order Creation and Signature Verification.
-     *    - If Backend is unreachable, show clear Backend Offline error.
-     * 3. Test and Live Credentials:
-     *    - Use test credentials when in Test Mode.
-     *    - Use live credentials when in Live Mode.
      */
     app.payment = {
       updateGatewayUI() {
@@ -3396,6 +3545,14 @@
           return;
         }
 
+        // Verify Explicit Consent
+        const consentCheckbox = document.getElementById('checkoutConsentCheckbox');
+        if (consentCheckbox && !consentCheckbox.checked) {
+          utils.toast("कृपया आगे बढ़ने से पहले Terms & Conditions और Refund Policy से सहमति दें।", "error");
+          consentCheckbox.focus();
+          return;
+        }
+
         const buyBtn = document.getElementById('detailBuyActionBtn');
         const buyLabel = document.getElementById('detailBuyBtnLabel');
         buyBtn.disabled = true;
@@ -3430,7 +3587,6 @@
                 body: JSON.stringify(orderPayload)
               });
             } catch (netErr) {
-              // Real backend offline error
               this.handlePaymentFailure(`Backend Offline: Unable to reach verification server (${netErr.message || 'Network Failure'}). In Backend ON Mode, payments require server connectivity.`);
               return;
             }
@@ -3516,7 +3672,6 @@
             description: product.title.substring(0, 40),
             image: product.thumbnailUrl || undefined,
             handler: (response) => {
-              // Direct Mode Callback (Verified via payment_id)
               this.handleDirectPaymentSuccess(product, response, isLiveMode);
             },
             prefill: { contact: "", email: "" },
@@ -3687,7 +3842,7 @@
         state.purchases.unshift(entitlement);
         localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
 
-                if (state.db) {
+        if (state.db) {
           try {
             state.db.ref(`purchases/${state.installId}/${product.id}`).set({
               productId: product.id,
@@ -4123,7 +4278,8 @@
     };
 
     /**
-     * MODAL DIALOGS CONTROLLER
+     * MODAL DIALOGS & COMPLETE POLICY SYSTEM
+     * (ABOUT US, CONTACT US, REFUND POLICY, TERMS & CONDITIONS, PRIVACY POLICY)
      */
     app.modals = {
       open(id) {
@@ -4154,59 +4310,212 @@
       },
 
       openStatic(type) {
-        const title = document.getElementById('staticDialogTitle');
-        const body = document.getElementById('staticDialogBody');
+        const titleEl = document.getElementById('staticDialogTitle');
+        const bodyEl = document.getElementById('staticDialogBody');
+        const badgeWrap = document.getElementById('staticModalBadgeWrapper');
+        badgeWrap.innerHTML = '';
 
         if (type === 'about') {
-          title.textContent = 'About Shailesh Question Answer Marketplace';
-          body.innerHTML = `
-            <p><strong>Shailesh QA Marketplace</strong> is an open-access educational repository providing students and educators with verified model answer papers, past year exam keys, and step-by-step marking rubrics rendered as high-definition image archives.</p>
-            <p style="margin-top:0.75rem;">Our platform eliminates forced customer logins. Your entitlements are linked to your installation device token, allowing frictionless exam review while strictly protecting copyright and content integrity.</p>
+          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="info" style="width:13px; height:13px;"></i> Platform Overview</span>`;
+          titleEl.textContent = 'About Us (हमारे बारे में)';
+          bodyEl.innerHTML = `
+            <div class="policy-section-block">
+              <h3><i data-lucide="graduation-cap" style="width:18px; height:18px; color:var(--blue-600);"></i> Shailesh QA</h3>
+              <p>
+                <strong>Shailesh QA</strong> एक स्वतंत्र और समर्पित शैक्षणिक प्लेटफॉर्म है, जिसका मुख्य उद्देश्य छात्रों और शिक्षकों को व्यवस्थित, प्रामाणिक और उच्च गुणवत्ता वाली प्रश्न-उत्तर (Question-Answer) अध्ययन सामग्री उपलब्ध कराना है।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3><i data-lucide="check-circle" style="width:18px; height:18px; color:var(--emerald-600);"></i> वास्तविक प्लेटफॉर्म फीचर्स</h3>
+              <ul>
+                <li><strong>Class एवं Subject Hierarchy:</strong> कक्षा और विषय संरचना के अनुसार क्रमबद्ध चैप्टर-वाइज प्रश्न पत्र।</li>
+                <li><strong>High-Resolution Image Viewer:</strong> स्पष्ट और उच्च-गुणवत्ता वाली हल की गई प्रश्न-उत्तर इमेज शीट्स।</li>
+                <li><strong>Zero-Friction Access:</strong> बिना किसी जटिल पासवर्ड या मजबूरन लॉगिन के सीधा और सुरक्षित एक्सेस।</li>
+                <li><strong>Personalized Device Library:</strong> आपके ब्राउज़र इंस्टॉलेशन टोकन से जुड़ी हुई सुरक्षित "Your Downloads" सूची।</li>
+              </ul>
+            </div>
+
+            <div class="policy-callout-box">
+              <strong>हमारा दृष्टिकोण:</strong> हम केवल वही सामग्री और सुविधाएं प्रस्तुत करते हैं जो छात्रों की परीक्षा तैयारी को सरल और पारदर्शी बनाती हैं।
+            </div>
           `;
         } else if (type === 'contact') {
-          title.textContent = 'Customer Support & UPI Help';
-          body.innerHTML = `
-            <p>Need assistance with an existing Razorpay transaction, double debit, or question-answer image view?</p>
-            <p style="margin-top:0.6rem;"><strong>Email:</strong> support@shaileshqa.market</p>
-            <p><strong>Support Window:</strong> Monday – Saturday, 9:00 AM – 8:00 PM IST</p>
-            <p style="margin-top:0.6rem;"><strong>Your Installation ID:</strong></p>
-            <div style="background:var(--slate-100); padding:0.6rem; border-radius:var(--radius-sm); font-family:monospace; font-weight:700; margin-top:0.3rem;">${state.installId}</div>
-            <p style="margin-top:0.75rem;">Please cite your Installation ID and Razorpay Payment Reference ID in all correspondence.</p>
+          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="phone-call" style="width:13px; height:13px;"></i> Help &amp; Inquiries</span>`;
+          titleEl.textContent = 'Contact Us (संपर्क करें)';
+          bodyEl.innerHTML = `
+            <div class="policy-section-block">
+              <p>किसी भी प्रकार की तकनीकी सहायता, पेमेंट संबंधी समस्या या सुझाव के लिए हमारी सपोर्ट टीम से संपर्क करें:</p>
+            </div>
+
+            <div class="support-contact-card">
+              <div style="font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; color:#93c5fd; margin-bottom:0.35rem; font-weight:700;">आधिकारिक सपोर्ट डेस्क</div>
+              <div style="font-size:1.1rem; font-weight:800; margin-bottom:0.75rem;">
+                <a href="mailto:supportnoteshub@gmail.com">supportnoteshub@gmail.com</a>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.4rem; font-size:0.85rem; color:#e2e8f0; margin-bottom:0.5rem;">
+                <i data-lucide="clock" style="width:16px; height:16px; color:#60a5fa;"></i>
+                <span><strong>सपोर्ट का समय:</strong> रोज़ 3:00 PM से 6:00 PM तक</span>
+              </div>
+              <div style="font-size:0.78rem; color:#cbd5e1;">
+                * ईमेल लिंक पर क्लिक करने से आपका डिफ़ॉल्ट ईमेल ऐप सीधे खुल जाएगा।
+              </div>
+            </div>
+
+            <div class="policy-section-block">
+              <h3><i data-lucide="alert-circle" style="width:18px; height:18px; color:var(--amber-500);"></i> सहायता हेतु आवश्यक जानकारी</h3>
+              <p>यदि आपकी समस्या भुगतान या कंटेंट अनलॉकिंग से संबंधित है, तो कृपया ईमेल भेजते समय निम्नलिखित विवरण अवश्य शामिल करें:</p>
+              <ul>
+                <li>Razorpay Payment ID (रसीद संख्या)</li>
+                <li>आपका Installation Token: <code style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">${state.installId}</code></li>
+                <li>संबंधित प्रश्न पत्र का शीर्षक एवं कटौता राशि</li>
+              </ul>
+            </div>
+
+            <div style="margin-top:1rem; text-align:center;">
+              <a href="mailto:supportnoteshub@gmail.com" class="btn-solid-action" style="text-decoration:none; display:inline-flex;">
+                <i data-lucide="mail" style="width:16px; height:16px;"></i>
+                <span>Open Email App Now</span>
+              </a>
+            </div>
           `;
         } else if (type === 'refund') {
-          title.textContent = 'Refund & Cancellation Policy';
-          body.innerHTML = `
-            <p>Because question-answer image sets are digital products delivered instantaneously upon verified payment, refunds are processed under the following criteria:</p>
-            <ul style="margin:0.75rem 0 0.75rem 1.25rem;">
-              <li>A duplicate transaction was recorded for the same paper within 24 hours.</li>
-              <li>A banking debit occurred but cryptographic signature verification failed permanently.</li>
-              <li>The delivered solution image set was corrupted or unreadable.</li>
-            </ul>
-            <p>Approved refunds are returned to the source UPI or bank account within 5–7 business days.</p>
-          `;
-        } else if (type === 'privacy') {
-          title.textContent = 'Privacy Policy';
-          body.innerHTML = `
-            <p>We respect customer privacy and practice minimal data retention:</p>
-            <ul style="margin:0.75rem 0 0.75rem 1.25rem;">
-              <li>We do not mandate customer account registration or collect private contact books.</li>
-              <li>Your purchases are tracked via an anonymous, random browser installation UUID.</li>
-              <li>All payments are securely processed by Razorpay using PCI-DSS compliant infrastructure.</li>
-            </ul>
+          badgeWrap.innerHTML = `<span class="policy-header-badge" style="background:var(--rose-50); color:var(--rose-500);"><i data-lucide="rotate-ccw" style="width:13px; height:13px;"></i> Cancellation &amp; Refunds</span>`;
+          titleEl.textContent = 'Refund Policy (रिफंड नीति)';
+          bodyEl.innerHTML = `
+            <div class="policy-section-block">
+              <h3>1. डिजिटल सामग्री की प्रकृति</h3>
+              <p>
+                Shailesh QA पर उपलब्ध सभी प्रश्न-उत्तर सेट और मॉडल आंसर शीट्स <strong>डिजिटल इमेज (Digital Question-Answer Images)</strong> के रूप में तत्काल उपलब्ध कराई जाती हैं।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>2. खरीद से पूर्व सावधानी</h3>
+              <p>
+                उपयोगकर्ता से अनुरोध है कि किसी भी डिजिटल सामग्री को खरीदने से पहले उसके शीर्षक, कक्षा (Class), विषय (Subject), चैप्टर, विवरण (Description) तथा शामिल इमेज की संख्या को भली-भांति देख और समझ लें।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>3. सामान्य रिफंड नियम (गैर-वापसी योग्य)</h3>
+              <p>
+                डिजिटल उत्पादों की तुरंत आपूर्ति और इमेज व्यूअर में तत्काल एक्सेस होने के कारण, सामान्यतः सफलतापूर्वक उपलब्ध कराए गए डिजिटल कंटेंट की खरीद पर कोई रिफंड या कैंसलेशन मान्य नहीं होगा।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>4. विशेष परिस्थितियों में समाधान एवं रिफंड</h3>
+              <p>निम्नलिखित असाधारण मामलों में शिकायत की पुष्टि के पश्चात उचित समाधान अथवा रिफंड प्रदान किया जा सकता है:</p>
+              <ul>
+                <li><strong>Duplicate Payment:</strong> यदि एक ही प्रश्न-पत्र के लिए तकनीकी त्रुटिवश दो बार राशि कट गई हो।</li>
+                <li><strong>गलत राशि की कटौती:</strong> यदि उत्पाद पर दर्शाई गई कीमत से भिन्न राशि बैंक से कटी हो।</li>
+                <li><strong>कंटेंट एक्सेस न मिलना:</strong> बैंक/UPI से राशि कट जाने के बावजूद यदि 24 घंटे में भी कंटेंट अनलॉक न हुआ हो और तकनीकी सहायता टीम द्वारा भी समाधान संभव न हो।</li>
+                <li><strong>लागू कानून:</strong> लागू उपभोक्ता संरक्षण कानून या विनियामक प्रावधानों के तहत अनिवार्य अन्य मामले।</li>
+              </ul>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>5. रिफंड हेतु संपर्क</h3>
+              <p>
+                रिफंड संबंधी किसी भी जायज अनुरोध के लिए अपनी ट्रांजेक्शन आईडी और बैंक कटौती का साक्ष्य सहित हमारे आधिकारिक ईमेल पर संपर्क करें:
+              </p>
+              <div class="policy-callout-box">
+                <strong>Email:</strong> <a href="mailto:supportnoteshub@gmail.com" style="color:var(--blue-600); font-weight:700;">supportnoteshub@gmail.com</a><br>
+                <strong>सपोर्ट समय:</strong> रोज़ दोपहर 3:00 PM से शाम 6:00 PM तक
+              </div>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>6. कानूनी सर्वोच्चता</h3>
+              <p style="font-size:0.8rem; color:var(--slate-500);">
+                स्पष्टीकरण: इस प्लेटफॉर्म की कोई भी नीति या शर्त भारत में लागू किसी भी अनिवार्य कानूनी उपभोक्ता अधिकारों से ऊपर नहीं होगी।
+              </p>
+            </div>
           `;
         } else if (type === 'terms') {
-          title.textContent = 'Terms & Conditions';
-          body.innerHTML = `
-            <p>By accessing or purchasing from Shailesh Question Answer Marketplace, you agree to:</p>
-            <ul style="margin:0.75rem 0 0.75rem 1.25rem;">
-              <li>Use all purchased question papers and solution images strictly for personal academic study.</li>
-              <li>Refrain from redistribution, scraping, or re-selling any part of the materials.</li>
-              <li>Understand that clearing site storage or switching devices resets anonymous installation ID associations.</li>
-            </ul>
+          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="file-check" style="width:13px; height:13px;"></i> Usage Terms</span>`;
+          titleEl.textContent = 'Terms & Conditions (उपयोग की शर्तें)';
+          bodyEl.innerHTML = `
+            <div class="policy-section-block">
+              <h3>1. उत्पाद विवरण एवं पारदर्शी मूल्य</h3>
+              <p>
+                खरीदारी से पूर्व प्रत्येक प्रश्न-पत्र का शीर्षक, विवरण, कक्षा, विषय, शामिल कुल इमेज की संख्या तथा अंतिम मूल्य (Final Price) स्पष्ट रूप से दर्शाया जाता है। उपयोगकर्ता द्वारा नियमों की पुष्टि और सहमति के उपरांत ही भुगतान प्रक्रिया आरंभ होती है।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>2. डिजिटल इमेज एक्सेस प्रक्रिया</h3>
+              <p>
+                सफल और सत्यापित भुगतान के तुरंत बाद खरीदी गई क्वेश्चन-आंसर इमेज हमारे इन-ऐप हाई-रिज़ॉल्यूशन इमेज व्यूअर में अनलॉक हो जाती हैं। यह सामग्री उपयोगकर्ता के डिवाइस प्रोफाइल के तहत 'Your Downloads' सेक्शन में स्थायी रूप से उपलब्ध रहती है।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>3. व्यक्तिगत शैक्षणिक उपयोग एवं साझा करने पर प्रतिबंध</h3>
+              <p>
+                इस प्लेटफॉर्म से प्राप्त सभी अध्ययन सामग्रियां केवल व्यक्तिगत शैक्षणिक अध्ययन हेतु लाइसेंस प्राप्त हैं। किसी भी सामग्री को किसी अन्य व्यक्ति, कोचिंग संस्थान, टेलीग्राम चैनल, सोशल मीडिया या वेबसाइट पर साझा करना, पुनर्विक्रय (Resale), या व्यावसायिक उपयोग में लाना सख्त वर्जित है।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>4. वेबसाइट दुरुपयोग एवं अनधिकृत गतिविधि</h3>
+              <p>
+                गलत जानकारी प्रस्तुत करना, ऑटोमेटेड बॉट/स्क्रैपिंग टूल का उपयोग, पेमेंट गेटवे सिस्टम में छेड़छाड़ का प्रयास, या बौद्धिक संपदा अधिकारों का उल्लंघन करने पर उपयोगकर्ता के एक्सेस को तत्काल प्रभाव से निरस्त किया जा सकता है।
+              </p>
+            </div>
+
+            <div class="policy-callout-box">
+              <strong>सपोर्ट सहायता:</strong> किसी भी नियम या ऑर्डर संबंधी पूछताछ के लिए <a href="mailto:supportnoteshub@gmail.com" style="color:var(--blue-600); font-weight:700;">supportnoteshub@gmail.com</a> (रोज़ 3:00 PM – 6:00 PM) पर संपर्क करें।
+            </div>
+          `;
+        } else if (type === 'privacy') {
+          badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="shield" style="width:13px; height:13px;"></i> Data & Privacy</span>`;
+          titleEl.textContent = 'Privacy Policy (गोपनीयता नीति)';
+          bodyEl.innerHTML = `
+            <div class="policy-section-block">
+              <h3>1. डेटा संग्रहण का सीमित उद्देश्य</h3>
+              <p>
+                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी (जैसे ब्राउज़र इंस्टॉलेशन टोकन / UUID) बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस और लाइब्रेरी प्रबंधन हेतु अनिवार्य है।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>2. अनावश्यक निजी जानकारी का अभाव</h3>
+              <p>
+                हम छात्रों या ग्राहकों से अनावश्यक व्यक्तिगत विवरण, संपर्क पुस्तिकाएं या संवेदनशील व्यक्तिगत डेटा एकत्रित नहीं करते हैं। ब्राउज़िंग और पठन पूर्णतः सुगम व पारदर्शी है।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>3. बैंकिंग व पेमेंट डेटा की शून्य स्टोरेज नीति</h3>
+              <p>
+                हमारी वेबसाइट पर उपयोगकर्ता का कोई भी डेबिट/क्रेडिट कार्ड नंबर, CVV, UPI PIN, एक्सपायरी डेट या नेट बैंकिंग पासवर्ड कभी भी स्टोर या प्रोसेस <strong>नहीं</strong> किया जाता है।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>4. Razorpay सुरक्षित पेमेंट गेटवे</h3>
+              <p>
+                सभी वित्तीय लेनदेन PCI-DSS प्रमाणित और रिज़र्व बैंक के दिशानिर्देशों का पालन करने वाले आधिकारिक Razorpay गेटवे द्वारा 256-बिट एन्क्रिप्शन के माध्यम से सुरक्षित रूप से संपन्न होते हैं।
+              </p>
+            </div>
+
+            <div class="policy-section-block">
+              <h3>5. डेटा साझाकरण पर पूर्ण प्रतिबंध</h3>
+              <p>
+                हम अपने किसी भी उपयोगकर्ता का डेटा किसी तीसरे पक्ष, विज्ञापनदाताओं या मार्केटिंग एजेंसियों के साथ न बेचते हैं और न ही साझा करते हैं।
+              </p>
+            </div>
+
+            <div class="policy-callout-box">
+              <strong>गोपनीयता संपर्क:</strong> डेटा सुरक्षा संबंधी किसी भी प्रश्न के लिए <a href="mailto:supportnoteshub@gmail.com" style="color:var(--blue-600); font-weight:700;">supportnoteshub@gmail.com</a> पर लिखें।
+            </div>
           `;
         }
 
         this.open('staticInfoModal');
+        lucide.createIcons();
       }
     };
 
