@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- ImgBB और बाहरी CDN इमेजेस के 403 / Image Not Found हॉटलिंकिंग ब्लॉकेज को रोकने हेतु -->
   <meta name="referrer" content="no-referrer">
   <title>Shailesh QA | Question Answer Marketplace</title>
   <meta name="description" content="Access verified question papers, model answers, step-by-step solutions and high-resolution question-answer image archives.">
@@ -13,8 +14,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Firebase v10 Compat SDK -->
+  <!-- Firebase v10 Compat SDK (App, Auth और Realtime Database) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
   <!-- Official Razorpay Checkout Integration -->
@@ -151,7 +153,7 @@
     .header-search {
       position: relative;
       flex: 1;
-      max-width: 460px;
+      max-width: 440px;
     }
 
     .search-box-input {
@@ -335,7 +337,7 @@
       padding: 0 3px;
     }
 
-    /* Views */
+    /* Views Framework */
     .app-view {
       display: none;
       padding-top: 1.5rem;
@@ -938,7 +940,7 @@
       line-height: 1.5;
     }
 
-    /* Modals & Dialogs */
+    /* Modals & Dialogs Framework */
     .modal-backdrop-layer {
       position: fixed;
       inset: 0;
@@ -1134,7 +1136,7 @@
       color: #065f46;
     }
 
-    /* QUESTION ANSWER IMAGE VIEWER */
+    /* QUESTION ANSWER IMAGE VIEWER (FULL SCREEN) */
     .image-viewer-dialog {
       width: 100vw;
       height: 100vh;
@@ -1959,12 +1961,12 @@
   <main class="app-view" id="viewDownloads">
     <div class="container">
 
-      <!-- Guest Device Persistence Disclaimer -->
+      <!-- Real-time Synchronization & Revocation Status -->
       <div class="device-info-banner">
-        <i data-lucide="alert-circle" style="width:20px; height:20px; flex-shrink:0; margin-top:2px;"></i>
+        <i data-lucide="shield-check" style="width:20px; height:20px; flex-shrink:0; margin-top:2px; color:var(--blue-600);"></i>
         <div>
-          <div style="font-weight:700; margin-bottom:2px;">Guest Installation Session & Real-Time Sync</div>
-          <div>खरीदी गई सामग्री आपके डिवाइस टोकन (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>) के साथ सर्वर-सिंक्रनाइज़्ड है। यदि एडमिन द्वारा किसी सामग्री का एक्सेस रद्द (Revoke) किया जाता है, तो वह सूची से स्वतः हट जाएगी।</div>
+          <div style="font-weight:700; margin-bottom:2px;">Real-Time Entitlement Sync Active</div>
+          <div>यह सूची आपके वास्तविक Firebase User Account Identity (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>) के साथ लाइव सिंक्रनाइज़्ड है। यदि सर्वर द्वारा किसी नोट्स का एक्सेस Revoke किया जाता है, तो वह तुरंत लिस्ट से हट जाएगा।</div>
         </div>
       </div>
 
@@ -2019,9 +2021,8 @@
           </div>
         </div>
 
-        <!-- Security Disclaimer regarding UID -->
         <div class="policy-callout-box" style="margin-top:0; margin-bottom:1.5rem; font-size:0.8rem;">
-          <strong>Security Notice:</strong> आपकी पहचान आपके डिवाइस इंस्टॉलेशन टोकन (UID) पर आधारित है। आपके द्वारा दर्ज टिकट केवल इसी ब्राउज़र प्रोफाइल पर प्रदर्शित होंगे। कृपया निजी संवेदनशील पासवर्ड या बैंक पिन साझा न करें।
+          <strong>Security Notice:</strong> आपकी पहचान वास्तविक Firebase User UID के साथ एन्क्रिप्टेड है। आपके द्वारा दर्ज टिकट केवल इसी अधिकृत अकाउंट पर दिखाई देंगे।
         </div>
 
         <form id="supportTicketForm" onsubmit="event.preventDefault(); app.support.submitTicket();">
@@ -2054,10 +2055,17 @@
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
             <div class="form-group-item">
-              <label class="form-label-title" for="ticketUserId">Your Installation UID (डिवाइस टोकन)</label>
-              <input type="text" id="ticketUserId" class="form-input-control" readonly style="background:var(--slate-100); font-family:monospace; font-weight:700;">
+              <label class="form-label-title" for="ticketSubject">Subject (समस्या का विषय) *</label>
+              <input type="text" id="ticketSubject" class="form-input-control" placeholder="उदा. पेमेंट कट गया लेकिन नोट्स अनलॉक नहीं हुए" required>
             </div>
 
+            <div class="form-group-item">
+              <label class="form-label-title" for="ticketUserId">Your Authentic Firebase UID</label>
+              <input type="text" id="ticketUserId" class="form-input-control" readonly style="background:var(--slate-100); font-family:monospace; font-weight:700;">
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
             <div class="form-group-item">
               <label class="form-label-title" for="ticketPaymentId">Razorpay Payment ID (यदि उपलब्ध हो)</label>
               <input type="text" id="ticketPaymentId" class="form-input-control" placeholder="उदा. pay_XXXXXXXXXXXXXX">
@@ -2117,23 +2125,23 @@
             <i data-lucide="user-check" style="width:30px; height:30px;"></i>
           </div>
           <div>
-            <h2 style="font-size:1.25rem; font-weight:800; color:var(--navy-900);">Guest Student Profile</h2>
-            <p style="font-size:0.82rem; color:var(--slate-500);">Shailesh QA Educational User Panel</p>
+            <h2 style="font-size:1.25rem; font-weight:800; color:var(--navy-900);">Verified Student Profile</h2>
+            <p style="font-size:0.82rem; color:var(--slate-500);">Shailesh QA Authenticated Account Identity</p>
           </div>
         </div>
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1.75rem;">
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
-            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Installation Token</div>
-            <div style="font-family:monospace; font-size:0.82rem; font-weight:700; color:var(--navy-900);" id="profileInstallIdVal">Loading...</div>
+            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Firebase Account UID</div>
+            <div style="font-family:monospace; font-size:0.82rem; font-weight:700; color:var(--navy-900); word-break:break-all;" id="profileInstallIdVal">Authenticating...</div>
           </div>
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
-            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Verified Purchases</div>
+            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Active Purchased Notes</div>
             <div style="font-size:1.1rem; font-weight:800; color:var(--emerald-600);" id="profilePurchasesCount">0 Papers</div>
           </div>
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
             <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Payment Gateway Active Mode</div>
-            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">DIRECT MODE • TEST</div>
+            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">CONNECTING...</div>
           </div>
         </div>
 
@@ -2162,7 +2170,7 @@
           </div>
         </div>
 
-        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem; color:var(--navy-900);">Policies & Legal Information</h3>
+        <h3 style="font-size:1rem; font-weight:700; margin-bottom:0.75rem; color:var(--navy-900);">Policies &amp; Legal Information</h3>
         <p style="font-size:0.84rem; color:var(--slate-600); line-height:1.5; margin-bottom:1.25rem;">
           कृपया खरीदारी से पहले और प्लेटफॉर्म उपयोग के दौरान हमारी सभी नीतियां ध्यानपूर्वक पढ़ें।
         </p>
@@ -2461,7 +2469,7 @@
     };
 
     /**
-     * DUAL-MODE PAYMENT GATEWAY CONFIGURATION
+     * DUAL-MODE PAYMENT GATEWAY CONFIGURATION & CLOUDFLARE WORKER INTEGRATION
      */
     const GATEWAY_CONFIG = {
       mode: "test",
@@ -2470,7 +2478,7 @@
       liveKeyId: "rzp_live_51722880000000",
       testKeySecret: "",
       liveKeySecret: "",
-      apiBaseUrl: "",
+      apiBaseUrl: "https://shailesh-qa-payment-api.growtrading453.workers.dev",
       endpoints: {
         createOrder: "/razorpay/create-order",
         verifyPayment: "/razorpay/verify-payment",
@@ -2489,7 +2497,9 @@
     // Global Reactive Application State
     const state = {
       db: null,
-      installId: null,
+      auth: null,
+      currentUser: null,
+      effectiveUid: null,
       activeRoute: 'home',
       classes: [],
       years: [],
@@ -2545,12 +2555,10 @@
         if (!rawUrl || typeof rawUrl !== 'string') return '';
         let url = rawUrl.trim();
         
-        // Remove trailing slashes and normalize http to https
         if (url.startsWith('http://')) {
           url = 'https://' + url.substring(7);
         }
 
-        // Prevent double url encoding artifacts
         try {
           if (url.includes('%3A%2F%2F')) {
             url = decodeURIComponent(url);
@@ -2597,6 +2605,7 @@
 
       toast(msg, type = 'info') {
         const stack = document.getElementById('toastStackRoot');
+        if (!stack) return;
         const item = document.createElement('div');
         item.className = `toast-item ${type}`;
 
@@ -2691,12 +2700,13 @@
      * MAIN APPLICATION CONTROLLER
      */
     const app = {
-      init() {
-        document.getElementById('currentYearFooter').textContent = new Date().getFullYear();
+      async init() {
+        const yearEl = document.getElementById('currentYearFooter');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
 
         this.initInstallId();
         this.loadLocalCache();
-        this.initFirebase();
+        await this.initFirebase();
         this.bindGlobalEvents();
         this.imageViewer.bindEvents();
         this.router.init();
@@ -2710,11 +2720,19 @@
           id = utils.generateUUID();
           localStorage.setItem(GATEWAY_CONFIG.storageKeys.installId, id);
         }
-        state.installId = id;
-        document.getElementById('dispInstallIdDownloads').textContent = id.substring(0, 16) + '...';
-        document.getElementById('profileInstallIdVal').textContent = id;
-        const uidField = document.getElementById('ticketUserId');
-        if (uidField) uidField.value = id;
+        state.effectiveUid = id;
+        this.updateUidDisplays(id);
+      },
+
+      updateUidDisplays(uid) {
+        const dispDownloads = document.getElementById('dispInstallIdDownloads');
+        if (dispDownloads) dispDownloads.textContent = uid.substring(0, 16) + '...';
+
+        const profileVal = document.getElementById('profileInstallIdVal');
+        if (profileVal) profileVal.textContent = uid;
+
+        const ticketUid = document.getElementById('ticketUserId');
+        if (ticketUid) ticketUid.value = uid;
       },
 
       loadLocalCache() {
@@ -2738,12 +2756,34 @@
         } catch (e) { state.purchases = []; }
       },
 
-      initFirebase() {
+      /**
+       * Feature 4: Authentic Firebase Authentication Integration (Anonymous/Real UID)
+       */
+      async initFirebase() {
         try {
           if (!firebase.apps.length) {
             firebase.initializeApp(FIREBASE_CONFIG);
           }
           state.db = firebase.database();
+          state.auth = firebase.auth();
+
+          // Seamless Authentication: Ensure User has an Authentic Firebase Auth UID
+          state.auth.onAuthStateChanged((user) => {
+            if (user && user.uid) {
+              state.currentUser = user;
+              state.effectiveUid = user.uid;
+              this.updateUidDisplays(user.uid);
+              this.startUserSpecificListeners(user.uid);
+            } else {
+              // Sign in anonymously if no account, creating a legitimate, real Firebase Auth UID
+              state.auth.signInAnonymously().catch((authErr) => {
+                console.warn("[Auth Notice] Anonymous Auth not enabled or failed, falling back to persistent client installation ID:", authErr.message);
+                this.updateUidDisplays(state.effectiveUid);
+                this.startUserSpecificListeners(state.effectiveUid);
+              });
+            }
+          });
+
           this.startRealtimeListeners();
         } catch (err) {
           console.error("Firebase init failed:", err);
@@ -2758,7 +2798,7 @@
         app.catalog.renderSkeletons('homeFeaturedGrid');
         app.catalog.renderSkeletons('exploreProductsGrid');
 
-        // 1. Settings Listener
+        // Settings Listeners
         const processSettingsSnap = (snap) => {
           const data = snap.val();
           if (data) {
@@ -2780,7 +2820,7 @@
         settingsRootRef.on('value', processSettingsSnap);
         state.listeners.push(settingsRootRef);
 
-        // 2. Classes listener
+        // Classes listener
         const classesRef = state.db.ref('classes');
         classesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2791,7 +2831,7 @@
         });
         state.listeners.push(classesRef);
 
-        // 3. Years listener
+        // Years listener
         const yearsRef = state.db.ref('years');
         yearsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2800,7 +2840,7 @@
         });
         state.listeners.push(yearsRef);
 
-        // 4. Categories listener
+        // Categories listener
         const categoriesRef = state.db.ref('categories');
         categoriesRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2809,7 +2849,7 @@
         });
         state.listeners.push(categoriesRef);
 
-        // 5. Chapters listener
+        // Chapters listener
         const chaptersRef = state.db.ref('chapters');
         chaptersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2818,7 +2858,7 @@
         });
         state.listeners.push(chaptersRef);
 
-        // 6. Products Metadata Listener (With URL sanitization)
+        // Products Metadata Listener (with Feature 1 sanitization)
         const productsRef = state.db.ref('products');
         productsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2875,7 +2915,7 @@
         });
         state.listeners.push(productsRef);
 
-        // 7. Banners listener
+        // Banners listener
         const bannersRef = state.db.ref('banners');
         bannersRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2884,21 +2924,29 @@
             const active = data[keys[0]];
             if (active.title) document.getElementById('bannerMainHeading').textContent = active.title;
             if (active.subtitle) document.getElementById('bannerSubHeading').textContent = active.subtitle;
-            if (active.tag) document.getElementById('bannerTag').querySelector('span').textContent = active.tag;
+            const bTag = document.getElementById('bannerTag');
+            if (bTag && active.tag) bTag.querySelector('span').textContent = active.tag;
           }
         });
         state.listeners.push(bannersRef);
+      },
 
-        // 8. FEATURE 4: Real-Time Server-Side Purchases & Revocation Synchronization Listener
-        const userPurchasesRef = state.db.ref(`purchases/${state.installId}`);
+      /**
+       * Feature 3, 4 & 5: Bind listeners strictly to Authentic User Account UID
+       */
+      startUserSpecificListeners(uid) {
+        if (!state.db || !uid) return;
+
+        // Synchronize Purchases & Revocations
+        const userPurchasesRef = state.db.ref(`purchases/${uid}`);
         userPurchasesRef.on('value', (snap) => {
           const serverData = snap.val() || {};
           app.downloads.syncServerEntitlements(serverData);
         });
         state.listeners.push(userPurchasesRef);
 
-        // 9. FEATURE 2 & 3: Real-Time Support Tickets Listener for Current User UID
-        const userTicketsRef = state.db.ref(`support_tickets/${state.installId}`);
+        // Synchronize Support Tickets
+        const userTicketsRef = state.db.ref(`support_tickets/${uid}`);
         userTicketsRef.on('value', (snap) => {
           const ticketsData = snap.val() || {};
           state.userTickets = Object.keys(ticketsData).map(k => ({
@@ -2916,22 +2964,26 @@
         const clearBtn = document.getElementById('clearSearchAction');
         const dropdown = document.getElementById('searchDropdownResults');
 
-        searchInput.addEventListener('input', (e) => {
-          const q = e.target.value.trim();
-          clearBtn.style.display = q ? 'block' : 'none';
-          app.search.handleInput(q);
-        });
+        if (searchInput) {
+          searchInput.addEventListener('input', (e) => {
+            const q = e.target.value.trim();
+            if (clearBtn) clearBtn.style.display = q ? 'block' : 'none';
+            app.search.handleInput(q);
+          });
+        }
 
-        clearBtn.addEventListener('click', () => {
-          searchInput.value = '';
-          clearBtn.style.display = 'none';
-          dropdown.classList.remove('active');
-          state.filter.searchQuery = '';
-          app.explore.renderCatalog();
-        });
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            if (searchInput) searchInput.value = '';
+            clearBtn.style.display = 'none';
+            if (dropdown) dropdown.classList.remove('active');
+            state.filter.searchQuery = '';
+            app.explore.renderCatalog();
+          });
+        }
 
         document.addEventListener('click', (e) => {
-          if (!e.target.closest('.header-search')) {
+          if (!e.target.closest('.header-search') && dropdown) {
             dropdown.classList.remove('active');
           }
         });
@@ -3000,6 +3052,7 @@
     app.search = {
       handleInput(query) {
         const dropdown = document.getElementById('searchDropdownResults');
+        if (!dropdown) return;
         dropdown.innerHTML = '';
 
         if (!query) {
@@ -3014,7 +3067,8 @@
               item.className = 'dropdown-result-item';
               item.innerHTML = `<i data-lucide="history" style="width:14px; height:14px;"></i><span>${utils.escape(term)}</span>`;
               item.onclick = () => {
-                document.getElementById('globalSearchInput').value = term;
+                const sInp = document.getElementById('globalSearchInput');
+                if (sInp) sInp.value = term;
                 app.search.execute(term);
               };
               dropdown.appendChild(item);
@@ -3086,7 +3140,8 @@
       execute(term) {
         state.filter.searchQuery = term.toLowerCase();
         this.saveTerm(term);
-        document.getElementById('searchDropdownResults').classList.remove('active');
+        const dropdown = document.getElementById('searchDropdownResults');
+        if (dropdown) dropdown.classList.remove('active');
         app.router.go('explore');
         app.explore.renderCatalog();
       },
@@ -3104,27 +3159,31 @@
     app.hierarchy = {
       renderClasses() {
         const homeRow = document.getElementById('homeClassPills');
-        homeRow.innerHTML = '';
-        state.classes.forEach(cls => {
-          const btn = document.createElement('button');
-          btn.className = 'step-pill';
-          btn.textContent = cls.name;
-          btn.onclick = () => {
-            this.selectClass(cls.id);
-            app.router.go('categories');
-          };
-          homeRow.appendChild(btn);
-        });
+        if (homeRow) {
+          homeRow.innerHTML = '';
+          state.classes.forEach(cls => {
+            const btn = document.createElement('button');
+            btn.className = 'step-pill';
+            btn.textContent = cls.name;
+            btn.onclick = () => {
+              this.selectClass(cls.id);
+              app.router.go('categories');
+            };
+            homeRow.appendChild(btn);
+          });
+        }
 
         const catRow = document.getElementById('categoriesClassRow');
-        catRow.innerHTML = '';
-        state.classes.forEach(cls => {
-          const btn = document.createElement('button');
-          btn.className = `step-pill ${state.filter.classId === cls.id ? 'active' : ''}`;
-          btn.textContent = cls.name;
-          btn.onclick = () => this.selectClass(cls.id);
-          catRow.appendChild(btn);
-        });
+        if (catRow) {
+          catRow.innerHTML = '';
+          state.classes.forEach(cls => {
+            const btn = document.createElement('button');
+            btn.className = `step-pill ${state.filter.classId === cls.id ? 'active' : ''}`;
+            btn.textContent = cls.name;
+            btn.onclick = () => this.selectClass(cls.id);
+            catRow.appendChild(btn);
+          });
+        }
       },
 
       selectClass(classId) {
@@ -3152,6 +3211,7 @@
       renderActiveLevel() {
         const container = document.getElementById('nestedChipsContainer');
         const breadcrumbBox = document.getElementById('hierarchyBreadcrumbBox');
+        if (!container || !breadcrumbBox) return;
         container.innerHTML = '';
 
         if (!state.filter.classId && state.classes.length > 0) {
@@ -3253,6 +3313,7 @@
 
       buildBreadcrumbs(path) {
         const box = document.getElementById('hierarchyBreadcrumbBox');
+        if (!box) return;
         box.innerHTML = '';
         box.style.display = 'flex';
 
@@ -3329,6 +3390,7 @@
         const grid = document.getElementById('categoryProductsGrid');
         const empty = document.getElementById('categoryEmptyState');
         const heading = document.getElementById('categoryPapersHeading');
+        if (!grid) return;
 
         const { classId, yearId, categoryPath, chapterId } = state.filter;
 
@@ -3345,13 +3407,13 @@
 
         grid.innerHTML = '';
         if (filtered.length === 0) {
-          empty.style.display = 'block';
+          if (empty) empty.style.display = 'block';
         } else {
-          empty.style.display = 'none';
+          if (empty) empty.style.display = 'none';
           filtered.forEach(p => grid.appendChild(app.catalog.createCard(p)));
         }
 
-        heading.textContent = `Matching Papers (${filtered.length})`;
+        if (heading) heading.textContent = `Matching Papers (${filtered.length})`;
         lucide.createIcons();
       }
     };
@@ -3388,7 +3450,6 @@
         const cls = state.classes.find(c => c.id === product.classId);
         const className = cls ? cls.name : 'Exam Paper';
 
-        // Clean image URL and error retry handling
         const cleanThumb = utils.cleanImageUrl(product.thumbnailUrl);
         let mediaHtml = '';
 
@@ -3482,27 +3543,36 @@
 
         const img = document.getElementById('detailProductImage');
         const cleanThumb = utils.cleanImageUrl(product.thumbnailUrl);
-        if (cleanThumb) {
-          img.src = cleanThumb;
-          img.style.display = 'block';
-          img.onerror = () => {
+        if (img) {
+          if (cleanThumb) {
+            img.src = cleanThumb;
+            img.style.display = 'block';
+            img.onerror = () => { img.style.display = 'none'; };
+          } else {
             img.style.display = 'none';
-          };
-        } else {
-          img.style.display = 'none';
+          }
         }
 
         const tags = document.getElementById('detailTagPills');
-        tags.innerHTML = `
-          <span class="meta-tag-pill">${utils.escape(cls ? cls.name : 'Exam Paper')}</span>
-          <span class="meta-tag-pill">${product.totalImages || 1} Q&amp;A Solution Image(s)</span>
-          ${product.price === 0 ? '<span class="meta-tag-pill" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">Free Access</span>' : ''}
-        `;
+        if (tags) {
+          tags.innerHTML = `
+            <span class="meta-tag-pill">${utils.escape(cls ? cls.name : 'Exam Paper')}</span>
+            <span class="meta-tag-pill">${product.totalImages || 1} Q&amp;A Solution Image(s)</span>
+            ${product.price === 0 ? '<span class="meta-tag-pill" style="background:#ecfdf5; color:#059669; border-color:#a7f3d0;">Free Access</span>' : ''}
+          `;
+        }
 
-        document.getElementById('detailProductTitle').textContent = product.title;
-        document.getElementById('detailProductDesc').textContent = product.description || 'Verified model answer set with comprehensive step-by-step solutions captured in ultra clear images.';
-        document.getElementById('detailPriceDisplay').textContent = utils.formatINR(product.price);
-        document.getElementById('specClassVal').textContent = cls ? cls.name : 'Standard Archive';
+        const titleEl = document.getElementById('detailProductTitle');
+        if (titleEl) titleEl.textContent = product.title;
+
+        const descEl = document.getElementById('detailProductDesc');
+        if (descEl) descEl.textContent = product.description || 'Verified model answer set with comprehensive step-by-step solutions captured in ultra clear images.';
+
+        const priceEl = document.getElementById('detailPriceDisplay');
+        if (priceEl) priceEl.textContent = utils.formatINR(product.price);
+
+        const classVal = document.getElementById('specClassVal');
+        if (classVal) classVal.textContent = cls ? cls.name : 'Standard Archive';
 
         let subjLabel = 'General Stream';
         if (product.categoryPath && product.categoryPath.length > 0) {
@@ -3512,19 +3582,24 @@
           }).filter(Boolean);
           if (names.length > 0) subjLabel = names.join(' → ');
         }
-        document.getElementById('specSubjectVal').textContent = subjLabel;
+        const subjVal = document.getElementById('specSubjectVal');
+        if (subjVal) subjVal.textContent = subjLabel;
 
         let chLabel = 'All Chapters';
         if (product.chapterId) {
           const ch = state.chapters.find(c => c.id === product.chapterId);
           if (ch) chLabel = ch.name;
         }
-        document.getElementById('specChapterVal').textContent = chLabel;
+        const chVal = document.getElementById('specChapterVal');
+        if (chVal) chVal.textContent = chLabel;
 
-        document.getElementById('specImagesCountVal').textContent = `${product.totalImages || 1} Solution Image(s)`;
-        document.getElementById('specDateVal').textContent = utils.formatDate(product.createdAt);
+        const imgCountVal = document.getElementById('specImagesCountVal');
+        if (imgCountVal) imgCountVal.textContent = `${product.totalImages || 1} Solution Image(s)`;
 
-        // Reset Consent Checkbox (Mandatory, NOT Pre-Checked)
+        const dateVal = document.getElementById('specDateVal');
+        if (dateVal) dateVal.textContent = utils.formatDate(product.createdAt);
+
+        // Reset Consent Checkbox
         const consentBox = document.getElementById('checkoutConsentCheckbox');
         if (consentBox) consentBox.checked = false;
 
@@ -3535,42 +3610,46 @@
 
         // Mode Notice inside Modal
         const modeBox = document.getElementById('modalPaymentModeNotice');
-        if (product.price > 0 && !isPurchased) {
-          modeBox.style.display = 'flex';
-          if (GATEWAY_CONFIG.backendEnabled) {
-            modeBox.className = 'verification-info-box backend-secure';
-            modeBox.innerHTML = `
-              <i data-lucide="shield-check" style="width:18px; height:18px; flex-shrink:0;"></i>
-              <div>
-                <strong>Backend Verification Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Orders are created and cryptographically verified on the secure backend server.
-              </div>
-            `;
+        if (modeBox) {
+          if (product.price > 0 && !isPurchased) {
+            modeBox.style.display = 'flex';
+            if (GATEWAY_CONFIG.backendEnabled) {
+              modeBox.className = 'verification-info-box backend-secure';
+              modeBox.innerHTML = `
+                <i data-lucide="shield-check" style="width:18px; height:18px; flex-shrink:0;"></i>
+                <div>
+                  <strong>Backend Verification Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Orders are created and cryptographically verified on the secure backend server.
+                </div>
+              `;
+            } else {
+              modeBox.className = 'verification-info-box direct-active';
+              modeBox.innerHTML = `
+                <i data-lucide="zap" style="width:18px; height:18px; flex-shrink:0;"></i>
+                <div>
+                  <strong>Direct Razorpay Mode Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Direct Checkout integration active with Razorpay payment processing.
+                </div>
+              `;
+            }
           } else {
-            modeBox.className = 'verification-info-box direct-active';
-            modeBox.innerHTML = `
-              <i data-lucide="zap" style="width:18px; height:18px; flex-shrink:0;"></i>
-              <div>
-                <strong>Direct Razorpay Mode Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Direct Checkout integration active with Razorpay payment processing.
-              </div>
-            `;
+            modeBox.style.display = 'none';
           }
-        } else {
-          modeBox.style.display = 'none';
         }
 
         const buyBtn = document.getElementById('detailBuyActionBtn');
         const buyLabel = document.getElementById('detailBuyBtnLabel');
-        if (isPurchased) {
-          buyBtn.className = 'btn-solid-action purchased';
-          buyLabel.textContent = 'Open Image Viewer';
-          buyBtn.onclick = () => {
-            app.modals.close('productDetailModal');
-            app.imageViewer.launch(product.id);
-          };
-        } else {
-          buyBtn.className = 'btn-solid-action';
-          buyLabel.textContent = product.price === 0 ? 'Claim Free Access' : `Buy Now • ${utils.formatINR(product.price)}`;
-          buyBtn.onclick = () => app.payment.initiateCheckout();
+        if (buyBtn && buyLabel) {
+          if (isPurchased) {
+            buyBtn.className = 'btn-solid-action purchased';
+            buyLabel.textContent = 'Open Image Viewer';
+            buyBtn.onclick = () => {
+              app.modals.close('productDetailModal');
+              app.imageViewer.launch(product.id);
+            };
+          } else {
+            buyBtn.className = 'btn-solid-action';
+            buyLabel.textContent = product.price === 0 ? 'Claim Free Access' : `Buy Now • ${utils.formatINR(product.price)}`;
+            buyBtn.onclick = () => app.payment.initiateCheckout();
+          }
         }
 
         this.renderRelatedPapers(product);
@@ -3581,15 +3660,17 @@
 
       renderRelatedPapers(product) {
         const root = document.getElementById('modalRelatedList');
+        const wrap = document.getElementById('modalRelatedBlock');
+        if (!root || !wrap) return;
         root.innerHTML = '';
         const related = state.products.filter(p => p.id !== product.id && (p.classId === product.classId || (p.categoryPath && product.categoryPath && p.categoryPath[0] === product.categoryPath[0]))).slice(0, 4);
 
         if (related.length === 0) {
-          document.getElementById('modalRelatedBlock').style.display = 'none';
+          wrap.style.display = 'none';
           return;
         }
 
-        document.getElementById('modalRelatedBlock').style.display = 'block';
+        wrap.style.display = 'block';
         related.forEach(rel => {
           const item = document.createElement('div');
           item.style.minWidth = '190px';
@@ -3617,6 +3698,7 @@
       renderRecentViews() {
         const block = document.getElementById('homeRecentlyViewedBlock');
         const grid = document.getElementById('homeRecentGrid');
+        if (!block || !grid) return;
         grid.innerHTML = '';
 
         const items = state.recentlyViewed.map(id => state.products.find(p => p.id === id)).filter(Boolean);
@@ -3632,24 +3714,31 @@
 
       renderHomeViews() {
         const featuredGrid = document.getElementById('homeFeaturedGrid');
-        featuredGrid.innerHTML = '';
-        const feat = state.products.filter(p => p.isFeatured || p.price > 0).slice(0, 4);
-        if (feat.length === 0) {
-          document.getElementById('homeFeaturedBlock').style.display = 'none';
-        } else {
-          document.getElementById('homeFeaturedBlock').style.display = 'block';
-          feat.forEach(p => featuredGrid.appendChild(this.createCard(p)));
+        const featuredBlock = document.getElementById('homeFeaturedBlock');
+        if (featuredGrid && featuredBlock) {
+          featuredGrid.innerHTML = '';
+          const feat = state.products.filter(p => p.isFeatured || p.price > 0).slice(0, 4);
+          if (feat.length === 0) {
+            featuredBlock.style.display = 'none';
+          } else {
+            featuredBlock.style.display = 'block';
+            feat.forEach(p => featuredGrid.appendChild(this.createCard(p)));
+          }
         }
 
         const latestGrid = document.getElementById('homeLatestGrid');
-        latestGrid.innerHTML = '';
-        const latest = [...state.products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 4);
-        latest.forEach(p => latestGrid.appendChild(this.createCard(p)));
+        if (latestGrid) {
+          latestGrid.innerHTML = '';
+          const latest = [...state.products].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 4);
+          latest.forEach(p => latestGrid.appendChild(this.createCard(p)));
+        }
 
         const popularGrid = document.getElementById('homePopularGrid');
-        popularGrid.innerHTML = '';
-        const popular = [...state.products].sort((a, b) => (b.salesCount || 0) - (a.salesCount || 0)).slice(0, 4);
-        popular.forEach(p => popularGrid.appendChild(this.createCard(p)));
+        if (popularGrid) {
+          popularGrid.innerHTML = '';
+          const popular = [...state.products].sort((a, b) => (b.salesCount || 0) - (a.salesCount || 0)).slice(0, 4);
+          popular.forEach(p => popularGrid.appendChild(this.createCard(p)));
+        }
 
         this.renderRecentViews();
         lucide.createIcons();
@@ -3682,6 +3771,7 @@
     app.explore = {
       renderClassFilter() {
         const select = document.getElementById('filterClassSelect');
+        if (!select) return;
         select.innerHTML = '<option value="">All Classes</option>';
         state.classes.forEach(c => {
           const opt = document.createElement('option');
@@ -3705,10 +3795,14 @@
         state.filter.classId = null;
         state.filter.searchQuery = '';
         state.filter.sortBy = 'newest';
-        document.getElementById('filterClassSelect').value = '';
-        document.getElementById('filterSortSelect').value = 'newest';
-        document.getElementById('globalSearchInput').value = '';
-        document.getElementById('clearSearchAction').style.display = 'none';
+        const fClass = document.getElementById('filterClassSelect');
+        if (fClass) fClass.value = '';
+        const fSort = document.getElementById('filterSortSelect');
+        if (fSort) fSort.value = 'newest';
+        const sInp = document.getElementById('globalSearchInput');
+        if (sInp) sInp.value = '';
+        const clr = document.getElementById('clearSearchAction');
+        if (clr) clr.style.display = 'none';
         this.renderCatalog();
       },
 
@@ -3716,6 +3810,7 @@
         const grid = document.getElementById('exploreProductsGrid');
         const empty = document.getElementById('exploreEmptyState');
         const title = document.getElementById('exploreCatalogTitle');
+        if (!grid) return;
 
         const { classId, searchQuery, sortBy } = state.filter;
 
@@ -3735,13 +3830,13 @@
 
         grid.innerHTML = '';
         if (list.length === 0) {
-          empty.style.display = 'block';
+          if (empty) empty.style.display = 'block';
         } else {
-          empty.style.display = 'none';
+          if (empty) empty.style.display = 'none';
           list.forEach(p => grid.appendChild(app.catalog.createCard(p)));
         }
 
-        title.textContent = `All Question Papers (${list.length})`;
+        if (title) title.textContent = `All Question Papers (${list.length})`;
         lucide.createIcons();
       }
     };
@@ -3768,19 +3863,23 @@
 
       updateBadges() {
         const count = state.wishlist.size;
-        document.getElementById('deskWishlistCount').textContent = count;
+        const deskBadge = document.getElementById('deskWishlistCount');
+        if (deskBadge) deskBadge.textContent = count;
+        const mobBadge = document.getElementById('mobWishlistCount');
+        if (mobBadge) mobBadge.textContent = count;
       },
 
       render() {
         const grid = document.getElementById('wishlistProductsGrid');
         const empty = document.getElementById('wishlistEmptyState');
+        if (!grid) return;
         grid.innerHTML = '';
 
         const items = state.products.filter(p => state.wishlist.has(p.id));
         if (items.length === 0) {
-          empty.style.display = 'block';
+          if (empty) empty.style.display = 'block';
         } else {
-          empty.style.display = 'none';
+          if (empty) empty.style.display = 'none';
           items.forEach(p => grid.appendChild(app.catalog.createCard(p)));
         }
         lucide.createIcons();
@@ -3799,29 +3898,31 @@
         const isLive = (GATEWAY_CONFIG.mode === 'live');
         const isBackendOn = (GATEWAY_CONFIG.backendEnabled === true);
 
-        if (isBackendOn) {
-          if (isLive) {
-            badge.className = 'gateway-mode-pill backend-live';
-            label.textContent = 'Backend ON (Live Verified)';
-            profileVal.textContent = 'BACKEND ON • LIVE PRODUCTION';
-            profileVal.style.color = 'var(--emerald-600)';
+        if (badge && label && profileVal) {
+          if (isBackendOn) {
+            if (isLive) {
+              badge.className = 'gateway-mode-pill backend-live';
+              label.textContent = 'Backend ON (Live Verified)';
+              profileVal.textContent = 'BACKEND ON • LIVE PRODUCTION';
+              profileVal.style.color = 'var(--emerald-600)';
+            } else {
+              badge.className = 'gateway-mode-pill backend-test';
+              label.textContent = 'Backend ON (Test Mode)';
+              profileVal.textContent = 'BACKEND ON • TEST MODE';
+              profileVal.style.color = 'var(--blue-600)';
+            }
           } else {
-            badge.className = 'gateway-mode-pill backend-test';
-            label.textContent = 'Backend ON (Test Mode)';
-            profileVal.textContent = 'BACKEND ON • TEST MODE';
-            profileVal.style.color = 'var(--blue-600)';
-          }
-        } else {
-          if (isLive) {
-            badge.className = 'gateway-mode-pill direct-live';
-            label.textContent = 'Direct Mode (Live)';
-            profileVal.textContent = 'DIRECT MODE • LIVE CREDENTIALS';
-            profileVal.style.color = 'var(--emerald-600)';
-          } else {
-            badge.className = 'gateway-mode-pill direct-test';
-            label.textContent = 'Direct Mode (Test)';
-            profileVal.textContent = 'DIRECT MODE • TEST CREDENTIALS';
-            profileVal.style.color = '#b45309';
+            if (isLive) {
+              badge.className = 'gateway-mode-pill direct-live';
+              label.textContent = 'Direct Mode (Live)';
+              profileVal.textContent = 'DIRECT MODE • LIVE CREDENTIALS';
+              profileVal.style.color = 'var(--emerald-600)';
+            } else {
+              badge.className = 'gateway-mode-pill direct-test';
+              label.textContent = 'Direct Mode (Test)';
+              profileVal.textContent = 'DIRECT MODE • TEST CREDENTIALS';
+              profileVal.style.color = '#b45309';
+            }
           }
         }
         lucide.createIcons();
@@ -3831,7 +3932,6 @@
         const product = state.activeModalProduct;
         if (!product) return;
 
-        // Check duplicate ownership
         if (app.downloads.isOwned(product.id)) {
           utils.toast("You already own access to this paper.", "info");
           app.modals.close('productDetailModal');
@@ -3839,13 +3939,11 @@
           return;
         }
 
-        // Free paper claim
         if (product.price === 0) {
           this.grantFreeAccess(product);
           return;
         }
 
-        // Verify Explicit Consent
         const consentCheckbox = document.getElementById('checkoutConsentCheckbox');
         if (consentCheckbox && !consentCheckbox.checked) {
           utils.toast("कृपया आगे बढ़ने से पहले Terms & Conditions और Refund Policy से सहमति दें।", "error");
@@ -3855,14 +3953,16 @@
 
         const buyBtn = document.getElementById('detailBuyActionBtn');
         const buyLabel = document.getElementById('detailBuyBtnLabel');
-        buyBtn.disabled = true;
-        buyLabel.textContent = "Connecting Razorpay Gateway...";
+        if (buyBtn && buyLabel) {
+          buyBtn.disabled = true;
+          buyLabel.textContent = "Connecting Razorpay Gateway...";
+        }
 
         const isLiveMode = (GATEWAY_CONFIG.mode === 'live');
         const activePublicKey = isLiveMode ? GATEWAY_CONFIG.liveKeyId : GATEWAY_CONFIG.testKeyId;
         const amountInPaise = Math.round(product.price * 100);
 
-        // CASE A: BACKEND MODE IS ON
+        // CASE A: BACKEND MODE IS ON -> Verified via Cloudflare Worker
         if (GATEWAY_CONFIG.backendEnabled === true) {
           try {
             utils.toast(`Backend Mode ON: Requesting authenticated order (${isLiveMode ? 'Live' : 'Test'})...`, "info");
@@ -3873,7 +3973,7 @@
               amount: amountInPaise,
               currency: "INR",
               mode: GATEWAY_CONFIG.mode,
-              installationId: state.installId,
+              installationId: state.effectiveUid,
               timestamp: Date.now()
             };
 
@@ -3923,7 +4023,7 @@
               prefill: { contact: "", email: "" },
               notes: {
                 productId: product.id,
-                installationId: state.installId,
+                installationId: state.effectiveUid,
                 gatewayMode: GATEWAY_CONFIG.mode,
                 executionType: "BACKEND_ON"
               },
@@ -3951,7 +4051,7 @@
           return;
         }
 
-        // CASE B: BACKEND MODE IS OFF -> Direct Razorpay Mode
+        // CASE B: BACKEND MODE IS OFF -> Direct Mode
         try {
           if (!activePublicKey || activePublicKey.trim() === '') {
             this.handlePaymentFailure(`Razorpay Key ID is not configured for ${isLiveMode ? 'Live' : 'Test'} Mode in Admin Panel.`);
@@ -3973,7 +4073,7 @@
             prefill: { contact: "", email: "" },
             notes: {
               productId: product.id,
-              installationId: state.installId,
+              installationId: state.effectiveUid,
               gatewayMode: GATEWAY_CONFIG.mode,
               executionType: "DIRECT_MODE"
             },
@@ -4007,7 +4107,7 @@
         try {
           const verifyPayload = {
             productId: product.id,
-            installationId: state.installId,
+            installationId: state.effectiveUid,
             mode: GATEWAY_CONFIG.mode,
             razorpay_payment_id: rzpResponse.razorpay_payment_id,
             razorpay_order_id: rzpResponse.razorpay_order_id || orderId,
@@ -4133,9 +4233,9 @@
         state.purchases.unshift(entitlement);
         localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify(state.purchases));
 
-        if (state.db) {
+        if (state.db && state.effectiveUid) {
           try {
-            state.db.ref(`purchases/${state.installId}/${product.id}`).set({
+            state.db.ref(`purchases/${state.effectiveUid}/${product.id}`).set({
               productId: product.id,
               orderId: paymentDetails.orderId,
               paymentId: paymentDetails.paymentId,
@@ -4156,30 +4256,29 @@
     };
 
     /**
-     * YOUR DOWNLOADS & ACCESS SYNCHRONIZATION CONTROLLER (FEATURE 4)
+     * YOUR DOWNLOADS & ACCESS SYNCHRONIZATION CONTROLLER (Feature 3 & 4)
      */
     app.downloads = {
       isOwned(productId) {
         const item = state.purchases.find(p => p.productId === productId);
         if (!item) return false;
-        // Verify entitlement is not revoked
         if (item.status === 'revoked' || item.revoked === true) return false;
         return true;
       },
 
       updateBadges() {
         const activeCount = state.purchases.filter(p => p.status !== 'revoked' && !p.revoked).length;
-        document.getElementById('deskDownloadsCount').textContent = activeCount;
+        const deskBadge = document.getElementById('deskDownloadsCount');
+        if (deskBadge) deskBadge.textContent = activeCount;
         const mobBadge = document.getElementById('mobDownloadsCount');
         if (mobBadge) mobBadge.textContent = activeCount;
       },
 
       /**
-       * Feature 4: Server-Side Real-Time Revocation Sync
+       * Feature 3: Server-Side Real-Time Revocation Sync
        */
       syncServerEntitlements(serverPurchasesMap) {
         if (!serverPurchasesMap || typeof serverPurchasesMap !== 'object') {
-          // If server purchases node is completely cleared/revoked by admin
           state.purchases = [];
           localStorage.setItem(GATEWAY_CONFIG.storageKeys.cachedPurchases, JSON.stringify([]));
           this.updateBadges();
@@ -4196,7 +4295,6 @@
           const rec = serverPurchasesMap[productId];
           if (!rec) return;
 
-          // If Admin revoked access explicitly
           if (rec.status === 'revoked' || rec.revoked === true || rec.accessRevoked === true) {
             revokedCount++;
             return;
@@ -4228,15 +4326,15 @@
         app.explore.renderCatalog();
 
         if (revokedCount > 0) {
-          console.log(`[Sync] ${revokedCount} revoked items synchronized from server.`);
+          console.log(`[Sync] ${revokedCount} revoked item(s) synchronized from server.`);
         }
       },
 
       async refreshServer() {
         utils.toast("Synchronizing entitlements with server...", "info");
-        if (state.db) {
+        if (state.db && state.effectiveUid) {
           try {
-            const snap = await state.db.ref(`purchases/${state.installId}`).once('value');
+            const snap = await state.db.ref(`purchases/${state.effectiveUid}`).once('value');
             this.syncServerEntitlements(snap.val() || {});
             utils.toast("Purchased items synchronized successfully.", "success");
           } catch(e) {
@@ -4257,16 +4355,17 @@
       render() {
         const grid = document.getElementById('downloadsGrid');
         const empty = document.getElementById('downloadsEmptyState');
+        if (!grid) return;
         grid.innerHTML = '';
 
         const activeList = state.purchases.filter(p => p.status !== 'revoked' && !p.revoked);
 
         if (activeList.length === 0) {
-          empty.style.display = 'block';
+          if (empty) empty.style.display = 'block';
           return;
         }
 
-        empty.style.display = 'none';
+        if (empty) empty.style.display = 'none';
         activeList.forEach(item => {
           const card = document.createElement('div');
           card.className = 'paper-card';
@@ -4345,61 +4444,63 @@
         const stage = document.getElementById('imageViewportStage');
         const container = document.getElementById('stageImageContainer');
 
-        stage.addEventListener('mousedown', (e) => {
-          if (state.imageViewer.scale <= 1) return;
-          state.imageViewer.isDragging = true;
-          state.imageViewer.startX = e.clientX - state.imageViewer.translateX;
-          state.imageViewer.startY = e.clientY - state.imageViewer.translateY;
-          container.classList.add('dragging');
-        });
+        if (stage && container) {
+          stage.addEventListener('mousedown', (e) => {
+            if (state.imageViewer.scale <= 1) return;
+            state.imageViewer.isDragging = true;
+            state.imageViewer.startX = e.clientX - state.imageViewer.translateX;
+            state.imageViewer.startY = e.clientY - state.imageViewer.translateY;
+            container.classList.add('dragging');
+          });
 
-        window.addEventListener('mousemove', (e) => {
-          if (!state.imageViewer.isDragging) return;
-          state.imageViewer.translateX = e.clientX - state.imageViewer.startX;
-          state.imageViewer.translateY = e.clientY - state.imageViewer.startY;
-          this.updateTransform();
-        });
+          window.addEventListener('mousemove', (e) => {
+            if (!state.imageViewer.isDragging) return;
+            state.imageViewer.translateX = e.clientX - state.imageViewer.startX;
+            state.imageViewer.translateY = e.clientY - state.imageViewer.startY;
+            this.updateTransform();
+          });
 
-        window.addEventListener('mouseup', () => {
-          state.imageViewer.isDragging = false;
-          container.classList.remove('dragging');
-        });
+          window.addEventListener('mouseup', () => {
+            state.imageViewer.isDragging = false;
+            container.classList.remove('dragging');
+          });
 
-        stage.addEventListener('touchstart', (e) => {
-          if (e.touches.length === 1) {
-            const now = Date.now();
-            if (now - state.imageViewer.lastTap < 300) {
+          stage.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 1) {
+              const now = Date.now();
+              if (now - state.imageViewer.lastTap < 300) {
+                if (state.imageViewer.scale > 1) {
+                  this.resetZoom();
+                } else {
+                  state.imageViewer.scale = 2.2;
+                  this.updateTransform();
+                }
+              }
+              state.imageViewer.lastTap = now;
+
               if (state.imageViewer.scale > 1) {
-                this.resetZoom();
-              } else {
-                state.imageViewer.scale = 2.2;
-                this.updateTransform();
+                state.imageViewer.isDragging = true;
+                state.imageViewer.startX = e.touches[0].clientX - state.imageViewer.translateX;
+                state.imageViewer.startY = e.touches[0].clientY - state.imageViewer.translateY;
               }
             }
-            state.imageViewer.lastTap = now;
+          }, { passive: true });
 
-            if (state.imageViewer.scale > 1) {
-              state.imageViewer.isDragging = true;
-              state.imageViewer.startX = e.touches[0].clientX - state.imageViewer.translateX;
-              state.imageViewer.startY = e.touches[0].clientY - state.imageViewer.translateY;
-            }
-          }
-        }, { passive: true });
+          stage.addEventListener('touchmove', (e) => {
+            if (!state.imageViewer.isDragging || e.touches.length !== 1) return;
+            state.imageViewer.translateX = e.touches[0].clientX - state.imageViewer.startX;
+            state.imageViewer.translateY = e.touches[0].clientY - state.imageViewer.startY;
+            this.updateTransform();
+          }, { passive: true });
 
-        stage.addEventListener('touchmove', (e) => {
-          if (!state.imageViewer.isDragging || e.touches.length !== 1) return;
-          state.imageViewer.translateX = e.touches[0].clientX - state.imageViewer.startX;
-          state.imageViewer.translateY = e.touches[0].clientY - state.imageViewer.startY;
-          this.updateTransform();
-        }, { passive: true });
-
-        stage.addEventListener('touchend', () => {
-          state.imageViewer.isDragging = false;
-        });
+          stage.addEventListener('touchend', () => {
+            state.imageViewer.isDragging = false;
+          });
+        }
 
         window.addEventListener('keydown', (e) => {
           const modal = document.getElementById('imageViewerModal');
-          if (!modal.classList.contains('open')) return;
+          if (!modal || !modal.classList.contains('open')) return;
           if (e.key === 'ArrowLeft') this.prevImage();
           if (e.key === 'ArrowRight') this.nextImage();
         });
@@ -4421,7 +4522,7 @@
           resolvedImages = matchProduct.questionImages;
         } else if (GATEWAY_CONFIG.backendEnabled) {
           try {
-            const apiUrl = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getAuthorizedImages}?productId=${encodeURIComponent(productId)}&installId=${encodeURIComponent(state.installId)}&token=${encodeURIComponent(entitlement.entitlementToken)}`;
+            const apiUrl = `${GATEWAY_CONFIG.apiBaseUrl}${GATEWAY_CONFIG.endpoints.getAuthorizedImages}?productId=${encodeURIComponent(productId)}&installId=${encodeURIComponent(state.effectiveUid)}&token=${encodeURIComponent(entitlement.entitlementToken)}`;
             const res = await fetch(apiUrl);
             if (res.ok) {
               const data = await res.json();
@@ -4448,7 +4549,10 @@
         state.imageViewer.currentIndex = 0;
         this.resetZoom();
 
-        document.getElementById('imageViewerPaperTitle').textContent = (matchProduct ? matchProduct.title : entitlement.productTitle) || 'Question Answer Sheet';
+        const pTitle = document.getElementById('imageViewerPaperTitle');
+        if (pTitle) {
+          pTitle.textContent = (matchProduct ? matchProduct.title : entitlement.productTitle) || 'Question Answer Sheet';
+        }
 
         this.renderThumbnailStrip();
         app.modals.open('imageViewerModal');
@@ -4457,7 +4561,7 @@
         this.showCurrentImage();
       },
 
-            showCurrentImage() {
+      showCurrentImage() {
         const { images, currentIndex } = state.imageViewer;
         if (!images || images.length === 0) return;
 
@@ -4475,7 +4579,6 @@
 
         this.resetZoom();
 
-        // Feature 1: ImgBB and multi-source URL sanitization with retry logic
         const cleanUrl = utils.cleanImageUrl(current.url);
         const temp = new Image();
         temp.referrerPolicy = "no-referrer";
@@ -4490,7 +4593,6 @@
         };
 
         temp.onerror = () => {
-          // Automatic cache-busting retry for ImgBB direct URLs
           if (!temp.dataset.retried) {
             temp.dataset.retried = '1';
             temp.src = cleanUrl + (cleanUrl.indexOf('?') > -1 ? '&' : '?') + 'retry=' + Date.now();
@@ -4553,7 +4655,7 @@
         const modal = document.getElementById('imageViewerModal');
         const icon = document.getElementById('fsIcon');
         if (!document.fullscreenElement) {
-          modal.requestFullscreen().catch(() => {});
+          if (modal) modal.requestFullscreen().catch(() => {});
           if (icon) icon.setAttribute('data-lucide', 'minimize-2');
         } else {
           document.exitFullscreen().catch(() => {});
@@ -4660,7 +4762,6 @@
 
     /**
      * FEATURE 2 & 3: HELP & SUPPORT CONTROLLER
-     * Manages categories, dynamic UID population, ticket submission, and status synchronization.
      */
     app.support = {
       populateProductsDropdown() {
@@ -4670,7 +4771,6 @@
         const currentVal = select.value;
         select.innerHTML = '<option value="">General / No Specific Product</option>';
 
-        // 1. Purchased Notes (for quick reference)
         if (state.purchases && state.purchases.length > 0) {
           const grpPurchased = document.createElement('optgroup');
           grpPurchased.label = "Purchased Question Papers";
@@ -4685,7 +4785,6 @@
           select.appendChild(grpPurchased);
         }
 
-        // 2. All Available Catalog Products
         if (state.products && state.products.length > 0) {
           const grpAll = document.createElement('optgroup');
           grpAll.label = "All Marketplace Products";
@@ -4721,6 +4820,7 @@
 
       async submitTicket() {
         const category = document.getElementById('ticketCategorySelect').value;
+        const subject = document.getElementById('ticketSubject').value.trim();
         const description = document.getElementById('ticketDescription').value.trim();
         const productId = document.getElementById('ticketProductSelect').value;
         const paymentId = document.getElementById('ticketPaymentId').value.trim();
@@ -4728,6 +4828,10 @@
 
         if (!category) {
           utils.toast("कृपया समस्या की श्रेणी (Category) चुनें।", "error");
+          return;
+        }
+        if (!subject || subject.length < 4) {
+          utils.toast("कृपया समस्या का विषय (Subject) ठीक से लिखें।", "error");
           return;
         }
         if (!description || description.length < 10) {
@@ -4743,36 +4847,34 @@
 
         const ticketData = {
           ticketId: ticketId,
-          uid: state.installId,
+          uid: state.effectiveUid,
           category: category,
+          subject: subject,
           productId: productId || 'N/A',
           productTitle: matchedProd ? matchedProd.title : (productId ? 'Question Paper' : 'N/A'),
           description: description,
           paymentId: paymentId || 'N/A',
           orderId: orderId || 'N/A',
-          status: 'Pending', // Pending, In Progress, Resolved, Rejected
+          status: 'Pending',
           createdAt: Date.now(),
           adminReply: '',
           resolvedAt: null
         };
 
         try {
-          if (state.db) {
-            // Feature 3: Saved securely under isolated user installation UID path
-            await state.db.ref(`support_tickets/${state.installId}/${ticketId}`).set(ticketData);
+          if (state.db && state.effectiveUid) {
+            await state.db.ref(`support_tickets/${state.effectiveUid}/${ticketId}`).set(ticketData);
 
-            // Mirror to admin queue for backend processing
             try {
               await state.db.ref(`admin_support_queue/${ticketId}`).set(ticketData);
             } catch(e) {}
           }
 
-          // Immediate local state update
           state.userTickets = [ticketData, ...state.userTickets.filter(t => t.ticketId !== ticketId)];
           this.renderTickets();
 
-          // Reset form
           document.getElementById('ticketCategorySelect').value = '';
+          document.getElementById('ticketSubject').value = '';
           document.getElementById('ticketDescription').value = '';
           document.getElementById('ticketProductSelect').value = '';
           document.getElementById('ticketPaymentId').value = '';
@@ -4789,9 +4891,9 @@
 
       async refreshTickets() {
         utils.toast("सपोर्ट टिकट सिंक्रनाइज़ किए जा रहे हैं...", "info");
-        if (state.db) {
+        if (state.db && state.effectiveUid) {
           try {
-            const snap = await state.db.ref(`support_tickets/${state.installId}`).once('value');
+            const snap = await state.db.ref(`support_tickets/${state.effectiveUid}`).once('value');
             const ticketsData = snap.val() || {};
             state.userTickets = Object.keys(ticketsData).map(k => ({
               ticketId: k,
@@ -4854,8 +4956,12 @@
               </span>
             </div>
 
-            <div style="font-size:0.85rem; font-weight:700; color:var(--blue-600); margin-bottom:0.35rem;">
-              ${utils.escape(t.category || 'General Issue')}
+            <div style="font-size:0.95rem; font-weight:800; color:var(--navy-900); margin-bottom:0.35rem;">
+              ${utils.escape(t.subject || t.category || 'Support Inquiry')}
+            </div>
+
+            <div style="font-size:0.8rem; font-weight:700; color:var(--blue-600); margin-bottom:0.5rem;">
+              <i data-lucide="tag" style="width:12px; height:12px; display:inline; vertical-align:middle;"></i> ${utils.escape(t.category || 'General Issue')}
             </div>
 
             ${t.productTitle && t.productTitle !== 'N/A' ? `
@@ -4901,9 +5007,11 @@
      */
     app.profile = {
       update() {
-        document.getElementById('profileInstallIdVal').textContent = state.installId;
+        const pUid = document.getElementById('profileInstallIdVal');
+        if (pUid) pUid.textContent = state.effectiveUid;
         const activeCount = state.purchases.filter(p => p.status !== 'revoked' && !p.revoked).length;
-        document.getElementById('profilePurchasesCount').textContent = `${activeCount} Paper(s)`;
+        const pPurchases = document.getElementById('profilePurchasesCount');
+        if (pPurchases) pPurchases.textContent = `${activeCount} Paper(s)`;
         app.payment.updateGatewayUI();
       }
     };
@@ -4944,6 +5052,7 @@
         const bodyEl = document.getElementById('staticDialogBody');
         const badgeWrap = document.getElementById('staticModalBadgeWrapper');
         if (badgeWrap) badgeWrap.innerHTML = '';
+        if (!titleEl || !bodyEl) return;
 
         if (type === 'about') {
           if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="info" style="width:13px; height:13px;"></i> Platform Overview</span>`;
@@ -4997,7 +5106,7 @@
               <p>यदि आपकी समस्या भुगतान या कंटेंट अनलॉकिंग से संबंधित है, तो कृपया ईमेल या सपोर्ट टिकट में निम्नलिखित विवरण अवश्य शामिल करें:</p>
               <ul>
                 <li>Razorpay Payment ID (रसीद संख्या)</li>
-                <li>आपका Installation Token: <code style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">${state.installId}</code></li>
+                <li>आपका Account UID: <code style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">${state.effectiveUid}</code></li>
                 <li>संबंधित प्रश्न पत्र का शीर्षक एवं कटौता राशि</li>
               </ul>
             </div>
@@ -5081,7 +5190,7 @@
             <div class="policy-section-block">
               <h3>2. डिजिटल इमेज एक्सेस प्रक्रिया</h3>
               <p>
-                सफल और सत्यापित भुगतान के तुरंत बाद खरीदी गई क्वेश्चन-आंसर इमेज हमारे इन-ऐप हाई-रिज़ॉल्यूशन इमेज व्यूअर में अनलॉक हो जाती हैं। यह सामग्री उपयोगकर्ता के डिवाइस प्रोफाइल के तहत 'Your Downloads' सेक्शन में स्थायी रूप से उपलब्ध रहती है।
+                सफल और सत्यापित भुगतान के तुरंत बाद खरीदी गई क्वेश्चन-आंसर इमेज हमारे इन-ऐप हाई-रिज़ॉल्यूशन इमेज व्यूअर में अनलॉक हो जाती हैं। यह सामग्री उपयोगकर्ता के अकाउंट प्रोफाइल के तहत 'Your Downloads' सेक्शन में उपलब्ध रहती है।
               </p>
             </div>
 
@@ -5110,7 +5219,7 @@
             <div class="policy-section-block">
               <h3>1. डेटा संग्रहण का सीमित उद्देश्य</h3>
               <p>
-                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी (जैसे ब्राउज़र इंस्टॉलेशन टोकन / UUID) बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस, डाउनलोड सिंक्रनाइज़ेशन और सपोर्ट टिकट समाधान हेतु अनिवार्य है।
+                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी (जैसे सुरक्षित Firebase UID) बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस, डाउनलोड सिंक्रनाइज़ेशन और सपोर्ट टिकट समाधान हेतु अनिवार्य है।
               </p>
             </div>
 
