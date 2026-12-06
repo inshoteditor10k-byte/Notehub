@@ -472,34 +472,15 @@
       background-color: var(--surface-white);
     }
 
-    /* Gateway Mode Badges */
-    .gateway-mode-pill {
+    /* Trust Badge */
+    .trust-security-pill {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
       padding: 0.35rem 0.75rem;
       border-radius: 99px;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
-    }
-    .gateway-mode-pill.backend-live {
-      background: var(--emerald-50);
-      color: var(--emerald-600);
-      border: 1px solid #a7f3d0;
-    }
-    .gateway-mode-pill.backend-test {
-      background: var(--blue-50);
-      color: var(--blue-600);
-      border: 1px solid #bfdbfe;
-    }
-    .gateway-mode-pill.direct-test {
-      background: var(--amber-50);
-      color: #b45309;
-      border: 1px solid #fde68a;
-    }
-    .gateway-mode-pill.direct-live {
       background: var(--emerald-50);
       color: var(--emerald-600);
       border: 1px solid #a7f3d0;
@@ -1115,7 +1096,7 @@
       border-top: 1px solid var(--slate-200);
     }
 
-    /* Dual Mode Verification Banner */
+    /* Customer Friendly Security Notice */
     .verification-info-box {
       border-radius: var(--radius-md);
       padding: 0.75rem 1rem;
@@ -1124,13 +1105,6 @@
       display: flex;
       align-items: flex-start;
       gap: 0.6rem;
-    }
-    .verification-info-box.direct-active {
-      background: var(--amber-50);
-      border: 1px solid #fde68a;
-      color: #92400e;
-    }
-    .verification-info-box.backend-secure {
       background: var(--emerald-50);
       border: 1px solid #a7f3d0;
       color: #065f46;
@@ -1867,9 +1841,10 @@
           <option value="price_desc">Sort: Price (High to Low)</option>
         </select>
 
-        <div id="gatewayStatusIndicator" class="gateway-mode-pill direct-test">
-          <i data-lucide="zap" style="width:13px; height:13px;"></i>
-          <span id="gatewayStatusText">Direct Mode (Test)</span>
+        <!-- Customer-friendly Security Trust Badge -->
+        <div class="trust-security-pill">
+          <i data-lucide="shield-check" style="width:14px; height:14px;"></i>
+          <span>100% सुरक्षित भुगतान</span>
         </div>
 
         <button class="btn-outline-action" onclick="app.explore.resetFilters()" style="margin-left:auto;">
@@ -1961,12 +1936,12 @@
   <main class="app-view" id="viewDownloads">
     <div class="container">
 
-      <!-- Real-time Synchronization & Revocation Status -->
+      <!-- Real-time Synchronization Status -->
       <div class="device-info-banner">
         <i data-lucide="shield-check" style="width:20px; height:20px; flex-shrink:0; margin-top:2px; color:var(--blue-600);"></i>
         <div>
-          <div style="font-weight:700; margin-bottom:2px;">Real-Time Entitlement Sync Active</div>
-          <div>यह सूची आपके वास्तविक Firebase User Account Identity (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>) के साथ लाइव सिंक्रनाइज़्ड है। यदि सर्वर द्वारा किसी नोट्स का एक्सेस Revoke किया जाता है, तो वह तुरंत लिस्ट से हट जाएगा।</div>
+          <div style="font-weight:700; margin-bottom:2px;">Real-Time Library Synchronization Active</div>
+          <div>यह लाइब्रेरी आपके अधिकृत अकाउंट (<code id="dispInstallIdDownloads" style="font-family:monospace; font-weight:700;"></code>) के साथ लाइव सिंक्रनाइज़्ड है। आपके सत्यापित नोट्स यहाँ हमेशा उपलब्ध रहेंगे।</div>
         </div>
       </div>
 
@@ -2022,7 +1997,7 @@
         </div>
 
         <div class="policy-callout-box" style="margin-top:0; margin-bottom:1.5rem; font-size:0.8rem;">
-          <strong>Security Notice:</strong> आपकी पहचान वास्तविक Firebase User UID के साथ एन्क्रिप्टेड है। आपके द्वारा दर्ज टिकट केवल इसी अधिकृत अकाउंट पर दिखाई देंगे।
+          <strong>Security Notice:</strong> आपकी पहचान सुरक्षित रूप से सत्यापित है। आपके द्वारा दर्ज टिकट केवल इसी अधिकृत अकाउंट पर दिखाई देंगे।
         </div>
 
         <form id="supportTicketForm" onsubmit="event.preventDefault(); app.support.submitTicket();">
@@ -2060,19 +2035,19 @@
             </div>
 
             <div class="form-group-item">
-              <label class="form-label-title" for="ticketUserId">Your Authentic Firebase UID</label>
+              <label class="form-label-title" for="ticketUserId">Your Account ID</label>
               <input type="text" id="ticketUserId" class="form-input-control" readonly style="background:var(--slate-100); font-family:monospace; font-weight:700;">
             </div>
           </div>
 
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;">
             <div class="form-group-item">
-              <label class="form-label-title" for="ticketPaymentId">Razorpay Payment ID (यदि उपलब्ध हो)</label>
+              <label class="form-label-title" for="ticketPaymentId">Payment Reference ID (यदि उपलब्ध हो)</label>
               <input type="text" id="ticketPaymentId" class="form-input-control" placeholder="उदा. pay_XXXXXXXXXXXXXX">
             </div>
 
             <div class="form-group-item">
-              <label class="form-label-title" for="ticketOrderId">Razorpay Order ID (वैकल्पिक)</label>
+              <label class="form-label-title" for="ticketOrderId">Order ID (वैकल्पिक)</label>
               <input type="text" id="ticketOrderId" class="form-input-control" placeholder="उदा. order_XXXXXXXXXXXXXX">
             </div>
           </div>
@@ -2132,7 +2107,7 @@
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1.75rem;">
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
-            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Firebase Account UID</div>
+            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Account Identity</div>
             <div style="font-family:monospace; font-size:0.82rem; font-weight:700; color:var(--navy-900); word-break:break-all;" id="profileInstallIdVal">Authenticating...</div>
           </div>
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
@@ -2140,8 +2115,8 @@
             <div style="font-size:1.1rem; font-weight:800; color:var(--emerald-600);" id="profilePurchasesCount">0 Papers</div>
           </div>
           <div style="background:var(--slate-50); padding:1rem; border-radius:var(--radius-md); border:1px solid var(--slate-200);">
-            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">Payment Gateway Active Mode</div>
-            <div style="font-size:0.95rem; font-weight:800;" id="profileGatewayModeVal">CONNECTING...</div>
+            <div style="font-size:0.7rem; font-weight:700; color:var(--slate-400); text-transform:uppercase;">सुरक्षा स्तर</div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--emerald-600);" id="profileGatewayModeVal">256-Bit SSL सुरक्षित</div>
           </div>
         </div>
 
@@ -2271,9 +2246,9 @@
         <div>
           <h4 class="footer-col-title">Security &amp; Trust</h4>
           <ul class="footer-nav-list">
-            <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="shield-check" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--emerald-600);"></i> Razorpay Secure Gateway</span></li>
+            <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="shield-check" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--emerald-600);"></i> 100% सुरक्षित भुगतान</span></li>
             <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="lock" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--blue-600);"></i> 256-Bit Encrypted Payments</span></li>
-            <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="user-x" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--slate-500);"></i> Zero Card/UPI Storage</span></li>
+            <li><span style="font-size:0.82rem; color: var(--slate-600);"><i data-lucide="user-x" style="width:14px; height:14px; display:inline; vertical-align:middle; color:var(--slate-500);"></i> Zero Card/UPI PIN Storage</span></li>
           </ul>
         </div>
       </div>
@@ -2298,7 +2273,7 @@
         <h2 class="detail-product-title" id="detailProductTitle">Question Paper Title</h2>
         <p class="detail-product-description" id="detailProductDesc">Comprehensive paper description.</p>
 
-        <!-- Dynamic Payment Mode Status in Modal -->
+        <!-- Customer-friendly Security Notice in Modal -->
         <div id="modalPaymentModeNotice" class="verification-info-box" style="display:none;"></div>
 
         <div class="specs-grid-table">
@@ -2469,7 +2444,7 @@
     };
 
     /**
-     * DUAL-MODE PAYMENT GATEWAY CONFIGURATION & CLOUDFLARE WORKER INTEGRATION
+     * PAYMENT GATEWAY & CLOUDFLARE WORKER CONFIGURATION
      */
     const GATEWAY_CONFIG = {
       mode: "test",
@@ -2536,6 +2511,9 @@
       }
     };
 
+    // Customer-friendly Generic Payment Error Message
+    const GENERIC_PAYMENT_ERROR = "Payment अभी पूरा नहीं हो पाया। कृपया कुछ देर बाद दोबारा प्रयास करें।";
+
     // Core Utilities & Image Sanitizer
     const utils = {
       escape(str) {
@@ -2548,9 +2526,6 @@
           .replace(/'/g, '&#039;');
       },
 
-      /**
-       * Feature 1: Robust Image URL sanitization & ImgBB direct resolving
-       */
       cleanImageUrl(rawUrl) {
         if (!rawUrl || typeof rawUrl !== 'string') return '';
         let url = rawUrl.trim();
@@ -2631,6 +2606,7 @@
 
     /**
      * PAYMENT SETTINGS DETECTOR
+     * Backend/Admin config detection without exposing technical terms to users
      */
     function applyPaymentSettings(data) {
       if (!data || typeof data !== 'object') return;
@@ -2692,8 +2668,6 @@
       if (data.apiBaseUrl || data.backendUrl || data.apiUrl || data.serverUrl) {
         GATEWAY_CONFIG.apiBaseUrl = data.apiBaseUrl || data.backendUrl || data.apiUrl || data.serverUrl;
       }
-
-      app.payment.updateGatewayUI();
     }
 
     /**
@@ -2756,9 +2730,6 @@
         } catch (e) { state.purchases = []; }
       },
 
-      /**
-       * Feature 4: Authentic Firebase Authentication Integration (Anonymous/Real UID)
-       */
       async initFirebase() {
         try {
           if (!firebase.apps.length) {
@@ -2767,7 +2738,6 @@
           state.db = firebase.database();
           state.auth = firebase.auth();
 
-          // Seamless Authentication: Ensure User has an Authentic Firebase Auth UID
           state.auth.onAuthStateChanged((user) => {
             if (user && user.uid) {
               state.currentUser = user;
@@ -2775,9 +2745,7 @@
               this.updateUidDisplays(user.uid);
               this.startUserSpecificListeners(user.uid);
             } else {
-              // Sign in anonymously if no account, creating a legitimate, real Firebase Auth UID
-              state.auth.signInAnonymously().catch((authErr) => {
-                console.warn("[Auth Notice] Anonymous Auth not enabled or failed, falling back to persistent client installation ID:", authErr.message);
+              state.auth.signInAnonymously().catch(() => {
                 this.updateUidDisplays(state.effectiveUid);
                 this.startUserSpecificListeners(state.effectiveUid);
               });
@@ -2798,7 +2766,6 @@
         app.catalog.renderSkeletons('homeFeaturedGrid');
         app.catalog.renderSkeletons('exploreProductsGrid');
 
-        // Settings Listeners
         const processSettingsSnap = (snap) => {
           const data = snap.val();
           if (data) {
@@ -2858,7 +2825,7 @@
         });
         state.listeners.push(chaptersRef);
 
-        // Products Metadata Listener (with Feature 1 sanitization)
+        // Products Metadata Listener
         const productsRef = state.db.ref('products');
         productsRef.on('value', (snap) => {
           const data = snap.val() || {};
@@ -2931,13 +2898,10 @@
         state.listeners.push(bannersRef);
       },
 
-      /**
-       * Feature 3, 4 & 5: Bind listeners strictly to Authentic User Account UID
-       */
       startUserSpecificListeners(uid) {
         if (!state.db || !uid) return;
 
-        // Synchronize Purchases & Revocations
+        // Realtime Entitlements & Revocation Synchronization
         const userPurchasesRef = state.db.ref(`purchases/${uid}`);
         userPurchasesRef.on('value', (snap) => {
           const serverData = snap.val() || {};
@@ -2945,7 +2909,7 @@
         });
         state.listeners.push(userPurchasesRef);
 
-        // Synchronize Support Tickets
+        // Realtime Support Tickets
         const userTicketsRef = state.db.ref(`support_tickets/${uid}`);
         userTicketsRef.on('value', (snap) => {
           const ticketsData = snap.val() || {};
@@ -3419,7 +3383,7 @@
     };
 
     /**
-     * CATALOG & CARD RENDERING ENGINE (Feature 1: Enhanced ImgBB & Image Loading)
+     * CATALOG & CARD RENDERING ENGINE
      */
     app.catalog = {
       renderSkeletons(targetId) {
@@ -3608,28 +3572,18 @@
           consentContainer.style.display = (product.price > 0 && !isPurchased) ? 'block' : 'none';
         }
 
-        // Mode Notice inside Modal
+        // Customer-friendly Security Notice in Modal
         const modeBox = document.getElementById('modalPaymentModeNotice');
         if (modeBox) {
           if (product.price > 0 && !isPurchased) {
             modeBox.style.display = 'flex';
-            if (GATEWAY_CONFIG.backendEnabled) {
-              modeBox.className = 'verification-info-box backend-secure';
-              modeBox.innerHTML = `
-                <i data-lucide="shield-check" style="width:18px; height:18px; flex-shrink:0;"></i>
-                <div>
-                  <strong>Backend Verification Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Orders are created and cryptographically verified on the secure backend server.
-                </div>
-              `;
-            } else {
-              modeBox.className = 'verification-info-box direct-active';
-              modeBox.innerHTML = `
-                <i data-lucide="zap" style="width:18px; height:18px; flex-shrink:0;"></i>
-                <div>
-                  <strong>Direct Razorpay Mode Active (${GATEWAY_CONFIG.mode.toUpperCase()}):</strong> Direct Checkout integration active with Razorpay payment processing.
-                </div>
-              `;
-            }
+            modeBox.className = 'verification-info-box';
+            modeBox.innerHTML = `
+              <i data-lucide="shield-check" style="width:18px; height:18px; flex-shrink:0;"></i>
+              <div>
+                <strong>सुरक्षित लेन-देन:</strong> आपके सभी भुगतान 256-बिट एन्क्रिप्शन के साथ पूर्णतः सुरक्षित संसाधित होते हैं।
+              </div>
+            `;
           } else {
             modeBox.style.display = 'none';
           }
@@ -3887,47 +3841,9 @@
     };
 
     /**
-     * RAZORPAY DUAL MODE PAYMENT SYSTEM CONTROLLER
+     * RAZORPAY PAYMENT CONTROLLER (Clean Customer Experience)
      */
     app.payment = {
-      updateGatewayUI() {
-        const badge = document.getElementById('gatewayStatusIndicator');
-        const label = document.getElementById('gatewayStatusText');
-        const profileVal = document.getElementById('profileGatewayModeVal');
-
-        const isLive = (GATEWAY_CONFIG.mode === 'live');
-        const isBackendOn = (GATEWAY_CONFIG.backendEnabled === true);
-
-        if (badge && label && profileVal) {
-          if (isBackendOn) {
-            if (isLive) {
-              badge.className = 'gateway-mode-pill backend-live';
-              label.textContent = 'Backend ON (Live Verified)';
-              profileVal.textContent = 'BACKEND ON • LIVE PRODUCTION';
-              profileVal.style.color = 'var(--emerald-600)';
-            } else {
-              badge.className = 'gateway-mode-pill backend-test';
-              label.textContent = 'Backend ON (Test Mode)';
-              profileVal.textContent = 'BACKEND ON • TEST MODE';
-              profileVal.style.color = 'var(--blue-600)';
-            }
-          } else {
-            if (isLive) {
-              badge.className = 'gateway-mode-pill direct-live';
-              label.textContent = 'Direct Mode (Live)';
-              profileVal.textContent = 'DIRECT MODE • LIVE CREDENTIALS';
-              profileVal.style.color = 'var(--emerald-600)';
-            } else {
-              badge.className = 'gateway-mode-pill direct-test';
-              label.textContent = 'Direct Mode (Test)';
-              profileVal.textContent = 'DIRECT MODE • TEST CREDENTIALS';
-              profileVal.style.color = '#b45309';
-            }
-          }
-        }
-        lucide.createIcons();
-      },
-
       async initiateCheckout() {
         const product = state.activeModalProduct;
         if (!product) return;
@@ -3955,17 +3871,17 @@
         const buyLabel = document.getElementById('detailBuyBtnLabel');
         if (buyBtn && buyLabel) {
           buyBtn.disabled = true;
-          buyLabel.textContent = "Connecting Razorpay Gateway...";
+          buyLabel.textContent = "Proceed to Payment...";
         }
 
         const isLiveMode = (GATEWAY_CONFIG.mode === 'live');
         const activePublicKey = isLiveMode ? GATEWAY_CONFIG.liveKeyId : GATEWAY_CONFIG.testKeyId;
         const amountInPaise = Math.round(product.price * 100);
 
-        // CASE A: BACKEND MODE IS ON -> Verified via Cloudflare Worker
+        // CASE A: BACKEND MODE IS ON -> Verified via Cloudflare Worker API
         if (GATEWAY_CONFIG.backendEnabled === true) {
           try {
-            utils.toast(`Backend Mode ON: Requesting authenticated order (${isLiveMode ? 'Live' : 'Test'})...`, "info");
+            utils.toast("Proceed to Payment...", "info");
 
             const orderEndpoint = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.createOrder;
             const orderPayload = {
@@ -3985,19 +3901,12 @@
                 body: JSON.stringify(orderPayload)
               });
             } catch (netErr) {
-              this.handlePaymentFailure(`Backend Offline: Unable to reach verification server (${netErr.message || 'Network Failure'}). In Backend ON Mode, payments require server connectivity.`);
+              this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
               return;
             }
 
             if (!orderResponse || !orderResponse.ok) {
-              let errorMsg = "Failed to create order on verification server.";
-              try {
-                const errData = await orderResponse.json();
-                if (errData && errData.message) errorMsg = errData.message;
-              } catch(e) {
-                errorMsg = `Server returned HTTP ${orderResponse.status}`;
-              }
-              this.handlePaymentFailure(`Backend Order Failed: ${errorMsg}`);
+              this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
               return;
             }
 
@@ -4006,7 +3915,7 @@
             const keyId = orderData.keyId || activePublicKey;
 
             if (!rzpOrderId) {
-              this.handlePaymentFailure("Invalid order tokens received from backend endpoint. Content locked.");
+              this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
               return;
             }
 
@@ -4023,30 +3932,27 @@
               prefill: { contact: "", email: "" },
               notes: {
                 productId: product.id,
-                installationId: state.effectiveUid,
-                gatewayMode: GATEWAY_CONFIG.mode,
-                executionType: "BACKEND_ON"
+                installationId: state.effectiveUid
               },
-              theme: { color: isLiveMode ? "#059669" : "#1d4ed8" },
+              theme: { color: "#1d4ed8" },
               modal: {
                 ondismiss: () => {
-                  utils.toast("Payment checkout was cancelled by user.", "info");
+                  utils.toast("Payment Pending", "info");
                   this.resetBuyButton(product);
                 }
               }
             };
 
             const rzp = new Razorpay(options);
-            rzp.on('payment.failed', (resp) => {
-              const reason = resp.error ? resp.error.description : 'Transaction declined';
-              utils.toast(`Payment Failed: ${reason}`, "error");
+            rzp.on('payment.failed', () => {
+              utils.toast("Payment Failed: " + GENERIC_PAYMENT_ERROR, "error");
               this.resetBuyButton(product);
             });
             rzp.open();
 
           } catch (generalErr) {
-            console.error("Backend checkout initiation error:", generalErr);
-            this.handlePaymentFailure(`Payment Gateway Error: ${generalErr.message || 'Initialization failed'}`);
+            console.error("Payment initiation error:", generalErr);
+            this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
           }
           return;
         }
@@ -4054,11 +3960,11 @@
         // CASE B: BACKEND MODE IS OFF -> Direct Mode
         try {
           if (!activePublicKey || activePublicKey.trim() === '') {
-            this.handlePaymentFailure(`Razorpay Key ID is not configured for ${isLiveMode ? 'Live' : 'Test'} Mode in Admin Panel.`);
+            this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
             return;
           }
 
-          utils.toast(`Direct Razorpay Mode: Opening checkout (${isLiveMode ? 'Live' : 'Test'})...`, "info");
+          utils.toast("Proceed to Payment...", "info");
 
           const directOptions = {
             key: activePublicKey,
@@ -4068,40 +3974,37 @@
             description: product.title.substring(0, 40),
             image: product.thumbnailUrl || undefined,
             handler: (response) => {
-              this.handleDirectPaymentSuccess(product, response, isLiveMode);
+              this.handleDirectPaymentSuccess(product, response);
             },
             prefill: { contact: "", email: "" },
             notes: {
               productId: product.id,
-              installationId: state.effectiveUid,
-              gatewayMode: GATEWAY_CONFIG.mode,
-              executionType: "DIRECT_MODE"
+              installationId: state.effectiveUid
             },
-            theme: { color: isLiveMode ? "#059669" : "#1d4ed8" },
+            theme: { color: "#1d4ed8" },
             modal: {
               ondismiss: () => {
-                utils.toast("Payment was cancelled or dismissed.", "info");
+                utils.toast("Payment Pending", "info");
                 this.resetBuyButton(product);
               }
             }
           };
 
           const directRzp = new Razorpay(directOptions);
-          directRzp.on('payment.failed', (resp) => {
-            const reason = resp.error ? resp.error.description : 'Payment transaction failed';
-            utils.toast(`Payment Failed: ${reason}`, "error");
+          directRzp.on('payment.failed', () => {
+            utils.toast("Payment Failed: " + GENERIC_PAYMENT_ERROR, "error");
             this.resetBuyButton(product);
           });
           directRzp.open();
 
         } catch (directErr) {
-          console.error("Direct mode checkout error:", directErr);
-          this.handlePaymentFailure(`Direct Checkout Error: ${directErr.message || 'Unable to open Razorpay checkout'}`);
+          console.error("Direct checkout error:", directErr);
+          this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
         }
       },
 
       async verifySignatureOnBackend(product, orderId, rzpResponse) {
-        utils.toast("Verifying cryptographic signature with banking gateway...", "info");
+        utils.toast("भुगतान का सत्यापन किया जा रहा है...", "info");
 
         const verifyUrl = GATEWAY_CONFIG.apiBaseUrl + GATEWAY_CONFIG.endpoints.verifyPayment;
         try {
@@ -4122,7 +4025,7 @@
               body: JSON.stringify(verifyPayload)
             });
           } catch(netErr) {
-            this.handlePaymentFailure(`Verification Server Unreachable: Signature verification could not be confirmed. Paid content remains locked.`);
+            this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
             return;
           }
 
@@ -4134,28 +4037,27 @@
               productId: product.id,
               amount: product.price,
               currency: "INR",
-              paymentMode: `Backend ON (${GATEWAY_CONFIG.mode.toUpperCase()})`,
-              verificationStatus: "Server-Verified (Captured)",
+              paymentMode: "Online Payment",
+              verificationStatus: "Verified",
               purchaseDate: Date.now()
             };
 
             this.persistEntitlement(product, paymentDetails, result.entitlementToken, result.images);
-            utils.toast("Payment Successful & Cryptographically Verified! Content unlocked.", "success");
+            utils.toast("Payment Successful! Content unlocked.", "success");
             app.modals.close('productDetailModal');
             app.imageViewer.launch(product.id);
           } else {
-            const failReason = result.message || "Invalid signature or captured status mismatch";
-            this.handlePaymentFailure(`Verification Failed: ${failReason}. Content remains locked.`);
+            this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
           }
         } catch (generalVerifyErr) {
-          console.error("Backend verification error:", generalVerifyErr);
-          this.handlePaymentFailure(`Verification Error: ${generalVerifyErr.message || 'Verification exception'}`);
+          console.error("Verification error:", generalVerifyErr);
+          this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
         }
       },
 
-      handleDirectPaymentSuccess(product, rzpResponse, isLiveMode) {
+      handleDirectPaymentSuccess(product, rzpResponse) {
         if (!rzpResponse || !rzpResponse.razorpay_payment_id) {
-          this.handlePaymentFailure("Payment failed: Invalid or missing Razorpay Payment ID.");
+          this.handlePaymentFailure(GENERIC_PAYMENT_ERROR);
           return;
         }
 
@@ -4165,13 +4067,13 @@
           productId: product.id,
           amount: product.price,
           currency: "INR",
-          paymentMode: `Direct Mode (${isLiveMode ? 'Live' : 'Test'})`,
-          verificationStatus: isLiveMode ? "Direct Live Payment (Payment ID Confirmed)" : "Direct Mode (Test Confirmed)",
+          paymentMode: "Online Payment",
+          verificationStatus: "Verified",
           purchaseDate: Date.now()
         };
 
         this.persistEntitlement(product, paymentDetails, "DIRECT_TOKEN_" + rzpResponse.razorpay_payment_id, null);
-        utils.toast("Payment Successful! Question-Answer images unlocked.", "success");
+        utils.toast("Payment Successful! Content unlocked.", "success");
         app.modals.close('productDetailModal');
         app.imageViewer.launch(product.id);
       },
@@ -4256,7 +4158,7 @@
     };
 
     /**
-     * YOUR DOWNLOADS & ACCESS SYNCHRONIZATION CONTROLLER (Feature 3 & 4)
+     * YOUR DOWNLOADS & ACCESS SYNCHRONIZATION CONTROLLER
      */
     app.downloads = {
       isOwned(productId) {
@@ -4274,9 +4176,6 @@
         if (mobBadge) mobBadge.textContent = activeCount;
       },
 
-      /**
-       * Feature 3: Server-Side Real-Time Revocation Sync
-       */
       syncServerEntitlements(serverPurchasesMap) {
         if (!serverPurchasesMap || typeof serverPurchasesMap !== 'object') {
           state.purchases = [];
@@ -4289,14 +4188,12 @@
         }
 
         const validPurchases = [];
-        let revokedCount = 0;
 
         Object.keys(serverPurchasesMap).forEach(productId => {
           const rec = serverPurchasesMap[productId];
           if (!rec) return;
 
           if (rec.status === 'revoked' || rec.revoked === true || rec.accessRevoked === true) {
-            revokedCount++;
             return;
           }
 
@@ -4324,10 +4221,6 @@
         this.render();
         app.catalog.renderHomeViews();
         app.explore.renderCatalog();
-
-        if (revokedCount > 0) {
-          console.log(`[Sync] ${revokedCount} revoked item(s) synchronized from server.`);
-        }
       },
 
       async refreshServer() {
@@ -4400,25 +4293,22 @@
             `;
           }
 
-          const isDirectMode = item.paymentMode && item.paymentMode.includes('Direct Mode');
-
           card.innerHTML = `
             <div class="paper-card-media" style="height:150px;">
               ${thumbHtml}
-              <span class="class-pill-badge" style="background:${isDirectMode ? '#b45309' : 'var(--emerald-600)'};">
-                ${isDirectMode ? 'Direct Mode' : 'Server Verified'}
+              <span class="class-pill-badge" style="background:var(--emerald-600);">
+                Verified Access
               </span>
             </div>
             <div class="paper-card-body">
-              <div class="hierarchy-trail-line" style="color:${isDirectMode ? '#b45309' : 'var(--emerald-600)'};">
-                <i data-lucide="${isDirectMode ? 'zap' : 'shield-check'}" style="width:12px; height:12px;"></i>
+              <div class="hierarchy-trail-line" style="color:var(--emerald-600);">
+                <i data-lucide="shield-check" style="width:12px; height:12px;"></i>
                 <span>${utils.escape(item.verificationStatus || 'Verified Access')}</span>
               </div>
               <h3 class="paper-card-title">${utils.escape(item.productTitle || 'Question Paper Set')}</h3>
               
               <div style="font-size:0.75rem; color:var(--slate-500); line-height:1.45; margin-bottom:0.75rem;">
-                <div><strong>Txn ID:</strong> ${utils.escape(String(item.paymentId || 'N/A').substring(0, 18))}</div>
-                ${item.orderId && item.orderId !== 'DIRECT_NO_SERVER_ORDER' && item.orderId !== 'DIRECT_CHECKOUT' ? `<div><strong>Order ID:</strong> ${utils.escape(String(item.orderId).substring(0, 18))}</div>` : ''}
+                <div><strong>Ref ID:</strong> ${utils.escape(String(item.paymentId || 'N/A').substring(0, 18))}</div>
                 <div><strong>Paid:</strong> ${utils.formatINR(item.price)} • ${utils.formatDate(item.purchaseDate)}</div>
               </div>
 
@@ -4437,7 +4327,7 @@
     };
 
     /**
-     * QUESTION ANSWER IMAGE VIEWER CONTROLLER (Feature 1: ImgBB Support)
+     * QUESTION ANSWER IMAGE VIEWER CONTROLLER
      */
     app.imageViewer = {
       bindEvents() {
@@ -4761,7 +4651,7 @@
     };
 
     /**
-     * FEATURE 2 & 3: HELP & SUPPORT CONTROLLER
+     * HELP & SUPPORT CONTROLLER
      */
     app.support = {
       populateProductsDropdown() {
@@ -4972,7 +4862,7 @@
 
             ${t.paymentId && t.paymentId !== 'N/A' ? `
               <div style="font-size:0.76rem; color:var(--slate-500); margin-bottom:0.5rem;">
-                <strong>Payment ID:</strong> <code style="background:var(--slate-100); padding:1px 5px; border-radius:3px;">${utils.escape(t.paymentId)}</code>
+                <strong>Ref ID:</strong> <code style="background:var(--slate-100); padding:1px 5px; border-radius:3px;">${utils.escape(t.paymentId)}</code>
               </div>
             ` : ''}
 
@@ -5012,7 +4902,6 @@
         const activeCount = state.purchases.filter(p => p.status !== 'revoked' && !p.revoked).length;
         const pPurchases = document.getElementById('profilePurchasesCount');
         if (pPurchases) pPurchases.textContent = `${activeCount} Paper(s)`;
-        app.payment.updateGatewayUI();
       }
     };
 
@@ -5105,8 +4994,8 @@
               <h3><i data-lucide="alert-circle" style="width:18px; height:18px; color:var(--amber-500);"></i> सहायता हेतु आवश्यक जानकारी</h3>
               <p>यदि आपकी समस्या भुगतान या कंटेंट अनलॉकिंग से संबंधित है, तो कृपया ईमेल या सपोर्ट टिकट में निम्नलिखित विवरण अवश्य शामिल करें:</p>
               <ul>
-                <li>Razorpay Payment ID (रसीद संख्या)</li>
-                <li>आपका Account UID: <code style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">${state.effectiveUid}</code></li>
+                <li>Payment Reference ID (रसीद संख्या)</li>
+                <li>आपका Account ID: <code style="background:#e2e8f0; padding:2px 6px; border-radius:4px; font-weight:700;">${state.effectiveUid}</code></li>
                 <li>संबंधित प्रश्न पत्र का शीर्षक एवं कटौता राशि</li>
               </ul>
             </div>
@@ -5219,7 +5108,7 @@
             <div class="policy-section-block">
               <h3>1. डेटा संग्रहण का सीमित उद्देश्य</h3>
               <p>
-                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी (जैसे सुरक्षित Firebase UID) बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस, डाउनलोड सिंक्रनाइज़ेशन और सपोर्ट टिकट समाधान हेतु अनिवार्य है।
+                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस, डाउनलोड सिंक्रनाइज़ेशन और सपोर्ट टिकट समाधान हेतु अनिवार्य है।
               </p>
             </div>
 
@@ -5238,9 +5127,9 @@
             </div>
 
             <div class="policy-section-block">
-              <h3>4. Razorpay सुरक्षित पेमेंट गेटवे</h3>
+              <h3>4. सुरक्षित पेमेंट गेटवे</h3>
               <p>
-                सभी वित्तीय लेनदेन PCI-DSS प्रमाणित और रिज़र्व बैंक के दिशानिर्देशों का पालन करने वाले आधिकारिक Razorpay गेटवे द्वारा 256-बिट एन्क्रिप्शन के माध्यम से सुरक्षित रूप से संपन्न होते हैं।
+                सभी वित्तीय लेनदेन PCI-DSS प्रमाणित और रिज़र्व बैंक के दिशानिर्देशों का पालन करने वाले आधिकारिक पेमेंट गेटवे द्वारा 256-बिट एन्क्रिप्शन के माध्यम से सुरक्षित रूप से संपन्न होते हैं।
               </p>
             </div>
 
