@@ -355,57 +355,196 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Promotional Banner */
-    .banner-container {
+    /* =========================================================================
+       FIXED PROMOTION / BANNER BOX SYSTEM (Contain, Non-Distorted, Full Titles)
+       ========================================================================= */
+    .banner-carousel-wrapper {
+      position: relative;
+      margin-bottom: 2.25rem;
+      width: 100%;
+    }
+
+    .promo-banner-card {
       position: relative;
       border-radius: var(--radius-xl);
       overflow: hidden;
-      margin-bottom: 2.25rem;
-      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-850) 50%, var(--blue-600) 100%);
-      color: #ffffff;
-      box-shadow: 0 12px 32px rgba(11, 21, 40, 0.15);
-      min-height: 220px;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 55%, #1e3a8a 100%);
+      box-shadow: 0 12px 32px rgba(11, 21, 40, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      min-height: 250px;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .promo-banner-card.is-clickable {
+      cursor: pointer;
+    }
+
+    .promo-banner-card.is-clickable:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(11, 21, 40, 0.25);
+    }
+
+    /* 2. Fixed Banner Image Box: Fixed proportions, object-fit: contain */
+    .promo-banner-media {
+      position: relative;
+      width: 46%;
+      min-height: 250px;
+      background: rgba(3, 7, 18, 0.55);
       display: flex;
       align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      padding: 10px;
     }
 
-    .banner-slide {
-      padding: 2.5rem;
+    /* Crucial Rule: object-fit: contain & object-position: center. No stretching or cropping! */
+    .promo-banner-img {
       width: 100%;
-      position: relative;
-      z-index: 2;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain !important;
+      object-position: center !important;
+      display: block;
+      transition: opacity 0.25s ease;
     }
 
-    .banner-badge {
+    .promo-banner-content {
+      padding: 2rem 2.25rem;
+      color: #ffffff;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 2;
+      min-width: 0;
+    }
+
+    /* If admin only uploaded a standalone poster banner image */
+    .promo-banner-card.image-only-layout .promo-banner-media {
+      width: 100%;
+      height: 290px;
+      padding: 6px;
+      background: #030712;
+    }
+
+    .promo-banner-card.image-only-layout .promo-banner-content {
+      display: none;
+    }
+
+    .promo-badge-tag {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       padding: 0.25rem 0.75rem;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.14);
       backdrop-filter: blur(6px);
       border-radius: 99px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
       color: #bfdbfe;
+      align-self: flex-start;
     }
 
-    .banner-title {
-      font-size: 1.85rem;
+    /* 3. Full Title: Full text wrap, never truncated or clipped */
+    .promo-title-text {
+      font-size: 1.7rem;
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      max-width: 620px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+      color: #ffffff;
       margin-bottom: 0.65rem;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      white-space: normal;
     }
 
-    .banner-subtitle {
-      font-size: 0.95rem;
+    .promo-subtitle-text {
+      font-size: 0.94rem;
       color: #cbd5e1;
-      max-width: 540px;
-      line-height: 1.5;
+      line-height: 1.55;
+      word-break: break-word;
+      overflow-wrap: break-word;
+      margin-bottom: 1.15rem;
+    }
+
+    .promo-cta-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--blue-600);
+      color: #ffffff;
+      padding: 0.55rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      align-self: flex-start;
+      border: none;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+
+    .promo-cta-link-btn:hover {
+      background: #1e40af;
+    }
+
+    /* Banner Dots Indicator for Multiple Banners */
+    .banner-dots-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .banner-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .banner-dot.active {
+      width: 22px;
+      background: var(--blue-600);
+    }
+
+    /* Mobile Responsive Banner */
+    @media (max-width: 768px) {
+      .promo-banner-card {
+        flex-direction: column;
+        min-height: auto;
+      }
+      .promo-banner-media {
+        width: 100%;
+        height: 200px;
+        min-height: 200px;
+      }
+      .promo-banner-card.image-only-layout .promo-banner-media {
+        height: 210px;
+      }
+      .promo-banner-content {
+        padding: 1.35rem 1.25rem;
+        width: 100%;
+      }
+      .promo-title-text {
+        font-size: 1.3rem;
+      }
+      .promo-subtitle-text {
+        font-size: 0.85rem;
+      }
     }
 
     /* Section Headers */
@@ -1096,7 +1235,7 @@
       border-top: 1px solid var(--slate-200);
     }
 
-    /* Customer Friendly Security Notice */
+    /* Customer-friendly Security Notice in Modal */
     .verification-info-box {
       border-radius: var(--radius-md);
       padding: 0.75rem 1rem;
@@ -1663,12 +1802,6 @@
         grid-template-columns: 1fr;
         gap: 1.5rem;
       }
-      .banner-slide {
-        padding: 1.75rem;
-      }
-      .banner-title {
-        font-size: 1.4rem;
-      }
       .specs-grid-table {
         grid-template-columns: 1fr;
       }
@@ -1754,16 +1887,35 @@
   <main class="app-view active" id="viewHome">
     <div class="container">
       
-      <!-- Promotional Banner Carousel -->
-      <section class="banner-container" id="bannerCarouselRoot">
-        <div class="banner-slide">
-          <div class="banner-badge" id="bannerTag">
-            <i data-lucide="sparkles" style="width:14px; height:14px;"></i>
-            <span>Curated Academic Repository</span>
+      <!-- PROMOTION / BANNER SECTION (Fixed Box, Contain, Click & Title Redirect) -->
+      <section class="banner-carousel-wrapper" id="bannerSectionWrapper">
+        <div id="bannerCarouselRoot">
+          <!-- Initial Default Banner Render (Replaced smoothly on Firebase data load) -->
+          <div class="promo-banner-card" id="defaultBannerCard">
+            <div class="promo-banner-media">
+              <img 
+                src="data:image/svg2+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' fill='none'%3E%3Crect width='600' height='400' fill='%230f172a'/%3E%3Ccircle cx='300' cy='200' r='140' fill='%231e293b'/%3E%3Cpath d='M300 110L420 175V225L300 290L180 225V175L300 110Z' fill='%232563eb' fill-opacity='0.25' stroke='%233b82f6' stroke-width='4'/%3E%3Cpath d='M230 200L300 240L370 200' stroke='%2360a5fa' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='300' cy='175' r='16' fill='%2393c5fd'/%3E%3C/svg%3E" 
+                alt="Shailesh QA Banner" 
+                class="promo-banner-img"
+                loading="eager"
+                referrerpolicy="no-referrer">
+            </div>
+            <div class="promo-banner-content">
+              <div class="promo-badge-tag">
+                <i data-lucide="sparkles" style="width:14px; height:14px;"></i>
+                <span id="bannerTagText">Curated Academic Repository</span>
+              </div>
+              <h1 class="promo-title-text" id="bannerMainHeading">High-Yield Exam Papers &amp; Complete Model Answers</h1>
+              <p class="promo-subtitle-text" id="bannerSubHeading">Browse past years, chapter-wise question image sets, and step-by-step marking rubrics with zero forced login.</p>
+              <button class="promo-cta-link-btn" onclick="app.router.go('explore')">
+                <span>Explore Notes</span>
+                <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+              </button>
+            </div>
           </div>
-          <h1 class="banner-title" id="bannerMainHeading">High-Yield Exam Papers & Complete Model Answers</h1>
-          <p class="banner-subtitle" id="bannerSubHeading">Browse past years, chapter-wise question image sets, and step-by-step marking rubrics with zero forced login.</p>
         </div>
+        <!-- Dots for multiple promotional banners -->
+        <div class="banner-dots-container" id="bannerDotsContainer" style="display:none;"></div>
       </section>
 
       <!-- Browse By Class Section -->
@@ -1874,7 +2026,7 @@
       <div class="section-header-row">
         <div class="section-headline-group">
           <span class="section-tagline">Academic Hierarchy</span>
-          <h2 class="section-main-heading">Class & Subject Explorer</h2>
+          <h2 class="section-main-heading">Class &amp; Subject Explorer</h2>
         </div>
       </div>
 
@@ -2124,7 +2276,7 @@
         <div style="background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%); border: 1px solid #bfdbfe; border-radius: var(--radius-lg); padding: 1.25rem; margin-bottom: 1.75rem;">
           <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem;">
             <i data-lucide="headphones" style="width: 20px; height: 20px; color: var(--blue-600);"></i>
-            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--navy-900);">Customer Support & Help Desk</h3>
+            <h3 style="font-size: 1.05rem; font-weight: 800; color: var(--navy-900);">Customer Support &amp; Help Desk</h3>
           </div>
           <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 0.75rem;">
             भुगतान, ट्रांजेक्शन या क्वेश्चन-आंसर इमेज एक्सेस में किसी भी सहायता के लिए हमारी सपोर्ट टीम से संपर्क करें।
@@ -2482,6 +2634,8 @@
       chapters: [],
       products: [],
       banners: [],
+      currentBannerIndex: 0,
+      bannerIntervalId: null,
       purchases: [],
       wishlist: new Set(),
       searchHistory: [],
@@ -2541,6 +2695,27 @@
         } catch(e) {}
 
         return url;
+      },
+
+      // Safe URL Validator for Banner Redirects
+      getValidRedirectUrl(rawUrl) {
+        if (!rawUrl || typeof rawUrl !== 'string') return null;
+        const trimmed = rawUrl.trim();
+        if (!trimmed) return null;
+
+        // Support internal routes or hashes (#categories, #explore)
+        if (trimmed.startsWith('#') || trimmed.startsWith('/')) {
+          return trimmed;
+        }
+
+        try {
+          const parsed = new URL(trimmed, window.location.origin);
+          if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+            return trimmed;
+          }
+        } catch (e) {}
+
+        return null;
       },
 
       formatINR(amount) {
@@ -2606,7 +2781,6 @@
 
     /**
      * PAYMENT SETTINGS DETECTOR
-     * Backend/Admin config detection without exposing technical terms to users
      */
     function applyPaymentSettings(data) {
       if (!data || typeof data !== 'object') return;
@@ -2671,7 +2845,201 @@
     }
 
     /**
-     * MAIN APPLICATION CONTROLLER
+     * PROMOTION / BANNER CONTROLLER
+     * Features:
+     * - Fixed display box size
+     * - CSS object-fit: contain & object-position: center (no crop, no stretch, no distortion)
+     * - Full banner title display (no truncation or hidden text)
+     * - Image and Title click safe redirection to admin's destination URL
+     * - Firebase /banners synchronization
+     */
+    app.banners = {
+      init() {
+        this.renderBanners();
+      },
+
+      processBannerClick(redirectUrl) {
+        const validUrl = utils.getValidRedirectUrl(redirectUrl);
+        if (!validUrl) return;
+
+        if (validUrl.startsWith('#')) {
+          const route = validUrl.replace('#', '');
+          if (app && app.router && app.router.routes.includes(route)) {
+            app.router.go(route);
+          } else {
+            window.location.hash = validUrl;
+          }
+        } else {
+          window.open(validUrl, '_blank', 'noopener,noreferrer');
+        }
+      },
+
+      renderBanners() {
+        const root = document.getElementById('bannerCarouselRoot');
+        const dotsContainer = document.getElementById('bannerDotsContainer');
+        if (!root) return;
+
+        // Clear existing interval
+        if (state.bannerIntervalId) {
+          clearInterval(state.bannerIntervalId);
+          state.bannerIntervalId = null;
+        }
+
+        // Active banners filter
+        const activeList = state.banners.filter(b => b.active !== false && b.published !== false && b.status !== 'inactive');
+
+        if (activeList.length === 0) {
+          // If no custom banners uploaded by Admin, render clean default presentation
+          root.innerHTML = `
+            <div class="promo-banner-card">
+              <div class="promo-banner-media">
+                <img 
+                  src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400' fill='none'%3E%3Crect width='600' height='400' fill='%230f172a'/%3E%3Ccircle cx='300' cy='200' r='140' fill='%231e293b'/%3E%3Cpath d='M300 110L420 175V225L300 290L180 225V175L300 110Z' fill='%232563eb' fill-opacity='0.25' stroke='%233b82f6' stroke-width='4'/%3E%3Cpath d='M230 200L300 240L370 200' stroke='%2360a5fa' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='300' cy='175' r='16' fill='%2393c5fd'/%3E%3C/svg%3E" 
+                  alt="Shailesh QA Banner" 
+                  class="promo-banner-img"
+                  referrerpolicy="no-referrer">
+              </div>
+              <div class="promo-banner-content">
+                <div class="promo-badge-tag">
+                  <i data-lucide="sparkles" style="width:14px; height:14px;"></i>
+                  <span>Curated Academic Repository</span>
+                </div>
+                <h1 class="promo-title-text">High-Yield Exam Papers &amp; Complete Model Answers</h1>
+                <p class="promo-subtitle-text">Browse past years, chapter-wise question image sets, and step-by-step marking rubrics with zero forced login.</p>
+                <button class="promo-cta-link-btn" onclick="app.router.go('explore')">
+                  <span>Explore Notes</span>
+                  <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                </button>
+              </div>
+            </div>
+          `;
+          if (dotsContainer) dotsContainer.style.display = 'none';
+          lucide.createIcons();
+          return;
+        }
+
+        // Render current active banner
+        if (state.currentBannerIndex >= activeList.length) {
+          state.currentBannerIndex = 0;
+        }
+
+        this.displaySingleBanner(activeList[state.currentBannerIndex]);
+
+        // Render dots if multiple banners exist
+        if (dotsContainer) {
+          if (activeList.length > 1) {
+            dotsContainer.style.display = 'flex';
+            dotsContainer.innerHTML = '';
+            activeList.forEach((_, idx) => {
+              const dot = document.createElement('div');
+              dot.className = `banner-dot ${idx === state.currentBannerIndex ? 'active' : ''}`;
+              dot.onclick = () => {
+                state.currentBannerIndex = idx;
+                app.banners.renderBanners();
+              };
+              dotsContainer.appendChild(dot);
+            });
+
+            // Auto-cycle banners every 6 seconds
+            state.bannerIntervalId = setInterval(() => {
+              state.currentBannerIndex = (state.currentBannerIndex + 1) % activeList.length;
+              app.banners.renderBanners();
+            }, 6000);
+          } else {
+            dotsContainer.style.display = 'none';
+          }
+        }
+      },
+
+      displaySingleBanner(banner) {
+        const root = document.getElementById('bannerCarouselRoot');
+        if (!root || !banner) return;
+
+        const rawImageUrl = banner.imageUrl || banner.image || banner.bannerUrl || banner.photoUrl || banner.img || '';
+        const cleanImgUrl = utils.cleanImageUrl(rawImageUrl);
+
+        const titleText = (banner.title || banner.name || '').trim();
+        const subtitleText = (banner.subtitle || banner.description || banner.desc || '').trim();
+        const tagText = (banner.tag || banner.badge || 'Featured Announcement').trim();
+
+        const rawRedirectUrl = banner.targetUrl || banner.url || banner.link || banner.destinationUrl || banner.redirectUrl || '';
+        const validRedirectUrl = utils.getValidRedirectUrl(rawRedirectUrl);
+        const hasRedirect = !!validRedirectUrl;
+
+        // Fallback clean SVG placeholder if image url is completely missing or broken
+        const fallbackSvg = `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 350' fill='none'%3E%3Crect width='600' height='350' fill='%230f172a'/%3E%3Cpath d='M300 90L420 160V210L300 280L180 210V160L300 90Z' fill='%231e293b' stroke='%233b82f6' stroke-width='4'/%3E%3Ccircle cx='300' cy='155' r='20' fill='%2360a5fa'/%3E%3Cpath d='M230 200L300 240L370 200' stroke='%2393c5fd' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E`;
+
+        const displayImgSrc = cleanImgUrl || fallbackSvg;
+
+        // If banner has only image and no text, render image-only layout
+        const isImageOnly = (!titleText && !subtitleText && cleanImgUrl);
+
+        const card = document.createElement('div');
+        card.className = `promo-banner-card ${isImageOnly ? 'image-only-layout' : ''} ${hasRedirect ? 'is-clickable' : ''}`;
+
+        if (hasRedirect) {
+          card.onclick = (e) => {
+            // Prevent duplicate triggers if clicking child buttons
+            if (e.target.closest('button') && !e.target.closest('.promo-cta-link-btn')) return;
+            app.banners.processBannerClick(validRedirectUrl);
+          };
+        }
+
+        card.innerHTML = `
+          <div class="promo-banner-media">
+            <img 
+              src="${utils.escape(displayImgSrc)}" 
+              alt="${utils.escape(titleText || 'Banner Image')}" 
+              class="promo-banner-img"
+              loading="eager"
+              referrerpolicy="no-referrer"
+              onerror="
+                if (!this.dataset.retried) {
+                  this.dataset.retried = '1';
+                  this.src = '${cleanImgUrl}' + (this.src.indexOf('?') > -1 ? '&' : '?') + 'retry=' + Date.now();
+                } else {
+                  this.onerror = null;
+                  this.src = '${fallbackSvg}';
+                }
+              ">
+          </div>
+          ${!isImageOnly ? `
+            <div class="promo-banner-content">
+              <div class="promo-badge-tag">
+                <i data-lucide="sparkles" style="width:14px; height:14px;"></i>
+                <span>${utils.escape(tagText)}</span>
+              </div>
+              <h1 class="promo-title-text" ${hasRedirect ? 'style="cursor:pointer;"' : ''}>
+                ${utils.escape(titleText || 'Shailesh QA Exclusive Notes')}
+              </h1>
+              ${subtitleText ? `
+                <p class="promo-subtitle-text">
+                  ${utils.escape(subtitleText)}
+                </p>
+              ` : ''}
+              ${hasRedirect ? `
+                <button class="promo-cta-link-btn" type="button">
+                  <span>View Details</span>
+                  <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                </button>
+              ` : `
+                <button class="promo-cta-link-btn" type="button" onclick="app.router.go('explore')">
+                  <span>Explore Catalog</span>
+                  <i data-lucide="arrow-right" style="width:15px; height:15px;"></i>
+                </button>
+              `}
+            </div>
+          ` : ''}
+        `;
+
+        root.innerHTML = '';
+        root.appendChild(card);
+        lucide.createIcons();
+      }
+    };
+
+    /**
+     * MAIN APPLICATION INITIALIZER
      */
     const app = {
       async init() {
@@ -2882,18 +3250,16 @@
         });
         state.listeners.push(productsRef);
 
-        // Banners listener
+        // 5. Firebase Banners Listener (Reads directly from /banners path)
         const bannersRef = state.db.ref('banners');
         bannersRef.on('value', (snap) => {
           const data = snap.val() || {};
-          const keys = Object.keys(data);
-          if (keys.length > 0) {
-            const active = data[keys[0]];
-            if (active.title) document.getElementById('bannerMainHeading').textContent = active.title;
-            if (active.subtitle) document.getElementById('bannerSubHeading').textContent = active.subtitle;
-            const bTag = document.getElementById('bannerTag');
-            if (bTag && active.tag) bTag.querySelector('span').textContent = active.tag;
-          }
+          state.banners = [];
+          Object.keys(data).forEach(k => {
+            const b = data[k] || {};
+            state.banners.push({ id: k, ...b });
+          });
+          app.banners.renderBanners();
         });
         state.listeners.push(bannersRef);
       },
@@ -2901,7 +3267,6 @@
       startUserSpecificListeners(uid) {
         if (!state.db || !uid) return;
 
-        // Realtime Entitlements & Revocation Synchronization
         const userPurchasesRef = state.db.ref(`purchases/${uid}`);
         userPurchasesRef.on('value', (snap) => {
           const serverData = snap.val() || {};
@@ -2909,7 +3274,6 @@
         });
         state.listeners.push(userPurchasesRef);
 
-        // Realtime Support Tickets
         const userTicketsRef = state.db.ref(`support_tickets/${uid}`);
         userTicketsRef.on('value', (snap) => {
           const ticketsData = snap.val() || {};
@@ -4957,7 +5321,7 @@
             <div class="policy-section-block">
               <h3><i data-lucide="check-circle" style="width:18px; height:18px; color:var(--emerald-600);"></i> वास्तविक प्लेटफॉर्म फीचर्स</h3>
               <ul>
-                <li><strong>Class & Curriculum Hierarchy:</strong> कक्षा, सत्र तथा विषयों के अनुसार व्यवस्थित प्रश्न पत्र।</li>
+                <li><strong>Class &amp; Curriculum Hierarchy:</strong> कक्षा, सत्र तथा विषयों के अनुसार व्यवस्थित प्रश्न पत्र।</li>
                 <li><strong>HD Question-Answer Images:</strong> स्टेप-बाई-स्टेप मार्किंग स्कीम युक्त हल की गई उच्च-गुणवत्ता वाली इमेज शीट्स।</li>
                 <li><strong>Frictionless Access:</strong> बिना किसी जटिल पासवर्ड या मजबूरन लॉगिन के सीधा और सुरक्षित एक्सेस।</li>
                 <li><strong>Integrated Support Desk:</strong> टिकट आधारित वास्तविक ग्राहक सहायता प्रणाली।</li>
@@ -5067,7 +5431,7 @@
           `;
         } else if (type === 'terms') {
           if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="file-check" style="width:13px; height:13px;"></i> Usage Terms</span>`;
-          titleEl.textContent = 'Terms & Conditions (उपयोग की शर्तें)';
+          titleEl.textContent = 'Terms &amp; Conditions (उपयोग की शर्तें)';
           bodyEl.innerHTML = `
             <div class="policy-section-block">
               <h3>1. उत्पाद विवरण एवं पारदर्शी मूल्य</h3>
@@ -5102,13 +5466,13 @@
             </div>
           `;
         } else if (type === 'privacy') {
-          if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="shield" style="width:13px; height:13px;"></i> Data & Privacy</span>`;
+          if (badgeWrap) badgeWrap.innerHTML = `<span class="policy-header-badge"><i data-lucide="shield" style="width:13px; height:13px;"></i> Data &amp; Privacy</span>`;
           titleEl.textContent = 'Privacy Policy (गोपनीयता नीति)';
           bodyEl.innerHTML = `
             <div class="policy-section-block">
               <h3>1. डेटा संग्रहण का सीमित उद्देश्य</h3>
               <p>
-                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस, डाउनलोड सिंक्रनाइज़ेशन और सपोर्ट टिकट समाधान हेतु अनिवार्य है।
+                Shailesh QA उपयोगकर्ता की निजता का पूर्ण सम्मान करता है। हम केवल वही न्यूनतम तकनीकी जानकारी (जैसे सुरक्षित Firebase UID) बनाए रखते हैं जो आपके खरीदे गए डिजिटल कंटेंट के वैध एक्सेस, डाउनलोड सिंक्रनाइज़ेशन और सपोर्ट टिकट समाधान हेतु अनिवार्य है।
               </p>
             </div>
 
